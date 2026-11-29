@@ -207,7 +207,15 @@ select option{background:#171A21;color:#F3F1EE}
 .sec>h2.big{font-size:28px}
 .vibehead{display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;width:100%;text-align:left;color:#F3F1EE;min-height:48px}
 .vibehead svg{flex:1;height:16px;fill:none;stroke:#F3F1EE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.vibehead small{font-size:12px;color:#9AA0AC;white-space:nowrap}
+.vibehead small{font-size:12px;color:#9AA0AC;white-space:nowrap;transition:opacity .15s}
+.vibehead svg{transform-origin:left center}
+.vibehead.fly svg{animation:arrowFly .43s cubic-bezier(.55,0,.8,.2) forwards}
+.vibehead.fly small{opacity:0}
+.vibehead.fly .big{animation:vibeNudge .43s ease}
+.vibehead.fly::after{content:'';position:absolute;top:50%;left:38%;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,transparent,#E0874E);transform:translateY(-50%);animation:streak .43s cubic-bezier(.55,0,.8,.2) forwards;pointer-events:none}
+@keyframes arrowFly{0%{transform:translateX(0) scaleX(1)}22%{transform:translateX(-12px) scaleX(.88)}100%{transform:translateX(460px) scaleX(1.7);opacity:.2}}
+@keyframes streak{0%{width:0;left:38%;opacity:0}30%{opacity:1}100%{width:70%;left:110%;opacity:0}}
+@keyframes vibeNudge{0%,100%{transform:none}25%{transform:translateX(-3px)}}
 .vpages{display:flex;overflow-x:auto;cursor:grab;scroll-snap-type:x mandatory;scrollbar-width:none}
 .vpages::-webkit-scrollbar{display:none}
 .vpage{flex:none;width:100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;padding:2px}
@@ -606,7 +614,7 @@ V.home=()=>{
  <div class="sec" style="margin-top:18px"><h2 class="big">Search</h2>
  <form class="searchbox" data-form="q" role="search">${I.search}<input id="qText" type="search" placeholder="店名・駅名で探す" aria-label="店名・駅名で探す"></form></div>
  <div class="sec" style="margin-top:30px">
-  <button class="vibehead" type="button" data-act="tab" data-arg="search" aria-label="Vibeを7つの条件で細かく選ぶ"><span class="big">Vibe</span>${ARROW}<small>細かく選ぶ</small></button>
+  <button class="vibehead" type="button" data-act="vibego" aria-label="Vibeを7つの条件で細かく選ぶ"><span class="big">Vibe</span>${ARROW}<small>細かく選ぶ</small></button>
   <p class="sub" style="margin-top:-6px">今日の過ごし方を押すと、合うお店の数が出ます。いくつか組み合わせることもできます。</p>
   <div class="vpages" id="vpages">${pages.map((pg,pi)=>`<div class="vpage" aria-label="${pi+1}ページ目">${pg.map(s=>`<button class="vtile" type="button" aria-pressed="${homeVibes.includes(s.id)}" data-act="hscene" data-arg="${s.id}">${esc(s.n)}${mine.includes(s.id)?'<i>よく使う</i>':''}</button>`).join('')}</div>`).join('')}</div>
   ${pages.length>1?`<div class="dots">${pages.map((_,i)=>`<button class="dot ${i===vpage?'on':''}" type="button" data-act="vpage" data-arg="${i}" aria-label="Vibeの${i+1}ページ目へ"></button>`).join('')}</div>`:''}
@@ -886,6 +894,9 @@ document.addEventListener('click',async e=>{
   case 'hscene':{const i=homeVibes.indexOf(x);i<0?homeVibes.push(x):homeVibes.splice(i,1);render();break}
   case 'hclear':homeVibes=[];render();break;
   case 'hrun':{sel=mergePre(homeVibes);homeVibes=[];results(sel);break}
+  case 'vibego':{if(el.classList.contains('fly'))break;const go2=()=>{sel={};homeVibes=[];formErr='';sheet=null;nav=[{r:'search',p:{}}];navDir='go';render();const b=document.querySelector('#app .body');if(b)b.scrollTop=0};
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches){go2();break}
+   el.classList.add('fly');setTimeout(go2,430);break}
   case 'hscroll':{const h=document.getElementById('hrow');if(h)h.scrollBy({left:(+x)*164*2,behavior:'smooth'});break}
   case 'vpage':{const v=document.getElementById('vpages');if(v)v.scrollTo({left:v.clientWidth*(+x),behavior:'smooth'});break}
   case 'tag':{const cat=CATS.find(v=>v.id===x);const arr=sel[x]||[];const i=arr.indexOf(y);
@@ -947,7 +958,7 @@ document.addEventListener('change',async e=>{
  if(s.photos.length>before){touch(s);if(!save()){s.photos.length=before}else toast(`${s.photos.length-before}枚追加しました`)}
  render();
 });
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('#app button');if(!b||b.disabled)return;const r=b.getBoundingClientRect();const d=Math.max(r.width,r.height)*2;const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),520)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#app button');if(!b||b.disabled||b.classList.contains('vibehead'))return;const r=b.getBoundingClientRect();const d=Math.max(r.width,r.height)*2;const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),520)});
 let drag=null,dragMoved=false;
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const el=e.target.closest('.hrow,.vpages,.gallery');if(!el)return;drag={el,x:e.clientX,left:el.scrollLeft};dragMoved=false;el.style.scrollSnapType='none'});
 document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)dragMoved=true;if(dragMoved){drag.el.scrollLeft=drag.left-dx;e.preventDefault()}});
