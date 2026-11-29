@@ -55,7 +55,10 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--soft)}
 .facts dd{margin:0;font-weight:500}
 .phone{width:min(100%,300px);aspect-ratio:520/1125;border-radius:30px;border:8px solid #16181c;background:#F4F4F6;overflow:hidden;position:relative;color:#16181c;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pscroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pscroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pscroll::-webkit-scrollbar{display:none}
+.phint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(22,24,28,.82);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.phone.scrolled .phint{opacity:0}
 .pscroll img{height:auto;display:block}
 .pscroll:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .scr{position:absolute;inset:0;padding:30px 14px 0;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5}
@@ -184,7 +187,7 @@ footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-siz
       </figure>
       <span class="arrow" aria-hidden="true">→</span>
       <figure>
-        <div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後のタグ検索画面。スクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後のタグ検索画面。①店の規模感から⑦滞在スタイルまでの7カテゴリ"></div></div>
+        <div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後のタグ検索画面。スクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後のタグ検索画面。①店の規模感から⑦滞在スタイルまでの7カテゴリ"></div><span class="phint" aria-hidden="true">↓ 画面の中をスクロール</span></div>
         <figcaption><b>改善後：7カテゴリ</b>1つのカテゴリが扱う軸を1つに絞った。画面の中をスクロールすると⑦まで見られます<br><span class="unv">改善案（未検証）</span></figcaption>
       </figure>
     </div>
@@ -539,6 +542,7 @@ footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-siz
   const step=g=>{const f=g.querySelector('figure');return f?f.getBoundingClientRect().width+20:240};
   for(const btn of document.querySelectorAll('[data-gal]')){btn.addEventListener('click',()=>{const g=document.getElementById(btn.dataset.gal);if(g)g.scrollBy({left:(+btn.dataset.dir)*step(g),behavior:'smooth'})})}
   for(const g of document.querySelectorAll('.gal')){g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();g.scrollBy({left:step(g),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:-step(g),behavior:'smooth'})}})}
+  for(const ps of document.querySelectorAll('.pscroll')){ps.addEventListener('scroll',()=>{if(ps.scrollTop>20)ps.parentElement.classList.add('scrolled')},{passive:true})}
   const lab=()=>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}};
   lab();
 }
