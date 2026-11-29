@@ -18,6 +18,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -43,17 +44,20 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--soft)}
 .lead{font-size:18px;max-width:760px}
 .byline{font-size:15px;color:var(--sub)}
 .byline b{color:var(--ink);font-size:18px}
-.stage{background:var(--tint);border-radius:28px;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,40px)}
+.stage{background:var(--tint);border-radius:28px;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(12px,3vw,40px)}
 .stage figure{margin:0;display:grid;gap:14px;justify-items:center}
 .stage figcaption{text-align:center;font-size:15px}
 .stage figcaption b{display:block;font-size:17px}
-.arrow{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:40px;color:var(--blue)}
+.arrow{align-self:center;margin-top:-60px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:40px;color:var(--blue)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line)}
 .facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:13px;color:var(--sub)}
 .facts dd{margin:0;font-weight:500}
 .phone{width:min(100%,300px);aspect-ratio:520/1125;border-radius:30px;border:8px solid #16181c;background:#F4F4F6;overflow:hidden;position:relative;color:#16181c;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pscroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pscroll img{height:auto;display:block}
+.pscroll:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .scr{position:absolute;inset:0;padding:30px 14px 0;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5}
 .scr .sbar{background:#fff;border-radius:10px;padding:9px 12px;color:#8b8f99}
 .scr .t{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
@@ -144,7 +148,7 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
 footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:26px}
 @media(max-width:860px){.cols3,.pri,.themes{grid-template-columns:minmax(0,1fr)}.theme.key{grid-column:auto;grid-template-columns:minmax(0,1fr)}.two,.pair,.why{grid-template-columns:minmax(0,1fr)}.ba-row{grid-template-columns:auto auto}.ba-row .changes{grid-column:1/-1}}
-@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px}.stage .arrow{display:none}.phone{border-width:5px;border-radius:20px}.scr{padding:20px 8px 0;gap:8px;font-size:11px}.chip{font-size:10px;padding:5px 6px}.scr .c b{font-size:11px}.scr .t{font-size:12px}.scr .btn{font-size:11px;padding:7px;border-radius:8px}.scr .fade{height:70px;padding:0 8px 10px}.scr .sbar{padding:6px 8px;font-size:10px}.scr .ph{height:80px;margin:-20px -8px 0}.scr.scroll .fade.sticky{margin:6px -8px 0;padding:24px 8px 10px}.case li{grid-template-columns:minmax(0,1fr);gap:4px}.trow{grid-template-columns:minmax(0,1fr) auto;}.trow .ax{grid-row:2}.trow .sel{grid-row:1/3;grid-column:2}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;gap:2px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--sub)}.ba-row figure{width:100%}.ba-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:14px;justify-items:center}.stage .arrow{display:block;transform:rotate(90deg);margin:0;font-size:32px}.stage .phone{width:min(100%,250px)}.phone{border-width:5px;border-radius:20px}.scr{padding:20px 8px 0;gap:8px;font-size:11px}.chip{font-size:10px;padding:5px 6px}.scr .c b{font-size:11px}.scr .t{font-size:12px}.scr .btn{font-size:11px;padding:7px;border-radius:8px}.scr .fade{height:70px;padding:0 8px 10px}.scr .sbar{padding:6px 8px;font-size:10px}.scr .ph{height:80px;margin:-20px -8px 0}.scr.scroll .fade.sticky{margin:6px -8px 0;padding:24px 8px 10px}.case li{grid-template-columns:minmax(0,1fr);gap:4px}.trow{grid-template-columns:minmax(0,1fr) auto;}.trow .ax{grid-row:2}.trow .sel{grid-row:1/3;grid-column:2}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;gap:2px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--sub)}.ba-row figure{width:100%}.ba-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -180,20 +184,7 @@ footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-siz
       </figure>
       <span class="arrow" aria-hidden="true">→</span>
       <figure>
-        <div class="phone">
-          <div class="scr scroll" tabindex="0" aria-label="改善後のタグ検索画面（スクロールできます）">
-            <div class="sbar">店名・現在地から探す</div>
-            <div class="t">シーン・空気感から探す</div>
-            <div class="c"><b>① 店の規模感</b><div class="chips"><span class="chip">小規模（〜10席）</span><span class="chip">中規模（11〜30席）</span><span class="chip">大規模（31席〜）</span><span class="chip">2階以上あり</span></div></div>
-            <div class="c"><b>② 音の環境</b><div class="chips"><span class="chip on">全体的に静か</span><span class="chip">BGMが中心</span><span class="chip">話し声が中心</span></div></div>
-            <div class="c"><b>③ 座席のつくり</b><div class="chips"><span class="chip">カウンター席あり</span><span class="chip on">2〜3人用テーブルあり</span><span class="chip">ソファ席あり</span><span class="chip">一人席あり</span></div></div>
-            <div class="c"><b>④ 色調・光</b><div class="chips"><span class="chip">落ち着いた照明</span><span class="chip">自然光が入る</span><span class="chip">植物がある</span></div></div>
-            <div class="c"><b>⑤ アクセス</b><div class="chips"><span class="chip">徒歩5分以内</span><span class="chip">10分以内</span><span class="chip">15分以内</span><span class="chip">距離は問わない</span></div></div>
-            <div class="c"><b>⑥ 会話のしやすさ</b><div class="chips"><span class="chip">隣の会話が聞こえにくい</span><span class="chip">話し声が気にならない</span><span class="chip">打ち合わせにも使える</span></div></div>
-            <div class="c"><b>⑦ 滞在スタイル</b><div class="chips"><span class="chip on">長時間の滞在OK</span><span class="chip">電源・Wi-Fiあり</span><span class="chip">読書や作業向き</span><span class="chip">短時間の利用が中心</span></div></div>
-            <div class="fade sticky"><div class="btn">この条件で探す</div></div>
-          </div>
-        </div>
+        <div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後のタグ検索画面。スクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後のタグ検索画面。①店の規模感から⑦滞在スタイルまでの7カテゴリ"></div></div>
         <figcaption><b>改善後：7カテゴリ</b>1つのカテゴリが扱う軸を1つに絞った。画面の中をスクロールすると⑦まで見られます<br><span class="unv">改善案（未検証）</span></figcaption>
       </figure>
     </div>
@@ -404,15 +395,7 @@ footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-siz
       <div class="ba-row">
         <figure><div class="phone"><img src="img/old-search.png" alt="改善前のタグ検索画面"></div><figcaption>改善前</figcaption></figure>
         <figure>
-          <div class="phone">
-            <div class="scr">
-              <div class="t">シーン・空気感から探す</div>
-              <div class="c"><b>⑤ アクセス</b><div class="chips"><span class="chip">徒歩5分以内</span><span class="chip">10分以内</span><span class="chip">距離は問わない</span></div></div>
-              <div class="c"><b>⑥ 会話のしやすさ</b><div class="chips"><span class="chip on">隣の会話が聞こえにくい</span><span class="chip">話し声が気にならない</span><span class="chip">打ち合わせにも使える</span></div></div>
-              <div class="c"><b>⑦ 滞在スタイル</b><div class="chips"><span class="chip on">長時間の滞在OK</span><span class="chip">電源・Wi-Fiあり</span><span class="chip">読書や作業向き</span><span class="chip">短時間の利用が中心</span></div></div>
-              <div class="fade"><div class="btn">この条件で探す</div></div>
-            </div>
-          </div>
+          <div class="phone"><img src="img/new-search-latter.png" alt="改善後のタグ検索画面の後半。⑤アクセスから⑦滞在スタイル"></div>
           <figcaption>改善後（タグ検索の後半）<br><span class="unv">改善案（未検証）</span></figcaption>
         </figure>
         <div class="changes">
@@ -430,18 +413,7 @@ footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-siz
       <div class="ba-row">
         <figure><div class="phone"><img src="img/old-detail.png" alt="改善前の店舗詳細画面"></div><figcaption>改善前</figcaption></figure>
         <figure>
-          <div class="phone">
-            <div class="scr">
-              <div class="ph"><span>店内写真（高忠実度版で掲載）</span></div>
-              <span style="align-self:flex-start;background:#15803d;color:#fff;font-weight:700;font-size:11.5px;border-radius:999px;padding:3px 9px">✓ オーナー公式の情報</span>
-              <b style="font-size:16px;margin-top:-6px">Lounge Cafe 閑月</b>
-              <span style="color:#6b7280;margin-top:-8px">京都駅 徒歩5分・10:00〜22:00</span>
-              <div class="card"><span>店舗運営者が直接管理・更新しています。口コミではありません。</span></div>
-              <div class="chips"><span class="chip">2〜3人用テーブルあり</span><span class="chip">BGMが中心</span><span class="chip">隣の会話が聞こえにくい</span></div>
-              <div class="dash">傾向情報・検索には使わない情報</div>
-              <div class="fade"><div class="btn">このお店を保存する</div></div>
-            </div>
-          </div>
+          <div class="phone"><img src="img/new-detail.png" alt="改善後の店舗詳細。オーナー公式のラベル、タグ、傾向情報の枠"></div>
           <figcaption>改善後<br><span class="unv">改善案（未検証）</span></figcaption>
         </figure>
         <div class="changes">
