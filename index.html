@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大西皓 Vibelle ケーススタディ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a case study read by hiring managers, calm and exact
+   IDEA   a café's printed shop card laid next to the phone screens it became
+   PICTURE before → after phones: the old 3-category screen beside the rebuilt 7-category one
+   COLOUR white ground, ink, espresso brown field for the strengths, app blue #2A8BF2 as the one accent
+   TYPE   Zen Kaku Gothic New 900 for titles, Noto Sans JP for text
+   LAYOUT laptop: title across the top, phones beneath; phone: title, phones side by side small, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#16181c,#ecebe8);--sub:light-dark(#5b6070,#a7a9b0);--line:light-dark(#e3e4e8,#2c2d31);--soft:light-dark(#f4f4f6,#1b1c1f);--blue:#2A8BF2;--blueink:light-dark(#1462b8,#7ab8ff);--tint:light-dark(#eaf3fe,#15253a);--bean:light-dark(#3a2a22,#2a1f1a);--beanink:#f6efe9}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.3;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-weight:900;font-size:clamp(30px,4.6vw,52px)}
+h2{font-weight:900;font-size:clamp(26px,3.2vw,38px)}
+h3{font-weight:700;font-size:20px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.sec-head{display:grid;gap:12px;max-width:760px;margin-bottom:36px}
+.sec-head p{color:var(--sub);font-size:17px}
+.lab{font-size:14px;font-weight:700;color:var(--blueink)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:20px;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--soft)}
+.hero{display:grid;gap:28px}
+.badge{display:inline-flex;align-items:center;gap:10px;justify-self:start;border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--blue);display:block}
+.lead{font-size:18px;max-width:760px}
+.byline{font-size:15px;color:var(--sub)}
+.byline b{color:var(--ink);font-size:18px}
+.stage{background:var(--tint);border-radius:28px;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,40px)}
+.stage figure{margin:0;display:grid;gap:14px;justify-items:center}
+.stage figcaption{text-align:center;font-size:15px}
+.stage figcaption b{display:block;font-size:17px}
+.arrow{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:40px;color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--sub)}
+.facts dd{margin:0;font-weight:500}
+.phone{width:min(100%,300px);aspect-ratio:520/1125;border-radius:30px;border:8px solid #16181c;background:#F4F4F6;overflow:hidden;position:relative;color:#16181c;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.scr{position:absolute;inset:0;padding:30px 14px 0;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5}
+.scr .sbar{background:#fff;border-radius:10px;padding:9px 12px;color:#8b8f99}
+.scr .t{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.scr .c{display:grid;gap:6px}
+.scr .c b{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;line-height:1;padding:7px 9px;border:1px solid #16181c;border-radius:999px;background:#fff;color:#374151;white-space:nowrap}
+.chip.on{background:#2A8BF2;border-color:#2A8BF2;color:#fff;font-weight:700}
+.scr .fade{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,#F4F4F6 55%);display:flex;align-items:flex-end;padding:0 14px 16px}
+.scr.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.scr.scroll .fade.sticky{position:sticky;bottom:0;left:auto;right:auto;height:auto;margin:6px -14px 0;padding:34px 14px 14px;flex:none}
+.scr .btn{width:100%;background:#16181c;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px}
+.scr .ph{height:118px;margin:-30px -14px 0;background:#D9D9DE;display:flex;align-items:center;justify-content:center}
+.scr .ph span{background:#fff;border-radius:999px;padding:5px 10px;font-size:12px}
+.scr .card{background:#fff;border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.ok{color:#15803d;font-weight:700;font-size:12px}
+.dash{border:1px dashed #6b7280;border-radius:12px;padding:9px 12px;font-size:12px;color:#4b5563}
+.strength{background:var(--bean);color:var(--beanink)}
+.strength .lab{color:#9cc8ff}
+.strength .sec-head p{color:#d9cbc2}
+.strength h2 em{font-style:normal;color:#ffffff;border-bottom:4px solid var(--blue)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:24px;display:grid;gap:16px;align-content:start}
+.case h3{color:#fff}
+.case ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.case li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.case li span{font-size:13px;color:#cdb9ab;font-weight:700}
+.why{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;color:#e7ddd6}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{background:var(--soft);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.panel .k{font-size:13px;font-weight:700;color:var(--blueink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+ul.dots{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.rqs{counter-reset:rq;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rqs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px}
+.rqs b{color:var(--blueink)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.theme{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
+.theme.key{grid-column:span 3;background:var(--tint);border-color:transparent;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px}
+.theme .n{font-size:13px;font-weight:700;color:var(--blueink)}
+.theme q{display:block;font-size:14px;color:var(--sub)}
+.split{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) 6em 7em;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--bg)}
+.trow .ax{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;justify-self:start}
+.ax.p{background:light-dark(#fde7d6,#3a2618);color:light-dark(#8a3d0a,#f5b88a)}
+.ax.s{background:light-dark(#d9ebfd,#16304d);color:var(--blueink)}
+.trow .sel{font-weight:700;white-space:nowrap}
+.trow .sel.no{color:var(--sub);font-weight:500}
+.pri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pri div{border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start;border:1px solid var(--line)}
+.pri .p0{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri .tag{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:30px;line-height:1}
+.ba{display:grid;gap:40px}
+.ba-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.ba-row figure{margin:0;display:grid;gap:10px;justify-items:center;width:min(42vw,260px)}
+.ba-row figcaption{font-size:14px;font-weight:700}
+.ba-row .phone{width:100%}
+.changes{display:grid;gap:12px}
+.changes h3{margin-bottom:4px}
+.changes li{margin-bottom:6px}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gal figure{flex:none;scroll-snap-align:start;margin:0;width:220px;display:grid;gap:10px}
+.gal .phone{width:100%;border-width:6px;border-radius:24px;background:#fff}
+.gal figcaption{font-size:14px}
+.gal figcaption b{display:block}
+.galnav{display:flex;gap:8px;margin-top:8px}
+.galnav button{font:inherit;font-size:15px;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.galnav button:focus-visible,nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.note{font-size:14px;color:var(--sub)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cbtn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;font-size:15px}
+.cbtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gal .phone.dk{background:#0E1014;border-color:#000}
+.demo-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:#16181c;color:#f3f1ee;border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:40px}
+.demo-box p{color:#c9ccd3;font-size:15px}
+.demo-box .cbtn{background:#C9733F;color:#fff}
+.sub-h{margin:44px 0 14px}
+@media(max-width:600px){.demo-box{grid-template-columns:minmax(0,1fr)}}
+.unv{display:inline-block;font-size:12.5px;font-weight:700;border:1.5px dashed currentColor;color:light-dark(#8a4b00,#f2b765);border-radius:999px;padding:2px 10px;margin-top:4px}
+.next{counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.next li{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+footer .me{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:26px}
+@media(max-width:860px){.cols3,.pri,.themes{grid-template-columns:minmax(0,1fr)}.theme.key{grid-column:auto;grid-template-columns:minmax(0,1fr)}.two,.pair,.why{grid-template-columns:minmax(0,1fr)}.ba-row{grid-template-columns:auto auto}.ba-row .changes{grid-column:1/-1}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px}.stage .arrow{display:none}.phone{border-width:5px;border-radius:20px}.scr{padding:20px 8px 0;gap:8px;font-size:11px}.chip{font-size:10px;padding:5px 6px}.scr .c b{font-size:11px}.scr .t{font-size:12px}.scr .btn{font-size:11px;padding:7px;border-radius:8px}.scr .fade{height:70px;padding:0 8px 10px}.scr .sbar{padding:6px 8px;font-size:10px}.scr .ph{height:80px;margin:-20px -8px 0}.scr.scroll .fade.sticky{margin:6px -8px 0;padding:24px 8px 10px}.case li{grid-template-columns:minmax(0,1fr);gap:4px}.trow{grid-template-columns:minmax(0,1fr) auto;}.trow .ax{grid-row:2}.trow .sel{grid-row:1/3;grid-column:2}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;gap:2px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--sub)}.ba-row figure{width:100%}.ba-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="ページ内リンク">
+  <div class="wrap">
+    <span class="me">大西 皓</span>
+    <div class="links">
+      <a href="#strength">強み</a>
+      <a href="#background">背景</a>
+      <a href="#research">調査</a>
+      <a href="#findings">発見</a>
+      <a href="#redesign">再設計</a>
+      <a href="#review">振り返り</a>
+      <a href="#appendix">付録</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <span class="badge"><i></i>Google UXデザイン プロフェッショナル認定 修了プロジェクト</span>
+    <h1>写真なしで、カフェの「空気感」は伝わるか</h1>
+    <p class="lead">商談や友人との談笑など、目的に合うカフェを来店前に見つけるためのアプリ「Vibelle」のケーススタディです。店舗写真を外し、タグとオーナーからのメッセージだけで判断できるかを2人のユーザビリティテストで確かめました。その結果、タグの構造に問題があることを見つけ、作り直しました。</p>
+    <p class="byline"><b>大西 皓</b>　競合監査・調査設計・プロトタイプ・テスト・分析・再設計まで1人で担当</p>
+    <div class="cta"><a class="cbtn" href="demo/">動くデモを触る →</a><a class="cbtn ghost" href="#appendix">付録：アプリ全体の設計</a></div>
+
+    <div class="stage" aria-label="タグ検索画面の改善前と改善後">
+      <figure>
+        <div class="phone"><img src="img/old-search.png" alt="改善前のタグ検索画面。3カテゴリにタグが4つずつ並ぶ"></div>
+        <figcaption><b>改善前：3カテゴリ</b>1つのカテゴリに複数の軸が混ざっていた</figcaption>
+      </figure>
+      <span class="arrow" aria-hidden="true">→</span>
+      <figure>
+        <div class="phone">
+          <div class="scr scroll" tabindex="0" aria-label="改善後のタグ検索画面（スクロールできます）">
+            <div class="sbar">店名・現在地から探す</div>
+            <div class="t">シーン・空気感から探す</div>
+            <div class="c"><b>① 店の規模感</b><div class="chips"><span class="chip">小規模（〜10席）</span><span class="chip">中規模（11〜30席）</span><span class="chip">大規模（31席〜）</span><span class="chip">2階以上あり</span></div></div>
+            <div class="c"><b>② 音の環境</b><div class="chips"><span class="chip on">全体的に静か</span><span class="chip">BGMが中心</span><span class="chip">話し声が中心</span></div></div>
+            <div class="c"><b>③ 座席のつくり</b><div class="chips"><span class="chip">カウンター席あり</span><span class="chip on">2〜3人用テーブルあり</span><span class="chip">ソファ席あり</span><span class="chip">一人席あり</span></div></div>
+            <div class="c"><b>④ 色調・光</b><div class="chips"><span class="chip">落ち着いた照明</span><span class="chip">自然光が入る</span><span class="chip">植物がある</span></div></div>
+            <div class="c"><b>⑤ アクセス</b><div class="chips"><span class="chip">徒歩5分以内</span><span class="chip">10分以内</span><span class="chip">15分以内</span><span class="chip">距離は問わない</span></div></div>
+            <div class="c"><b>⑥ 会話のしやすさ</b><div class="chips"><span class="chip">隣の会話が聞こえにくい</span><span class="chip">話し声が気にならない</span><span class="chip">打ち合わせにも使える</span></div></div>
+            <div class="c"><b>⑦ 滞在スタイル</b><div class="chips"><span class="chip on">長時間の滞在OK</span><span class="chip">電源・Wi-Fiあり</span><span class="chip">読書や作業向き</span><span class="chip">短時間の利用が中心</span></div></div>
+            <div class="fade sticky"><div class="btn">この条件で探す</div></div>
+          </div>
+        </div>
+        <figcaption><b>改善後：7カテゴリ</b>1つのカテゴリが扱う軸を1つに絞った。画面の中をスクロールすると⑦まで見られます<br><span class="unv">改善案（未検証）</span></figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div><dt>期間</dt><dd>2026年8月（約1ヶ月）</dd></div>
+      <div><dt>調査</dt><dd>モデレート型ユーザビリティテスト（オズの魔法使い法）・2名</dd></div>
+      <div><dt>分析</dt><dd>親和図法・選択行動の分解</dd></div>
+      <div><dt>ツール</dt><dd>Figma</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band strength" id="strength">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">私の強み</span>
+      <h2><em>聞いて、分解する</em></h2>
+      <p>言われた要望をそのまま受け取らず、話を聞いて本当の困りごとを掴み、それを要素に分けて原因を確かめます。接客のアルバイトでも、このプロジェクトでも、同じ進め方をしました。</p>
+    </div>
+    <div class="pair">
+      <article class="case">
+        <h3>スポーツ店での接客</h3>
+        <ol>
+          <li><span>言われたこと</span><p>大会に出るので、カーボンプレート入りのシューズが欲しい</p></li>
+          <li><span>聞いて分かったこと</span><p>偏平足の悩みがあり、走るペースもまだカーボンプレートを使う段階ではなかった</p></li>
+          <li><span>出した答え</span><p>中にブリッジが入り、接地面が広めで、ゆりかご形状のシューズを勧めた</p></li>
+        </ol>
+      </article>
+      <article class="case">
+        <h3>このプロジェクト</h3>
+        <ol>
+          <li><span>見えた行動</span><p>参加者Aは「長時間の作業OK」「読書向き」を選び、人数のタグは2つとも外した</p></li>
+          <li><span>聞いて分かったこと</span><p>「商談中に席を切られたくない」「ある程度静かな店がいい」という意味で、別のタグを代わりに使っていた</p></li>
+          <li><span>出した答え</span><p>4つのタグの選び方を軸ごとに分け、1つのカテゴリに複数の軸が混ざっていることを突き止めて、7カテゴリに作り直した</p></li>
+        </ol>
+      </article>
+    </div>
+    <div class="why">
+      <p>私の関心の軸は「人の考えや行動の起点がどこにあるのかを知りたい」ということです。中学の陸上部でトラックではなくロードに絞ったときから、何かを深く掘り下げることで力を出せると考えています。</p>
+      <p>現在は経理として、量販店向けの営業費や販促費率を管理しています。扱った数字がその先でどう活かされたかを確かめる機会がなく、成果を確かめながら改善する仕事に携わりたいと考えて、UXデザインを学び始めました。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="background">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">背景と課題</span>
+      <h2>カフェの写真は多いのに、「話せる店か」は分からない</h2>
+      <p>起点は知人の「商談中に知り合った人と、落ち着いて話せるカフェが見つからない」という一言でした。InstagramやGoogleマップは料理や内装の写真が中心で、その場の雰囲気や会話ができる環境かは事前に分かりにくいままです。</p>
+    </div>
+    <div class="cols3">
+      <div class="panel"><span class="k">課題</span><p>カフェ探しは写真中心のSNS・口コミに偏り、「その場の雰囲気」「会話ができる環境か」が事前に伝わらない</p></div>
+      <div class="panel"><span class="k">構想</span><p>店舗オーナー自身が「どんな時間を過ごしてほしいか」を発信し、利用者はタグで雰囲気を絞り込んで探せるアプリ</p></div>
+      <div class="panel"><span class="k">今回の検証</span><p>店舗写真を外し、タグとオーナーからのテキストだけで利用シーンへの適合を判断できるか</p></div>
+    </div>
+
+    <div class="two" style="margin-top:48px">
+      <div>
+        <h3 style="margin-bottom:12px">競合監査：店側の意図が届く仕組みがない</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>サービス</th><th>区分</th><th>特徴</th></tr></thead>
+            <tbody>
+              <tr><td>CafeSnap</td><td>直接競合</td><td>個性派カフェ特化。250項目の条件タグで検索できる</td></tr>
+              <tr><td>SoundPrint</td><td>直接競合</td><td>騒音レベルをクラウドソースで実測し、会話のしやすさを可視化</td></tr>
+              <tr><td>Googleマップ</td><td>間接競合</td><td>網羅性が高く、AIによる口コミ要約で雰囲気の可視化も進む</td></tr>
+              <tr><td>Retty</td><td>間接競合</td><td>実名制口コミ。デート・接待など利用シーン別検索を備える</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <p>雰囲気の情報は、利用者・第三者・AIの集約からしか出てこない。「探す」機能は各社が充実させる一方、オーナーが「意図を伝える」機能はほぼ手つかずでした。ここをつなげば、店と客のミスマッチを減らせる可能性があると考えました。</p>
+        <p class="note">オーナー側への調査は実施が難しかったため、今回は検証範囲を利用者側に限定しています。</p>
+        <div class="panel">
+          <span class="k">自覚しているリスク</span>
+          <p>オーナー発信には「実態より良く見せてしまう」リスクがあります。また、来店時にいる客層で雰囲気は大きく変わります。そこで雰囲気の要素を、店が発信できる「識別できる変数的要素」（規模・音・座席・光など）と、事前に制御できない「識別できない固定的要素」（客層など）に分け、タグには前者だけを使いました。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">調査設計</span>
+      <h2>利用シーンの違う2人に絞って、深く聞いた</h2>
+      <p>初期の探索的な調査として、対照的な利用シーンを持つ2名を選びました。人数が少ないため、ここで得たものは傾向ではなく「次に確かめる仮説」として扱っています。</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:12px">6つのリサーチクエスチョン</h3>
+        <ol class="rqs">
+          <li><b>RQ1</b><span>写真がない状態で、タグとテキストだけで利用シーンへの適合を判断できるか</span></li>
+          <li><b>RQ2</b><span>情報を確認する前後で、店選びへの確信度は変化するか</span></li>
+          <li><b>RQ3</b><span>「オーナーからの公式情報」という提示は、情報の信頼性の認識に影響するか</span></li>
+          <li><b>RQ4</b><span>タグの3カテゴリは利用シーンを表現するのに十分か</span></li>
+          <li><b>RQ5</b><span>提示された情報のうち、判断の決め手になったのはどの要素か</span></li>
+          <li><b>RQ6</b><span>普段、カフェ選びでどの程度のミスマッチ不安を感じているか</span></li>
+        </ol>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>参加者</th><th>利用シーン</th><th>実施日</th><th>時間</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>商談・対話目的</td><td>8月11日</td><td>40分</td></tr>
+              <tr><td>B</td><td>友人との談笑目的</td><td>8月14日</td><td>35分</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">進め方で工夫したこと</h3>
+          <ul class="dots">
+            <li>知人が相手なので、冒頭で「否定的な意見こそ役に立つ」と明示的に伝えた</li>
+            <li>普段の不安（RQ6）は状況設定を伝える前に聞き、設定に引きずられないようにした</li>
+            <li>「保存しますか？」とは聞かず、気になったら保存してと伝えて自然な行動を観察した</li>
+            <li>5段階の各点の意味を書いた評価スケールカードを作り、2人に同じ基準で答えてもらった</li>
+            <li>タスク完了時間やエラー率は、2名の探索的な調査には合わないと判断して使わなかった</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="findings">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">発見</span>
+      <h2>保存はできた。でも、選ばれたタグは本人の意図とずれていた</h2>
+      <p>2人とも店の保存までは完了しました。ただ、選んだ理由を聞いていくと、タグを本来の意味とは違う用途で使っていたことが分かりました。</p>
+    </div>
+
+    <div class="themes">
+      <div class="theme key">
+        <div style="display:grid;gap:10px;align-content:start">
+          <span class="n">テーマ1（最優先）</span>
+          <h3>1つのカテゴリに複数の軸が混ざり、選択肢を比べて選べていない</h3>
+          <p>参加者Aは「誰と行くか・どう過ごすか」の4つのタグのうち、人数を表す2つは両方外し、過ごし方を表す2つだけを選びました。4つが本当に同じ軸なら、軸ごとにきれいに分かれる選び方にはならないはずです。</p>
+          <p class="note">人数を外した理由は、実際の利用シーン（2〜3人での商談）が「おひとり様」にも「グループ」にも当てはまらなかったため。参加者Bも「下の2カテゴリを選べば、上はどうでもよかった」と話していました。</p>
+        </div>
+        <div class="split" role="list" aria-label="参加者Aのタグの選び方">
+          <div class="trow" role="listitem"><span>おひとり様推奨</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
+          <div class="trow" role="listitem"><span>グループ大歓迎</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
+          <div class="trow" role="listitem"><span>長時間の作業OK</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
+          <div class="trow" role="listitem"><span>読書向き</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
+        </div>
+      </div>
+      <div class="theme">
+        <span class="n">テーマ6</span>
+        <h3>タグは設備ではなく「店の方針」として読まれていた</h3>
+        <p>「長時間の作業OK」は商談中に席を切られない店、「私語厳禁」は話せない店というルールとして受け取られていました。</p>
+      </div>
+      <div class="theme">
+        <span class="n">テーマ2</span>
+        <h3>オーナー発信は「嘘がない」「意図が読める」と信頼された</h3>
+        <q>「こういう店にしたいという意思を汲み取れる」（参加者A）</q>
+        <p class="note">ただし「公式情報」のラベルがなければ、口コミの集約だと思っていたという声も。</p>
+      </div>
+      <div class="theme">
+        <span class="n">テーマ3</span>
+        <h3>判断はできたが、人に勧めるには写真が足りない</h3>
+        <q>「友人に勧める気になれない」（参加者B）</q>
+        <p class="note">参加者Aは「静かな空間という情報だけでもOKを出せる」と、音の情報を優先していました。</p>
+      </div>
+      <div class="theme">
+        <span class="n">テーマ4</span>
+        <h3>複数の条件を同時に選べる検索が新しいと感じられた</h3>
+        <q>「言葉検索では1つしか選べないが、条件を複数選んで候補が出るのは求められていそうな機能」（参加者B）</q>
+      </div>
+      <div class="theme">
+        <span class="n">テーマ5</span>
+        <h3>既存のSNS・口コミは、信憑性と見つけやすさで不満がある</h3>
+        <q>「映え補正が入っていて信憑性が薄い」「TikTokは有名店しか出てこない」（参加者B）</q>
+      </div>
+      <div class="theme">
+        <span class="n">なぜ軸が混ざったのか</span>
+        <h3>「人数が多いほど賑やか」という相関を同じものとして扱っていた</h3>
+        <p>2〜3人の商談のように「複数人だが静か」という組み合わせは、この相関から外れます。別々の変数を1つの軸にまとめたことで、カテゴリの定義と中身がずれていました。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3 style="margin-bottom:16px">優先順位：タスクが完了していても、意図とずれているなら最優先</h3>
+      <div class="pri">
+        <div class="p0"><span class="tag">P0</span><b>タグ体系の作り直し</b><p>保存は完了していたが、意図と違うタグで代用した結果だった。雰囲気で店を探すというプロダクトの根幹が機能していないため、最優先にした。</p></div>
+        <div><span class="tag">P1</span><b>写真と情景描写</b><p>判断はできており、作業は妨げられていない。ただ、勧めたい気持ちが生まれないことは広がりに直結するため、次に対応する。</p></div>
+        <div><span class="tag">P2</span><b>強みの伝え方</b><p>公式情報の明示、複数条件検索の訴求、補正のない情報の訴求。いずれも不具合ではなく伝え方の課題なので、P0・P1の後に着手する。</p></div>
+      </div>
+      <p class="note" style="margin-top:14px">「判断」と「共有」は別のタスクで、必要な情報も違います。RQ1が確かめたのは判断のほうで、写真が必要になるのは共有の場面です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="redesign" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">再設計</span>
+      <h2>1つのカテゴリには、1つの軸だけ</h2>
+      <p>軸を分離して3カテゴリを7カテゴリにし、参加者Aが求めていた「店の規模感」と「現在地からの距離」を加えました。「小規模」のような主観的な言葉には席数を添えて、解釈のぶれを抑えています。</p>
+    </div>
+
+    <div class="ba">
+      <div class="ba-row">
+        <figure><div class="phone"><img src="img/old-search.png" alt="改善前のタグ検索画面"></div><figcaption>改善前</figcaption></figure>
+        <figure>
+          <div class="phone">
+            <div class="scr">
+              <div class="t">シーン・空気感から探す</div>
+              <div class="c"><b>⑤ アクセス</b><div class="chips"><span class="chip">徒歩5分以内</span><span class="chip">10分以内</span><span class="chip">距離は問わない</span></div></div>
+              <div class="c"><b>⑥ 会話のしやすさ</b><div class="chips"><span class="chip on">隣の会話が聞こえにくい</span><span class="chip">話し声が気にならない</span><span class="chip">打ち合わせにも使える</span></div></div>
+              <div class="c"><b>⑦ 滞在スタイル</b><div class="chips"><span class="chip on">長時間の滞在OK</span><span class="chip">電源・Wi-Fiあり</span><span class="chip">読書や作業向き</span><span class="chip">短時間の利用が中心</span></div></div>
+              <div class="fade"><div class="btn">この条件で探す</div></div>
+            </div>
+          </div>
+          <figcaption>改善後（タグ検索の後半）<br><span class="unv">改善案（未検証）</span></figcaption>
+        </figure>
+        <div class="changes">
+          <h3>タグ検索</h3>
+          <ul class="dots">
+            <li>各カテゴリが扱う軸を1つにした（規模感・音・座席・色調と光・アクセス・会話のしやすさ・滞在スタイル）</li>
+            <li>参加者Aが代用していた「長時間の作業OK」「読書向き」は、⑥会話のしやすさと⑦滞在スタイルに分かれて、意図どおりに選べる形にした</li>
+            <li>規模には席数（〜10席／11〜30席／31席〜）を添えた</li>
+            <li>客層を表す「静かに過ごす人が多い」はタグから外し、傾向情報に移した。⑥には空間と音の記述だけを残している</li>
+            <li>カテゴリが増えて選ぶ負荷は上がるため、全カテゴリの選択は必須にせず、タグ1つでも検索できるようにした</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ba-row">
+        <figure><div class="phone"><img src="img/old-detail.png" alt="改善前の店舗詳細画面"></div><figcaption>改善前</figcaption></figure>
+        <figure>
+          <div class="phone">
+            <div class="scr">
+              <div class="ph"><span>店内写真（高忠実度版で掲載）</span></div>
+              <span style="align-self:flex-start;background:#15803d;color:#fff;font-weight:700;font-size:11.5px;border-radius:999px;padding:3px 9px">✓ オーナー公式の情報</span>
+              <b style="font-size:16px;margin-top:-6px">Lounge Cafe 閑月</b>
+              <span style="color:#6b7280;margin-top:-8px">京都駅 徒歩5分・10:00〜22:00</span>
+              <div class="card"><span>店舗運営者が直接管理・更新しています。口コミではありません。</span></div>
+              <div class="chips"><span class="chip">2〜3人用テーブルあり</span><span class="chip">BGMが中心</span><span class="chip">隣の会話が聞こえにくい</span></div>
+              <div class="dash">傾向情報・検索には使わない情報</div>
+              <div class="fade"><div class="btn">このお店を保存する</div></div>
+            </div>
+          </div>
+          <figcaption>改善後<br><span class="unv">改善案（未検証）</span></figcaption>
+        </figure>
+        <div class="changes">
+          <h3>店舗詳細</h3>
+          <ul class="dots">
+            <li>店内写真の枠を設け、高忠実度版で掲載する（P1）。写真は見た目の雰囲気、テキストは音や会話のしやすさ、と役割を分ける</li>
+            <li>「オーナー公式」を店名の上のラベルとして目立たせ、口コミではないと分かるようにした（P2）</li>
+            <li>客層や混雑度のように店が保証できない情報は、検索条件に入れず「傾向情報」として別枠に分け、「検索には使わない情報」と注記した。役割の違う情報は見た目でも分ける、というテーマ1の教訓を踏まえている</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3 style="margin-bottom:12px">変更後のタグ一覧</h3>
+      <div class="scroll">
+        <table style="background:var(--bg);border-radius:14px">
+          <thead><tr><th>カテゴリ（軸）</th><th>タグ</th></tr></thead>
+          <tbody>
+            <tr><td>① 店の規模感（広さ・構造）</td><td>小規模（〜10席）／中規模（11〜30席）／大規模（31席〜）／2階以上あり</td></tr>
+            <tr><td>② 音の環境（聞こえる音の種類）</td><td>全体的に静か／BGMが中心／話し声が中心</td></tr>
+            <tr><td>③ 座席のつくり（席の種類）</td><td>カウンター席あり／2〜3人用テーブルあり／ソファ席あり／一人席あり</td></tr>
+            <tr><td>④ 色調・光（色や光の印象）</td><td>落ち着いた照明／自然光が入る／植物がある</td></tr>
+            <tr><td>⑤ アクセス（現在地からの距離）</td><td>徒歩5分以内／10分以内／15分以内／距離は問わない</td></tr>
+            <tr><td>⑥ 会話のしやすさ（話しやすさ）</td><td>隣の会話が聞こえにくい／話し声が気にならない／打ち合わせにも使える</td></tr>
+            <tr><td>⑦ 滞在スタイル（過ごし方）</td><td>長時間の滞在OK／電源・Wi-Fiあり／読書や作業向き／短時間の利用が中心</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band" id="review" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">振り返り</span>
+      <h2>分かったこと、まだ分かっていないこと</h2>
+      <p>2名の探索的な調査なので、確かめられた範囲と確かめられなかった範囲を分けて整理しました。</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>問い</th><th>分かったこと</th><th>残った課題</th></tr></thead>
+        <tbody>
+          <tr><td>RQ1 テキストだけで判断できるか</td><td>2人とも保存まで完了し、判断は成立した</td><td>人に勧める場面では写真が足りない</td></tr>
+          <tr><td>RQ2 確信度は変わるか</td><td>上がらなかった（A：4→4、B：5→4）。Bはタグが目的と合っていなかったためと説明し、後の分析で軸の混在が原因だと分かった</td><td>談笑目的で何が足りなかったかまでは掘り下げられなかった</td></tr>
+          <tr><td>RQ3 公式情報の表示は信頼に効くか</td><td>情報源の信頼度は2人とも4。ラベルがなければ口コミの集約と誤認したという声があった</td><td>ラベルの有無を比べる設計ではなく、影響の大きさは測れていない</td></tr>
+          <tr><td>RQ4 3カテゴリで足りるか</td><td>足りなかった。量の問題ではなく、軸の混在という構造の問題だった</td><td>7カテゴリが意図どおり選ばれるかは未検証</td></tr>
+          <tr><td>RQ5 決め手は何か</td><td>Aは音の情報（静かさ）、Bはオーナーのメッセージ</td><td>—</td></tr>
+          <tr><td>RQ6 普段の不安の大きさ</td><td>不安があることは確認できた</td><td>程度を問う設問を設けておらず、大きさは測れなかった</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="margin-top:28px">
+      <span class="k">学んだこと</span>
+      <p>タスクが表面上は完了していても、選ばれた中身が利用者の意図と食い違っていることがある。行動の裏にある理由まで踏み込んで見ることで、誤った設計判断を避けられると学びました。</p>
+    </div>
+
+    <div style="margin-top:56px">
+      <h3 style="margin-bottom:18px">次のステップ（ラウンド2）</h3>
+      <ol class="next">
+        <li><b>再設計したタグが機能するか</b><p>代用されていた「長時間の作業OK」「読書向き」が、⑥⑦に分かれて正しく使われるかを確かめる</p></li>
+        <li><b>カテゴリ増加による選ぶ負荷</b><p>3から7に増えた影響と、折りたたみや優先表示などの見せ方の違いを比べる</p></li>
+        <li><b>オーナー発信の乖離リスク</b><p>利用者がオーナー発信をどこまで信じ、どんな場面で疑うのかを確かめる</p></li>
+        <li><b>「店の方針」として読まれる傾向</b><p>タグを仕様として見せた場合と方針として見せた場合で、解釈と信頼度を比べる</p></li>
+        <li><b>Vibeの入口が使われるか</b><p>ホームのVibeから入る形と、7カテゴリを直接選ぶ形で、目的の店にたどり着けるかを比べる</p></li>
+        <li><b>削除したタグの影響</b><p>「静かに過ごす人が多い」など、今回タグから外した表現がなくても目的の店を選べるかを確かめる</p></li>
+        <li><b>談笑目的のニーズ</b><p>参加者Bの「タグが目的と合っていなかった」の中身を掘り下げる</p></li>
+        <li><b>調査の広げ方</b><p>知人以外にも参加者を広げ、カードソーティングで利用者自身にタグを分類してもらう</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="appendix">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab">付録</span>
+      <h2>Vibelleの全体像：研究のあとに広げた設計</h2>
+      <p>本編で検証したのは、利用者側の「タグ検索 → 店舗詳細 → 保存」までです。付録は、その結果をもとに利用者側とオーナー側の全体を設計したもので、ここに載せた設計はすべて未検証です。</p>
+    </div>
+    <div class="demo-box">
+      <div style="display:grid;gap:6px"><b style="font-size:19px">動くデモ</b><p>利用者側とオーナー側の全画面を操作できます。画面の横に、その画面の仕様が表示されます。入力した内容はご自身のブラウザにだけ保存され、ほかの人には影響しません。店舗はすべて架空のサンプルです。</p></div>
+      <a class="cbtn" href="demo/">デモを開く →</a>
+    </div>
+    <h3 style="margin-bottom:14px">利用者側</h3>
+    <div class="gal" id="gal-u" tabindex="0" aria-label="利用者側の画面"><figure><div class="phone dk"><img src="img/hf-home.png" alt="SearchとVibeのタイルが並ぶホーム画面" loading="lazy"></div><figcaption><b>ホーム</b>店名で探す「Search」と、過ごし方で探す「Vibe」。選ぶと件数が出る</figcaption></figure><figure><div class="phone dk"><img src="img/hf-vibe.png" alt="7カテゴリのタグを選ぶ画面" loading="lazy"></div><figcaption><b>Vibeを細かく選ぶ</b>研究で検証した7カテゴリのタグ画面。件数がその場で変わる</figcaption></figure><figure><div class="phone dk"><img src="img/hf-results.png" alt="写真付きの店が2列に並ぶ検索結果" loading="lazy"></div><figcaption><b>検索結果</b>選んだ条件と一致したタグを色で示す</figcaption></figure><figure><div class="phone dk"><img src="img/hf-detail.png" alt="オーナーの吹き出しと写真・基本情報が並ぶ店舗ページ" loading="lazy"></div><figcaption><b>店舗ページ</b>オーナーの吹き出しと、写真・基本情報</figcaption></figure><figure><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きのお店の紹介が並ぶ店舗ページの続き" loading="lazy"></div><figcaption><b>店舗ページ（続き）</b>写真付きのお店の紹介（4つまで）</figcaption></figure><figure><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div><figcaption><b>共有</b>友人に送る用のカードにまとめる</figcaption></figure></div>
+    <div class="galnav"><button type="button" data-gal="gal-u" data-dir="-1" aria-label="前へ">←</button><button type="button" data-gal="gal-u" data-dir="1" aria-label="次へ">→</button></div>
+    <h3 class="sub-h">オーナー側</h3>
+    <div class="gal" id="gal-o" tabindex="0" aria-label="オーナー側の画面"><figure><div class="phone dk"><img src="img/hf-odash.png" alt="オーナーのダッシュボード" loading="lazy"></div><figcaption><b>ダッシュボード</b>保存数、報告、保存した人の傾向</figcaption></figure><figure><div class="phone dk"><img src="img/hf-otags.png" alt="オーナーが雰囲気タグを選ぶ画面" loading="lazy"></div><figcaption><b>雰囲気タグ</b>①は席数、⑤は徒歩分から自動で決まる</figcaption></figure><figure><div class="phone dk"><img src="img/hf-obasic.png" alt="駅の候補が出ている基本情報の編集画面" loading="lazy"></div><figcaption><b>基本情報</b>駅・バス停は候補から選ぶ。定休日は複数選べる</figcaption></figure></div>
+    <div class="galnav"><button type="button" data-gal="gal-o" data-dir="-1" aria-label="前へ">←</button><button type="button" data-gal="gal-o" data-dir="1" aria-label="次へ">→</button></div>
+    <h3 class="sub-h">研究から設計に反映したこと</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>設計</th><th>理由</th><th>状態</th></tr></thead><tbody><tr><td>Vibe（過ごし方のタイル）を入口にし、7カテゴリは「細かく選ぶ」画面に置いた</td><td>元の構想の形を残しつつ、検証したタグ画面はそのまま使うため</td><td>入口の形は未検証</td></tr><tr><td>件数を見てから結果へ進む。0件のときは、外すと見つかる条件を示す</td><td>7カテゴリで絞ると0件になりやすいため</td><td>未検証</td></tr><tr><td>検索条件と一致したタグを色で示す</td><td>参加者Bの改善案</td><td>未検証</td></tr><tr><td>友人に送るための共有カード</td><td>「判断」と「共有」は別のタスクだった（テーマ3・P1）</td><td>未検証</td></tr><tr><td>店舗確認の手続きと、最終更新日の表示</td><td>「オーナー公式」が信頼される前提を守るため</td><td>未検証</td></tr><tr><td>実際と違った点の匿名の報告</td><td>自分で挙げた「実態より良く見せる」リスクへの対策</td><td>未検証</td></tr><tr><td>今日の様子（傾向情報）を別枠で表示</td><td>客層や混み具合は検索に使わない（改善点4）</td><td>未検証</td></tr><tr><td>席数から規模、徒歩分からアクセスのタグを自動で決める</td><td>主観的な表現のぶれを抑えるため（改善点3）</td><td>未検証</td></tr><tr><td>利用者のプロフィールは「よく使うシーン」だけ必須。性別・年代・職業は任意で、オーナー向けの集計にだけ使う</td><td>店選びを左右したのは属性より利用シーンだったため</td><td>未検証</td></tr><tr><td>④に「明るい照明」、⑥に「にぎやかに話せる」を追加</td><td>明るさが売りの店、にぎやかさを伝えたい店に対応するため。⑥は客層ではなく話しやすさの方針として扱う</td><td>未検証。②「話し声が中心」と区別できるかを確かめる</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:12px">ハイファイ版では配色を変え、選択した状態を研究版の青から銅色にしています。</p>
+    <h3 class="sub-h">最初の構想（Figmaのワイヤーフレーム）</h3>
+    <p class="note" style="margin-bottom:14px">研究の前に描いた、利用者とオーナーの両方を含む構想です。</p>
+    <div class="gal" id="gal-w" tabindex="0" aria-label="Vibelleのワイヤーフレーム一覧">
+      <figure><div class="phone"><img src="img/v-login.png" alt="利用者かオーナーかを選ぶ最初の画面"></div><figcaption><b>はじめの画面</b>利用者とオーナーを選ぶ</figcaption></figure>
+      <figure><div class="phone"><img src="img/v-home.png" alt="検索窓と雰囲気タグが並ぶホーム画面"></div><figcaption><b>ホーム</b>検索と雰囲気から探す入口</figcaption></figure>
+      <figure><div class="phone"><img src="img/v-list.png" alt="選んだ条件と店のカードが並ぶ検索結果画面"></div><figcaption><b>検索結果</b>選んだ条件と店の一覧</figcaption></figure>
+      <figure><div class="phone"><img src="img/v-store.png" alt="オーナーのメッセージと写真が並ぶ店舗ページ"></div><figcaption><b>店舗ページ</b>オーナーのメッセージと店の紹介</figcaption></figure>
+      <figure><div class="phone"><img src="img/v-business.png" alt="オーナーが店の状況を発信する画面"></div><figcaption><b>オーナー：店の発信</b>営業状況や店の様子を伝える</figcaption></figure>
+      <figure><div class="phone"><img src="img/v-owner.png" alt="店名や自己紹介、タグを登録するオーナーのプロフィール編集画面"></div><figcaption><b>オーナー：プロフィール編集</b>店名・紹介文・タグ（3つまで）</figcaption></figure>
+    </div>
+    <div class="galnav">
+      <button type="button" data-gal="gal-w" data-dir="-1" aria-label="前へ">←</button>
+      <button type="button" data-gal="gal-w" data-dir="1" aria-label="次へ">→</button>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="me">大西 皓</span>
+    <span class="note">Google UXデザイン プロフェッショナル認定 修了 ／ カフェ雰囲気マッチングアプリ「Vibelle」ケーススタディ ／ 2026年 ／ <a href="demo/" style="color:inherit">動くデモ</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const step=g=>{const f=g.querySelector('figure');return f?f.getBoundingClientRect().width+20:240};
+  for(const btn of document.querySelectorAll('[data-gal]')){btn.addEventListener('click',()=>{const g=document.getElementById(btn.dataset.gal);if(g)g.scrollBy({left:(+btn.dataset.dir)*step(g),behavior:'smooth'})})}
+  for(const g of document.querySelectorAll('.gal')){g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();g.scrollBy({left:step(g),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:-step(g),behavior:'smooth'})}})}
+  const lab=()=>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}};
+  lab();
+}
+</script>
+</body>
+</html>
