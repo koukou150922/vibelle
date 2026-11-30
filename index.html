@@ -28,7 +28,11 @@ ul,ol{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
 .serif{font-family:var(--serif)}
 .ib{display:inline-block}
-h1,h2,h3,figcaption,.badge,.toc .t,.toc .d,.k,.case dt,summary,.next b{word-break:auto-phrase}
+/* 文節（言葉のまとまり）で改行する。末尾の BudouX が <wbr> を入れて html に .bx を付け、<wbr> の位置で改行する。
+   auto-phrase は BudouX が動くまでと、動かなかったときの代わり。
+   長い英数字（URLなど）は overflow-wrap で折り返して、横にはみ出さないようにする */
+body{word-break:auto-phrase;overflow-wrap:anywhere}
+html.bx body{word-break:keep-all}
 .note{font-size:14px;color:var(--sub);line-height:1.8}
 .unv{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;border:1.5px dashed currentColor;color:var(--warn);border-radius:999px;padding:1px 11px;letter-spacing:.02em}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
@@ -154,7 +158,7 @@ a.zoom:hover .phone{box-shadow:0 22px 40px -22px rgba(0,0,0,.55)}
 .pri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 .pri div{border-radius:4px;padding:18px 20px;display:grid;gap:6px;align-content:start;background:var(--card);border:1px solid var(--line)}
 .pri .p0{background:var(--green);color:#fff;border-color:var(--green)}
-.pri .tag{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1}
+.pri .tag{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.3}
 .pri p{font-size:15px;line-height:1.8}
 .next{list-style:none;padding:0;display:grid;gap:10px}
 .next li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px}
@@ -222,7 +226,7 @@ dialog#lb img{width:100%;height:auto;border-radius:10px;background:#fff}
 dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,26,23,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "sum" "role" "stage"}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "sum" "stage" "role"}
   .sum ol{grid-template-columns:minmax(0,1fr)}
   .sum li{border-top:1px solid var(--line);padding:14px 0}
   .sum li:first-child{border-top:0}
@@ -233,10 +237,9 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   .blk{grid-template-columns:minmax(0,1fr)}
   .themes{grid-template-columns:minmax(0,1fr)}
   .toc ol{grid-template-columns:minmax(0,1fr)}
-  .figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .figs .phone{border-width:4px;border-radius:14px}
-  .figs figcaption{font-size:13px}
-  .figs figcaption b{font-size:13.5px}
+  .figs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+  .figs figure{flex:none;width:72%;scroll-snap-align:start}
+  .figs .phone{border-width:6px;border-radius:22px}
   .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .pair .phone{border-width:5px;border-radius:18px}
   .trow{grid-template-columns:minmax(0,1fr) auto}
@@ -293,7 +296,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
     </div>
     <h1><span class="ib">カフェ雰囲気</span><span class="ib">マッチングアプリ「Vibelle」</span></h1>
     <p class="q"><span class="ib">カフェの選択肢は、</span><span class="ib">迷わず選べるか</span></p>
-    <p class="intro">商談や友人との談笑など、目的に合うカフェを来店前に見つけるためのアプリです。2人に試作品を使ってもらい、選ぶ途中の迷いを見つけて、選択肢を作り直しました。</p>
+    <p class="intro">2人とも店は選べました。ただ、目的に合う選択肢がなく、近い言葉で代用していました。そこで、選択肢のまとまりを3つから7つに作り直しました（未検証）。Vibelleは、商談や友人との談笑など、目的に合うカフェを来店前に見つけるためのアプリです。</p>
     <blockquote class="str">
       <p class="k">私の強み</p>
       <p class="big">聞いて、分解する</p>
@@ -308,7 +311,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   <div class="stage" aria-label="選択肢を選ぶ画面の改善前と改善後">
     <figure>
       <a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の画面。3つのまとまりに選択肢が4つずつ並ぶ"></div></a>
-      <figcaption><span class="ck">改善前</span><b>3つのまとまり</b>1つのまとまりに、答える内容の違う選択肢が混ざっていた</figcaption>
+      <figcaption><span class="ck">改善前</span><b>3つのまとまり</b>「何人で行くか」と「どう過ごすか」が、1つのまとまりに混ざっていた</figcaption>
     </figure>
     <span class="arrow" aria-hidden="true">→</span>
     <figure>
@@ -337,7 +340,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   <ol>
     <li><a href="#research"><span class="n">01</span><span class="t">調べたこと</span><span class="d">写真を外して、文字の情報だけで選べるかを試した</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#findings"><span class="n">02</span><span class="t">分かったこと</span><span class="d">保存はできた。でも、選んだ理由がずれていた</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#cause"><span class="n">03</span><span class="t">迷った理由</span><span class="d">1つのまとまりに、違う問いが混ざっていた</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#cause"><span class="n">03</span><span class="t">迷った理由</span><span class="d">「何人で行くか」と「どう過ごすか」が混ざっていた</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#redesign"><span class="n">04</span><span class="t">見直したこと</span><span class="d">1つのまとまりでは、1つのことだけを聞く</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#review"><span class="n">05</span><span class="t">振り返り</span><span class="d">確かめられたことと、まだ確かめていないこと</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#appendix"><span class="n">06</span><span class="t">アプリ全体の設計</span><span class="d">研究のあとに広げた設計と、動くデモ</span><span class="go" aria-hidden="true">↓</span></a></li>
@@ -367,7 +370,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="オーナーからの公式情報とメッセージが並ぶ店の詳細画面" loading="lazy"></div></a><figcaption><b><span class="s">2</span>店の詳細を見る</b>選択肢とオーナーのメッセージで判断する</figcaption></figure>
       <figure><a class="zoom" href="img/old-saved.png" data-zoom=""><div class="phone"><img src="img/old-saved.png" alt="「保存しました」と表示された画面" loading="lazy"></div></a><figcaption><b><span class="s">3</span>保存する</b>行きたいと思えば保存する</figcaption></figure>
     </div>
-    <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置き、文字の情報だけで判断してもらいました。画像を押すと拡大します。</p>
+    <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置き、文字の情報だけで判断してもらいました。画像を押すと拡大します。スマホでは横にずらすと次の画面が見られます。</p>
 
     <div class="blocks">
       <div class="blk"><span class="k">調べ方</span><div class="v"><p>利用する場面が対照的な2人に試作品を操作してもらい、操作のあとで選んだ理由を聞きました。参加者Aは商談、参加者Bは友人との談笑を想定しています。</p><p>人数が少ないため、ここで得たことは傾向ではなく、次に確かめる仮説として扱っています。オーナー側への調査は実施が難しく、今回は利用者側に絞りました。</p></div></div>
@@ -407,7 +410,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
             <li>普段の不安（問い6）は、場面の設定を伝える前に聞き、設定に引きずられないようにした</li>
             <li>「保存しますか？」とは聞かず、気になったら保存してと伝えて、自然に保存するかを見た</li>
             <li>5段階の各点の意味を書いたカードを用意し、2人に同じ基準で答えてもらった</li>
-            <li>操作時間や誤操作の数は、2名の探索的な調査には合わないと考えて使わなかった</li>
+            <li>操作時間や誤操作の数は、2名の探索的な調査（何が問題かを探すための少人数の調査）には合わないと考えて使わなかった</li>
             <li>調査の形式は、進行役が同席して観察するユーザビリティテスト。未完成の動きは裏で人が補う方法（オズの魔法使い法）を取った</li>
           </ul>
         </div>
@@ -439,7 +442,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       <h2 id="h-findings"><span class="ib">2人とも保存できた。</span><span class="ib">でも、選んだ理由は</span><span class="ib">目的とずれていた</span></h2>
       <p class="kind">結果・分析</p>
     </div>
-    <p class="metaline"><span>発言と行動を親和図で整理</span><span>テーマ6つ</span><span>最優先の課題1つ</span></p>
+    <p class="metaline"><span>発言と行動を親和図（似た発言を集めて分類する方法）で整理</span><span>テーマ6つ</span><span>最優先の課題1つ</span></p>
     <p class="lead">2人とも店を選んで保存できました。ただし、自分の目的に合う選択肢が見つからず、表示された言葉を別の意味に解釈して選ぶ場面がありました。操作を終えられても、迷わず選べていたわけではありません。</p>
 
     <div class="blocks">
@@ -454,7 +457,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       <summary>見つかった6つのテーマを見る</summary>
       <div class="more-body">
         <div class="themes">
-          <div class="theme"><span class="n">テーマ1（最優先）</span><b>1つのまとまりに答える内容の違う選択肢が混ざり、比べて選べていない</b><p>詳しくは「03 迷った理由」へ。</p></div>
+          <div class="theme"><span class="n">テーマ1（最優先）</span><b>「何人で行くか」と「どう過ごすか」が1つのまとまりに混ざり、比べて選べていない</b><p>詳しくは「03 迷った理由」へ。</p></div>
           <div class="theme"><span class="n">テーマ2</span><b>オーナーの発信は「嘘がない」「意図が読める」と信頼された</b><p>ただし「公式」の表示がないと、口コミの集まりと誤解されていた。</p></div>
           <div class="theme"><span class="n">テーマ3</span><b>判断はできたが、人に勧めるには写真が足りない</b><p>写真は見た目の雰囲気、文字は音や話しやすさ。判断に使う材料が違う。</p></div>
           <div class="theme"><span class="n">テーマ4</span><b>複数の条件を同時に選べる探し方が新しいと感じられた</b><p>SNSや地図アプリは、言葉で1つずつ検索する形が中心。</p></div>
@@ -471,10 +474,10 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   <div class="wrap">
     <div class="chead">
       <span class="num">03</span>
-      <h2 id="h-cause"><span class="ib">1つのまとまりに、</span><span class="ib">答える内容の違う選択肢が</span><span class="ib">混ざっていた</span></h2>
+      <h2 id="h-cause"><span class="ib">「何人で行くか」と</span><span class="ib">「どう過ごすか」が、</span><span class="ib">1つのまとまりに</span><span class="ib">混ざっていた</span></h2>
       <p class="kind">原因の特定・優先度の判断</p>
     </div>
-    <p class="metaline"><span>参加者Aの選び方を分解</span><span>参加者Bの発言で裏づけ</span><span>優先度 P0〜P2</span></p>
+    <p class="metaline"><span>参加者Aの選び方を分解</span><span>参加者Bの発言で裏づけ</span><span>優先度 P0（最優先）〜P2（その後）</span></p>
     <p class="lead">同じまとまりに、「何人で行くか」と「店でどう過ごすか」のように、答える内容の違う選択肢が混ざっていました。そのため、何を基準に選べばよいか分かりにくくなっていたと考えました。</p>
 
     <div class="split" role="list" aria-label="参加者Aが「誰と行くか・どう過ごすか」のまとまりで選んだもの">
@@ -493,9 +496,9 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       <div class="blk"><span class="k">優先度の判断</span><div class="v"><p>保存は完了していたので、操作の成否だけを見れば問題はありません。しかし、それは目的と違う選択肢で代用した結果でした。雰囲気で店を探すという、アプリの中心の機能が働いていないため、これを最優先にしました。</p></div></div>
     </div>
     <div class="pri" role="list" aria-label="課題の優先度">
-      <div class="p0" role="listitem"><span class="tag">P0</span><b>選択肢の作り直し</b><p>目的と違う選択肢で代用されていた。アプリの中心の機能に関わる。</p></div>
-      <div role="listitem"><span class="tag">P1</span><b>写真と、人への共有</b><p>判断はできている。ただ、人に勧めにくいことは利用の広がりに直結する。</p></div>
-      <div role="listitem"><span class="tag">P2</span><b>強みの伝え方</b><p>公式の表示、複数条件の検索、加工のない情報。不具合ではなく伝え方の課題。</p></div>
+      <div class="p0" role="listitem"><span class="tag">P0（最優先）</span><b>選択肢の作り直し</b><p>目的と違う選択肢で代用されていた。アプリの中心の機能に関わる。</p></div>
+      <div role="listitem"><span class="tag">P1（次に対応）</span><b>写真と、人への共有</b><p>判断はできている。ただ、人に勧めにくいことは利用の広がりに直結する。</p></div>
+      <div role="listitem"><span class="tag">P2（その後）</span><b>強みの伝え方</b><p>公式の表示、複数条件の検索、加工のない情報。不具合ではなく伝え方の課題。</p></div>
     </div>
   </div>
 </section>
@@ -515,7 +518,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
     <h3 class="sub-h"><span class="serif">SCREEN 1</span>選択肢を選ぶ画面</h3>
     <div class="pair">
       <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の選択肢の画面" loading="lazy"></div></a><figcaption><b>改善前</b>3つのまとまり・12の選択肢</figcaption></figure>
-      <figure><a class="zoom" href="img/new-search-full.png" data-zoom=""><div class="phone"><img src="img/new-search-latter.png" alt="改善後の選択肢の画面の後半。⑤アクセスから⑦滞在スタイル" loading="lazy"></div></a><figcaption><b>改善後（画面の後半）</b>押すと①〜⑦の全体を表示<br><span class="unv">未検証</span></figcaption></figure>
+      <figure><div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後の選択肢の画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後の選択肢の画面。①店の規模感から⑦滞在スタイルまでの7つのまとまり" loading="lazy"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div><figcaption><b>改善後</b><span class="ib">中をスクロールすると</span><span class="ib">①〜⑦の全体を見られる</span><br><span class="unv">未検証</span></figcaption></figure>
     </div>
     <div class="blocks">
       <div class="blk"><span class="k">7つのまとまり</span><div class="v"><p>①店の規模感　②音の環境　③座席のつくり　④色調・光　⑤アクセス　⑥会話のしやすさ　⑦滞在スタイル。1つのまとまりが聞くことは1つだけです。</p></div></div>
@@ -566,11 +569,11 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       <p class="kind">振り返り・次の調査</p>
     </div>
     <p class="metaline"><span>問い6つの結果</span><span>調査の限界</span><span>次に確かめること8つ</span></p>
-    <p class="lead">2名の探索的な調査なので、言えることには限りがあります。確かめられた範囲と、まだ確かめていない範囲を分けて整理しました。</p>
+    <p class="lead">2名の探索的な調査（何が問題かを探すための少人数の調査）なので、言えることには限りがあります。確かめられた範囲と、まだ確かめていない範囲を分けて整理しました。</p>
 
     <div class="blocks">
       <div class="blk"><span class="k">学んだこと</span><div class="v"><p>操作を終えられていても、選んだ中身が目的とずれていることがあります。理由まで聞いて分解しなければ、問題がないと判断するところでした。</p></div></div>
-      <div class="blk"><span class="k">確かめられたこと</span><div class="v"><p>写真がなくても、文字の情報で店を選ぶことはできました（2人とも保存まで完了）。ただし、選んだあとの確信度は上がりませんでした（A：4→4、B：5→4）。</p></div></div>
+      <div class="blk"><span class="k">確かめられたこと</span><div class="v"><p>写真がなくても、文字の情報で店を選ぶことはできました（2人とも保存まで完了）。ただし、選んだあとの確信度は上がりませんでした（5段階で、A：4→4、B：5→4）。</p></div></div>
       <div class="blk"><span class="k">まだ分からないこと</span><div class="v"><p>見直した7つのまとまりが、意図どおりに選ばれるかは未検証です。参加者は知人2名のため、評価が甘くなっている可能性もあります。</p></div></div>
       <div class="blk"><span class="k">次に確かめること</span><div class="v">
         <ol class="next">
@@ -588,7 +591,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
           <thead><tr><th>問い</th><th>分かったこと</th><th>残った課題</th></tr></thead>
           <tbody>
             <tr><td>1 文字だけで判断できるか</td><td>2人とも保存まで完了し、判断はできた</td><td>人に勧める場面では写真が足りない</td></tr>
-            <tr><td>2 確信度は変わるか</td><td>上がらなかった（A：4→4、B：5→4）。Bは選択肢が目的と合っていなかったためと説明し、後の分析でまとまりの混在が原因と分かった</td><td>談笑の場面で何が足りなかったかまでは掘り下げられなかった</td></tr>
+            <tr><td>2 確信度は変わるか</td><td>上がらなかった（5段階で、A：4→4、B：5→4）。Bは選択肢が目的と合っていなかったためと説明し、後の分析でまとまりの混在が原因と分かった</td><td>談笑の場面で何が足りなかったかまでは掘り下げられなかった</td></tr>
             <tr><td>3 公式の表示は信頼に効くか</td><td>情報源の信頼度は2人とも5段階の4。表示がなければ口コミの集まりと誤解した、という声があった</td><td>表示の有無を比べる設計ではなく、影響の大きさは測れていない</td></tr>
             <tr><td>4 3つのまとまりで足りるか</td><td>足りなかった。数の問題ではなく、答える内容が混ざるというつくりの問題だった</td><td>7つのまとまりが意図どおり選ばれるかは未検証</td></tr>
             <tr><td>5 決め手は何か</td><td>Aは音の情報（静かさ）、Bはオーナーのメッセージ</td><td>—</td></tr>
@@ -680,7 +683,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
       </div>
     </details>
     <details class="more">
-      <summary>最初の構想（Figmaのワイヤーフレーム）を見る</summary>
+      <summary>最初の構想（Figmaのワイヤーフレーム＝線だけで描いた画面の下書き）を見る</summary>
       <div class="more-body">
         <p class="note">調査の前に描いた、利用者とオーナーの両方を含む構想です。</p>
         <div>
@@ -794,6 +797,26 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
     lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
     lb.querySelector('.x').addEventListener('click',()=>lb.close());
   }
+}
+</script>
+<script type="module">
+// 文節で改行：BudouX で文節の区切りに <wbr> を入れる。Chrome の auto-phrase だけだと「方／法」のような途中の改行が残るため、
+// auto-phrase が効くブラウザでも動かす（auto-phrase は、この処理が動くまでと、動かなかったときの代わり）。
+// 編集モード（?edit）では動かさない。保存される HTML に <wbr> を混ぜないため
+if(!/[?&]edit(?:[=&]|$)/.test(location.search)){
+  Promise.all([import('./vendor/budoux/parser.js'),import('./vendor/budoux/ja.js')]).then(([{Parser},{model}])=>{
+    const parser=new Parser(model);
+    const jp=/[぀-ヿ㐀-鿿]/;
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:t=>jp.test(t.data)&&!t.parentElement.closest('script,style,nav,dialog')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+    const nodes=[];for(let t=walker.nextNode();t;t=walker.nextNode())nodes.push(t);
+    for(const t of nodes){
+      const parts=parser.parse(t.data);if(parts.length<2)continue;
+      const f=document.createDocumentFragment();
+      parts.forEach((p,i)=>{if(i)f.append(document.createElement('wbr'));f.append(p)});
+      t.replaceWith(f);
+    }
+    document.documentElement.classList.add('bx');
+  }).catch(()=>{});
 }
 </script>
 <script>
