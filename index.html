@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>カフェ雰囲気マッチングアプリ「Vibelle」ケーススタディ｜大西 皓</title>
 <meta name="description" content="写真を外し、文字の情報だけで目的に合うカフェを選べるかを2人で試したUXケーススタディ。選ぶ途中の迷いから選択肢の構造の問題を見つけ、3つのまとまりを7つに整理し直しました。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE  a case study for hiring managers who skim: conclusion first, plain words, no hype
    IDEA   the same printed-portfolio look as 大西皓's main portfolio (off-white paper, deep green ink, serif labels)
@@ -308,7 +307,7 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
 
   <div class="stage" aria-label="選択肢を選ぶ画面の改善前と改善後">
     <figure>
-      <a class="zoom" href="img/old-search.png" data-zoom><div class="phone"><img src="img/old-search.png" alt="改善前の画面。3つのまとまりに選択肢が4つずつ並ぶ"></div></a>
+      <a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の画面。3つのまとまりに選択肢が4つずつ並ぶ"></div></a>
       <figcaption><span class="ck">改善前</span><b>3つのまとまり</b>1つのまとまりに、答える内容の違う選択肢が混ざっていた</figcaption>
     </figure>
     <span class="arrow" aria-hidden="true">→</span>
@@ -364,9 +363,9 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
     </div>
 
     <div class="figs" role="group" aria-label="調査で使った試作品の流れ">
-      <figure><a class="zoom" href="img/old-search.png" data-zoom><div class="phone"><img src="img/old-search.png" alt="雰囲気の選択肢が3つのまとまりに並ぶ画面" loading="lazy"></div></a><figcaption><b><span class="s">1</span>選択肢を選ぶ</b>3つのまとまりから、目的に合うものを選ぶ</figcaption></figure>
-      <figure><a class="zoom" href="img/old-detail.png" data-zoom><div class="phone"><img src="img/old-detail.png" alt="オーナーからの公式情報とメッセージが並ぶ店の詳細画面" loading="lazy"></div></a><figcaption><b><span class="s">2</span>店の詳細を見る</b>選択肢とオーナーのメッセージで判断する</figcaption></figure>
-      <figure><a class="zoom" href="img/old-saved.png" data-zoom><div class="phone"><img src="img/old-saved.png" alt="「保存しました」と表示された画面" loading="lazy"></div></a><figcaption><b><span class="s">3</span>保存する</b>行きたいと思えば保存する</figcaption></figure>
+      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="雰囲気の選択肢が3つのまとまりに並ぶ画面" loading="lazy"></div></a><figcaption><b><span class="s">1</span>選択肢を選ぶ</b>3つのまとまりから、目的に合うものを選ぶ</figcaption></figure>
+      <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="オーナーからの公式情報とメッセージが並ぶ店の詳細画面" loading="lazy"></div></a><figcaption><b><span class="s">2</span>店の詳細を見る</b>選択肢とオーナーのメッセージで判断する</figcaption></figure>
+      <figure><a class="zoom" href="img/old-saved.png" data-zoom=""><div class="phone"><img src="img/old-saved.png" alt="「保存しました」と表示された画面" loading="lazy"></div></a><figcaption><b><span class="s">3</span>保存する</b>行きたいと思えば保存する</figcaption></figure>
     </div>
     <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置き、文字の情報だけで判断してもらいました。画像を押すと拡大します。</p>
 
@@ -515,8 +514,8 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
 
     <h3 class="sub-h"><span class="serif">SCREEN 1</span>選択肢を選ぶ画面</h3>
     <div class="pair">
-      <figure><a class="zoom" href="img/old-search.png" data-zoom><div class="phone"><img src="img/old-search.png" alt="改善前の選択肢の画面" loading="lazy"></div></a><figcaption><b>改善前</b>3つのまとまり・12の選択肢</figcaption></figure>
-      <figure><a class="zoom" href="img/new-search-full.png" data-zoom><div class="phone"><img src="img/new-search-latter.png" alt="改善後の選択肢の画面の後半。⑤アクセスから⑦滞在スタイル" loading="lazy"></div></a><figcaption><b>改善後（画面の後半）</b>押すと①〜⑦の全体を表示<br><span class="unv">未検証</span></figcaption></figure>
+      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の選択肢の画面" loading="lazy"></div></a><figcaption><b>改善前</b>3つのまとまり・12の選択肢</figcaption></figure>
+      <figure><a class="zoom" href="img/new-search-full.png" data-zoom=""><div class="phone"><img src="img/new-search-latter.png" alt="改善後の選択肢の画面の後半。⑤アクセスから⑦滞在スタイル" loading="lazy"></div></a><figcaption><b>改善後（画面の後半）</b>押すと①〜⑦の全体を表示<br><span class="unv">未検証</span></figcaption></figure>
     </div>
     <div class="blocks">
       <div class="blk"><span class="k">7つのまとまり</span><div class="v"><p>①店の規模感　②音の環境　③座席のつくり　④色調・光　⑤アクセス　⑥会話のしやすさ　⑦滞在スタイル。1つのまとまりが聞くことは1つだけです。</p></div></div>
@@ -528,8 +527,8 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
 
     <h3 class="sub-h"><span class="serif">SCREEN 2</span>店の詳細画面</h3>
     <div class="pair">
-      <figure><a class="zoom" href="img/old-detail.png" data-zoom><div class="phone"><img src="img/old-detail.png" alt="改善前の店の詳細画面" loading="lazy"></div></a><figcaption><b>改善前</b>公式の表示が小さく、写真の枠もない</figcaption></figure>
-      <figure><a class="zoom" href="img/new-detail.png" data-zoom><div class="phone"><img src="img/new-detail.png" alt="改善後の店の詳細画面。オーナー公式の情報の表示、選択肢、傾向情報の枠" loading="lazy"></div></a><figcaption><b>改善後</b>公式の表示・写真・傾向情報を分けた<br><span class="unv">未検証</span></figcaption></figure>
+      <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="改善前の店の詳細画面" loading="lazy"></div></a><figcaption><b>改善前</b>公式の表示が小さく、写真の枠もない</figcaption></figure>
+      <figure><a class="zoom" href="img/new-detail.png" data-zoom=""><div class="phone"><img src="img/new-detail.png" alt="改善後の店の詳細画面。オーナー公式の情報の表示、選択肢、傾向情報の枠" loading="lazy"></div></a><figcaption><b>改善後</b>公式の表示・写真・傾向情報を分けた<br><span class="unv">未検証</span></figcaption></figure>
     </div>
     <div class="blocks">
       <div class="blk"><span class="k">オーナー公式</span><div class="v"><p>「オーナー公式の情報」を店名の上に大きく表示し、口コミではないと分かるようにしました（P2）。</p></div></div>
@@ -634,20 +633,20 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
 
     <h3 class="sub-h"><span class="serif">USER</span>利用者側の主な画面</h3>
     <div class="gal" id="gal-u" tabindex="0" aria-label="利用者側の画面。左右にスクロールできます">
-      <figure><a class="zoom" href="img/hf-home.png" data-zoom><div class="phone dk"><img src="img/hf-home.png" alt="SearchとVibeのタイルが並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>店名で探す「Search」と、過ごし方で探す「Vibe」</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-vibe.png" data-zoom><div class="phone dk"><img src="img/hf-vibe.png" alt="7つのまとまりの選択肢を選ぶ画面" loading="lazy"></div></a><figcaption><b>細かく選ぶ</b>04で見直した7つのまとまり。件数がその場で変わる</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-results.png" data-zoom><div class="phone dk"><img src="img/hf-results.png" alt="写真付きの店が2列に並ぶ検索結果" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と一致した選択肢を色で示す</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-detail.png" data-zoom><div class="phone dk"><img src="img/hf-detail.png" alt="オーナーの吹き出しと写真・基本情報が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーの言葉と、写真・基本情報</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-detail2.png" data-zoom><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きのお店の紹介が並ぶ店舗ページの続き" loading="lazy"></div></a><figcaption><b>店舗ページ（続き）</b>写真付きのお店の紹介（4つまで）</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-share.png" data-zoom><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div></a><figcaption><b>共有</b>友人に送る用のカードにまとめる</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-home.png" data-zoom=""><div class="phone dk"><img src="img/hf-home.png" alt="SearchとVibeのタイルが並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>店名で探す「Search」と、過ごし方で探す「Vibe」</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-vibe.png" data-zoom=""><div class="phone dk"><img src="img/hf-vibe.png" alt="7つのまとまりの選択肢を選ぶ画面" loading="lazy"></div></a><figcaption><b>細かく選ぶ</b>04で見直した7つのまとまり。件数がその場で変わる</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-results.png" data-zoom=""><div class="phone dk"><img src="img/hf-results.png" alt="写真付きの店が2列に並ぶ検索結果" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と一致した選択肢を色で示す</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-detail.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail.png" alt="オーナーの吹き出しと写真・基本情報が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーの言葉と、写真・基本情報</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-detail2.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きのお店の紹介が並ぶ店舗ページの続き" loading="lazy"></div></a><figcaption><b>店舗ページ（続き）</b>写真付きのお店の紹介（4つまで）</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-share.png" data-zoom=""><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div></a><figcaption><b>共有</b>友人に送る用のカードにまとめる</figcaption></figure>
     </div>
     <div class="galnav"><button type="button" data-gal="gal-u" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-u" data-dir="1" aria-label="次の画面へ">→</button></div>
 
     <h3 class="sub-h"><span class="serif">OWNER</span>オーナー側の主な画面</h3>
     <div class="gal" id="gal-o" tabindex="0" aria-label="オーナー側の画面。左右にスクロールできます">
-      <figure><a class="zoom" href="img/hf-odash.png" data-zoom><div class="phone dk"><img src="img/hf-odash.png" alt="オーナーのダッシュボード" loading="lazy"></div></a><figcaption><b>ダッシュボード</b>保存数、実際と違った点の報告、保存した人の傾向</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-otags.png" data-zoom><div class="phone dk"><img src="img/hf-otags.png" alt="オーナーが雰囲気の選択肢を選ぶ画面" loading="lazy"></div></a><figcaption><b>雰囲気の選択肢</b>①は席数、⑤は駅からの徒歩分数から自動で決まる</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-obasic.png" data-zoom><div class="phone dk"><img src="img/hf-obasic.png" alt="駅の候補が出ている基本情報の編集画面" loading="lazy"></div></a><figcaption><b>基本情報</b>駅・バス停は候補から選ぶ。定休日は複数選べる</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-odash.png" data-zoom=""><div class="phone dk"><img src="img/hf-odash.png" alt="オーナーのダッシュボード" loading="lazy"></div></a><figcaption><b>ダッシュボード</b>保存数、実際と違った点の報告、保存した人の傾向</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-otags.png" data-zoom=""><div class="phone dk"><img src="img/hf-otags.png" alt="オーナーが雰囲気の選択肢を選ぶ画面" loading="lazy"></div></a><figcaption><b>雰囲気の選択肢</b>①は席数、⑤は駅からの徒歩分数から自動で決まる</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-obasic.png" data-zoom=""><div class="phone dk"><img src="img/hf-obasic.png" alt="駅の候補が出ている基本情報の編集画面" loading="lazy"></div></a><figcaption><b>基本情報</b>駅・バス停は候補から選ぶ。定休日は複数選べる</figcaption></figure>
     </div>
     <div class="galnav"><button type="button" data-gal="gal-o" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-o" data-dir="1" aria-label="次の画面へ">→</button></div>
 
@@ -686,12 +685,12 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
         <p class="note">調査の前に描いた、利用者とオーナーの両方を含む構想です。</p>
         <div>
           <div class="gal" id="gal-w" tabindex="0" aria-label="最初の構想のワイヤーフレーム。左右にスクロールできます" style="margin-top:0">
-            <figure><a class="zoom" href="img/v-login.png" data-zoom><div class="phone"><img src="img/v-login.png" alt="利用者かオーナーかを選ぶ最初の画面" loading="lazy"></div></a><figcaption><b>はじめの画面</b>利用者とオーナーを選ぶ</figcaption></figure>
-            <figure><a class="zoom" href="img/v-home.png" data-zoom><div class="phone"><img src="img/v-home.png" alt="検索窓と雰囲気の選択肢が並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>検索と、雰囲気から探す入口</figcaption></figure>
-            <figure><a class="zoom" href="img/v-list.png" data-zoom><div class="phone"><img src="img/v-list.png" alt="選んだ条件と店のカードが並ぶ検索結果画面" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と店の一覧</figcaption></figure>
-            <figure><a class="zoom" href="img/v-store.png" data-zoom><div class="phone"><img src="img/v-store.png" alt="オーナーのメッセージと写真が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーのメッセージと店の紹介</figcaption></figure>
-            <figure><a class="zoom" href="img/v-business.png" data-zoom><div class="phone"><img src="img/v-business.png" alt="オーナーが店の状況を発信する画面" loading="lazy"></div></a><figcaption><b>オーナー：店の発信</b>営業状況や店の様子を伝える</figcaption></figure>
-            <figure><a class="zoom" href="img/v-owner.png" data-zoom><div class="phone"><img src="img/v-owner.png" alt="店名や紹介文、選択肢を登録するオーナーの編集画面" loading="lazy"></div></a><figcaption><b>オーナー：プロフィール編集</b>店名・紹介文・選択肢（3つまで）</figcaption></figure>
+            <figure><a class="zoom" href="img/v-login.png" data-zoom=""><div class="phone"><img src="img/v-login.png" alt="利用者かオーナーかを選ぶ最初の画面" loading="lazy"></div></a><figcaption><b>はじめの画面</b>利用者とオーナーを選ぶ</figcaption></figure>
+            <figure><a class="zoom" href="img/v-home.png" data-zoom=""><div class="phone"><img src="img/v-home.png" alt="検索窓と雰囲気の選択肢が並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>検索と、雰囲気から探す入口</figcaption></figure>
+            <figure><a class="zoom" href="img/v-list.png" data-zoom=""><div class="phone"><img src="img/v-list.png" alt="選んだ条件と店のカードが並ぶ検索結果画面" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と店の一覧</figcaption></figure>
+            <figure><a class="zoom" href="img/v-store.png" data-zoom=""><div class="phone"><img src="img/v-store.png" alt="オーナーのメッセージと写真が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーのメッセージと店の紹介</figcaption></figure>
+            <figure><a class="zoom" href="img/v-business.png" data-zoom=""><div class="phone"><img src="img/v-business.png" alt="オーナーが店の状況を発信する画面" loading="lazy"></div></a><figcaption><b>オーナー：店の発信</b>営業状況や店の様子を伝える</figcaption></figure>
+            <figure><a class="zoom" href="img/v-owner.png" data-zoom=""><div class="phone"><img src="img/v-owner.png" alt="店名や紹介文、選択肢を登録するオーナーの編集画面" loading="lazy"></div></a><figcaption><b>オーナー：プロフィール編集</b>店名・紹介文・選択肢（3つまで）</figcaption></figure>
           </div>
           <div class="galnav"><button type="button" data-gal="gal-w" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-w" data-dir="1" aria-label="次の画面へ">→</button></div>
         </div>
@@ -797,5 +796,8 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   }
 }
 </script>
-</body>
-</html>
+<script>
+// 編集モード：URLの最後に ?edit を付けて開いたときだけ読み込む
+if(/[?&]edit(?:[=&]|$)/.test(location.search)){var es=document.createElement('script');es.src='editor.js?v='+Date.now();document.body.appendChild(es)}
+</script>
+</body></html>
