@@ -965,7 +965,9 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-d
 document.addEventListener('pointerup',()=>{if(!drag)return;const el=drag.el;drag=null;el.style.scrollSnapType='';if(el.classList.contains('vpages')){const i=Math.round(el.scrollLeft/el.clientWidth);el.scrollTo({left:i*el.clientWidth,behavior:'smooth'})}});
 document.addEventListener('click',e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheet){sheet=null;render()}document.getElementById('specsheet').innerHTML=''}});
-render();
+// 紹介ページ（intro/）から ?as=user / ?as=owner で来たときは、その側の画面で始める（上の「利用者として見る／オーナーとして見る」と同じ処理）
+const AS=new URLSearchParams(location.search).get('as');
+if(AS==='user')enterUser();else if(AS==='owner')enterOwner();else render();
 }
 </script>
 </body>
