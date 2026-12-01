@@ -240,6 +240,8 @@
     // 文節で改行する処理（BudouX）が入れた <wbr> と目印のクラスは保存しない
     c.querySelectorAll('wbr').forEach((w) => w.remove());
     c.querySelectorAll('.bx').forEach((e) => e.classList.remove('bx'));
+    c.querySelectorAll('span.nw').forEach((s) => s.replaceWith(...s.childNodes));
+    c.querySelectorAll('.jt').forEach((e) => { e.classList.remove('jt'); if (!e.classList.length) e.removeAttribute('class'); });
     c.normalize();
     c.querySelectorAll('span[style]').forEach((s) => s.replaceWith(...s.childNodes));
     c.querySelectorAll('[style]').forEach((e) => {
