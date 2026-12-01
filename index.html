@@ -4,19 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>カフェ雰囲気マッチングアプリ「Vibelle」ケーススタディ｜大西 皓</title>
 <meta name="description" content="写真を外し、文字の情報だけで目的に合うカフェを選べるかを2人で試したUXケーススタディ。選ぶ途中の迷いから選択肢の構造の問題を見つけ、3つのまとまりを7つに整理し直しました。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* VOICE  a case study for hiring managers who skim: conclusion first, plain words, no hype
-   IDEA   the same printed-portfolio look as 大西皓's main portfolio (off-white paper, deep green ink, serif labels)
+   IDEA   the same printed-portfolio look as 大西皓's main portfolio (off-white paper, deep green ink, Georgia labels, device Japanese fonts)
    LAYOUT number → heading → category → rule → meta → rule → lead → labelled rows; details folded under ▶ */
 :root{color-scheme:light;--bg:#F6F5F0;--bg2:#ECEBE3;--card:#FFFFFF;--ink:#24312C;--green:#2F4A3F;--sage:#46694F;--tint:#E2E8E0;--sub:#5C635F;--line:#D6D4CA;--warn:#8A4B00;
-  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif}
+  /* フォントは作品一覧サイトと同じ指定：日本語は端末のフォント（ヒラギノ／游ゴシック）、英字の小見出しと数字は Georgia */
+  --serif:Georgia,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 var(--sans);letter-spacing:.03em;overflow-x:clip}
-@media(min-width:900px){body{font-size:16px}}
 img{max-width:100%;display:block}
 h1,h2,h3{line-height:1.45;margin:0;font-weight:700;font-feature-settings:"palt";letter-spacing:.04em;text-wrap:balance}
 h1{font-size:clamp(25px,3.6vw,38px);line-height:1.4}
@@ -233,8 +230,66 @@ dialog#lb::backdrop{background:rgba(18,24,21,.82)}
 dialog#lb img{width:100%;height:auto;border-radius:10px;background:#fff}
 dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,26,23,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
-/* 導入文は本文より1px大きく（PC 17px / スマホ 16px） */
-@media(min-width:900px){.hero .intro,.lead{font-size:17px}}
+/* ---------- 文字の大きさ・行の高さ・文字の間隔・太さ：作品一覧サイトにそろえる ----------
+   スマホの値を先に書き、PC（幅900px以上）の値を下の @media で上書きする。上の各部品の指定より後に置いて優先させる */
+body{font-size:14px;line-height:2.2;letter-spacing:.01em}
+h1,h2,h3{font-feature-settings:normal;letter-spacing:.01em}
+h1{font-size:25px;line-height:1.8;font-weight:600;letter-spacing:.045em}
+h2{font-size:20px;line-height:1.8;font-weight:500}
+h3,.more-body h3{font-size:17px;line-height:1.95;font-weight:500}
+.hero .q{font-family:var(--sans);font-weight:500;font-size:24px;line-height:1.9}
+blockquote.str .big,.profile .psub{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.95}
+.profile .pname{font-size:30px;line-height:1.95;font-weight:500;letter-spacing:.1em}
+.sum-h b,.toc-h b{font-size:17px;font-weight:500}
+/* 英字の小見出し（Georgia） */
+.serif,.eyebrow .serif,.sum-h .serif,.toc-h .serif,.sub-h .serif,.profile .plabel,footer .me .serif{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:.04em}
+.top .ttl{font-size:9px;letter-spacing:.12em}
+/* 数字（Georgia） */
+.num,.toc .n,.arrow,.figs figcaption .s,ol.steps li::before,.next li::before{font-family:var(--serif);font-weight:400}
+/* 日本語のラベル（端末のフォント・太字） */
+.blk>.k,.sum li .k,.case dt,.theme .n{font-family:var(--sans);font-weight:600;font-size:12px;line-height:1.9}
+.pri .tag{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.8}
+blockquote.str .k{font-size:12px}
+/* 太字は作品一覧サイトと同じく600まで */
+b,strong,.trow .ax,.trow .sel,.phint{font-weight:600}
+/* 本文・導入文 */
+.hero .intro,.lead{font-size:14px;line-height:2.2;font-weight:400}
+blockquote.str p:last-child,.sum li p,.pri p,.theme p{font-size:14px;line-height:2.2}
+table,.case dd{font-size:14px;line-height:2}
+/* 注記・画像の説明 */
+.note,.kind,.role p:last-child,.voice small,.figs figcaption,.pair figcaption,.gal figcaption,.stage figcaption{font-size:12px;line-height:2}
+.figs figcaption b,.pair figcaption b,.gal figcaption b,.stage figcaption b{font-size:12px;font-weight:600}
+.metaline{font-size:12px;line-height:2.2}
+/* 小さいラベル */
+.badge,.trow .ax,th,.skills li{font-size:11px}
+.badge,th{font-weight:600}
+.badge{letter-spacing:.01em}
+.skills li{font-weight:400}
+.split .cap{font-size:12px;font-weight:600}
+.unv{font-size:12px;font-weight:600}
+.stage .ck{font-size:11px;letter-spacing:.04em}
+/* 目次カード */
+.toc .t{font-size:17px;font-weight:600;line-height:1.8}
+.toc .d{font-size:11px;line-height:1.95}
+/* ナビ・ボタン・ヘッダー・フッター */
+nav.gnav a,.top .out{font-size:12px;line-height:1.95;font-weight:400}
+nav.gnav a[aria-current]{font-weight:600}
+.btn{font-size:12px;font-weight:400;letter-spacing:.01em;line-height:1.95}
+.btn.wide{font-size:15px;font-weight:500}
+details.more summary{font-weight:500}
+.top .me{font-size:17px;font-weight:600;letter-spacing:.12em}
+footer .me{font-size:10px;font-weight:400;letter-spacing:.01em;color:var(--sub)}
+footer a{font-size:10px;font-weight:400}
+@media(min-width:900px){
+  h1{font-size:30px}
+  h2{font-size:23px}
+  .hero .q{font-size:25px}
+  .hero .intro,.lead{font-size:15px}
+  .profile .pname{font-size:35px}
+  nav.gnav a,.top .out{font-size:13px}
+  .top .me{font-size:19px}
+  .btn.wide{font-size:17px}
+}
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "sum" "stage" "role"}
   .sum ol{grid-template-columns:minmax(0,1fr)}
@@ -259,14 +314,12 @@ dialog#lb .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:
   .stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}
   .stack tr:last-child{border-bottom:0}
   .stack td{display:grid;gap:2px;border:0;padding:4px 0}
-  .stack td::before{content:attr(data-l);font-size:12px;font-weight:700;color:var(--sub)}
+  .stack td::before{content:attr(data-l);font-size:11px;font-weight:600;color:var(--sub)}
   .case dl div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(max-width:600px){
   .stage{padding:18px 12px;gap:8px}
   .stage .phone{border-width:5px;border-radius:18px}
-  .stage figcaption{font-size:12px}
-  .stage figcaption b{font-size:13px}
   .arrow{margin-top:-60px;font-size:21px}
   .phint{font-size:12px;padding:4px 10px;bottom:14px}
   .top .out{margin-left:0;width:100%}
