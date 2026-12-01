@@ -28,15 +28,17 @@ ul,ol{margin:0}
 /* 改行のしかた
    - 短い文・見出し・画像の説明・ラベル：文節（言葉のまとまり）で改行する。末尾の処理が BudouX で <wbr> を入れ、html に .bx を付ける
      （auto-phrase は、その処理が動くまでと、動かなかったときの代わり）
-   - 3行以上の長い段落：末尾の処理が .jt を付け、右端をそろえる。言葉の途中の改行は許す
-   - 句読点を行の頭に来させない（line-break:strict）。最後の行を短くしない（text-wrap:pretty と、末尾の処理の .nw）
+   - 3行以上の長い段落：末尾の処理が .jt を付ける。左そろえのまま、言葉の途中の改行は許す
+     （右端そろえは、Safari で字間が大きく開くためやめた）
+   - 句読点を行の頭に来させない（line-break:strict）。最後の行を短くしない（text-wrap:pretty。Chrome 系などは末尾の処理の .nw も）
    - 長い英数字（URLなど）は overflow-wrap で折り返して、横にはみ出さないようにする */
-body{word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
+body{word-break:auto-phrase;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
 html.bx body{word-break:keep-all}
-.jt{word-break:normal;text-align:justify}
-html.bx .next p>b{word-break:keep-all;text-align:left}
+.jt{word-break:normal}
+html.bx .next p>b{word-break:keep-all}
 /* 1行40字以内：幅の指定がない段落・箇条書きも、40字分の幅までにする（字間 .03em 込みで 41em ≒ 40字） */
 main :is(p,li,dd){max-width:41em}
+/* 最後の行の文字送り（末尾の処理が Chrome 系などでだけ付ける） */
 .nw{white-space:nowrap}
 .note{font-size:13px;color:var(--sub);line-height:1.8}
 .unv{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;border:1.5px dashed currentColor;color:var(--warn);border-radius:999px;padding:1px 11px;letter-spacing:.02em}
@@ -82,9 +84,6 @@ blockquote.str p:last-child{font-size:15px;line-height:1.85;max-width:30em}
 .stage .ck{display:block;font-size:12px;color:var(--sub);font-weight:500;letter-spacing:.1em}
 .arrow{align-self:center;margin-top:-80px;font-family:var(--serif);font-size:28px;color:var(--green)}
 .sum{grid-area:sum;border-top:2px solid var(--green)}
-.sum-h{display:flex;align-items:baseline;gap:14px;padding:16px 0 4px}
-.sum-h .serif{font-size:12px;letter-spacing:.3em;color:var(--sub)}
-.sum-h b{font-size:15px}
 .sum ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
 .sum li{padding:16px 0 4px;display:grid;gap:6px;align-content:start}
 .sum li .k{font-family:var(--serif);font-weight:600;color:var(--sage);font-size:14px}
@@ -240,9 +239,9 @@ h3,.more-body h3{font-size:17px;line-height:1.95;font-weight:500}
 .hero .q{font-family:var(--sans);font-weight:500;font-size:24px;line-height:1.9}
 blockquote.str .big,.profile .psub{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.95}
 .profile .pname{font-size:30px;line-height:1.95;font-weight:500;letter-spacing:.1em}
-.sum-h b,.toc-h b{font-size:17px;font-weight:500}
+.toc-h b{font-size:17px;font-weight:500}
 /* 英字の小見出し（Georgia） */
-.serif,.eyebrow .serif,.sum-h .serif,.toc-h .serif,.sub-h .serif,.profile .plabel,footer .me .serif{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:.04em}
+.serif,.eyebrow .serif,.toc-h .serif,.sub-h .serif,.profile .plabel,footer .me .serif{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:.04em}
 .top .ttl{font-size:9px;letter-spacing:.12em}
 /* 数字（Georgia） */
 .num,.toc .n,.arrow,.figs figcaption .s,ol.steps li::before,.next li::before{font-family:var(--serif);font-weight:400}
@@ -290,6 +289,11 @@ footer a{font-size:10px;font-weight:400}
   .top .me{font-size:19px}
   .btn.wide{font-size:17px}
 }
+/* 日本語の見出し・ラベルは本文（14px）より大きく、16px・太さ600 にする */
+.blk>.k,.sum li .k,.toc-h b,.toc .t,.theme .n,.theme b,.pri .tag,.pri b,.case h3,.case dt,.next li b,.split .cap{font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.7}
+.blk{grid-template-columns:12em minmax(0,1fr)}
+/* 表の1列目（「問い」など）が狭くなりすぎないように（スマホでは行ごとに縦に並ぶので不要） */
+@media(min-width:701px){table.stack td:first-child{min-width:11em}}
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "sum" "stage" "role"}
   .sum ol{grid-template-columns:minmax(0,1fr)}
@@ -358,7 +362,7 @@ footer a{font-size:10px;font-weight:400}
     </div>
     <h1><span class="ib">カフェ雰囲気</span><span class="ib">マッチングアプリ「Vibelle」</span></h1>
     <p class="q"><span class="ib">カフェの選択肢は、</span><span class="ib">迷わず選べるか</span></p>
-    <p class="intro">2人とも店は選べました。ただ、目的に合う選択肢がなく、近い言葉で代用していました。そこで、選択肢のまとまりを3つから7つに作り直しました（未検証）。Vibelleは、商談や友人との談笑など、目的に合うカフェを来店前に見つけるためのアプリです。</p>
+    <p class="intro">2人とも店は選べました。ただ、目的に合う選択肢がなく、近い言葉で代用していました。Vibelleは、商談や友人との談笑など、目的に合うカフェを来店前に見つけるためのアプリです。</p>
     <blockquote class="str">
       <p class="k">私の強み</p>
       <p class="big">聞いて、分解する</p>
@@ -382,11 +386,10 @@ footer a{font-size:10px;font-weight:400}
     </figure>
   </div>
 
-  <section class="sum" aria-labelledby="sum-h">
-    <div class="sum-h"><span class="serif">SUMMARY</span><b id="sum-h">3行でいうと</b></div>
+  <section class="sum" aria-label="要約">
     <ol>
       <li><span class="k">調べたこと</span><p>店の写真を外し、雰囲気を表す選択肢（タグ）とオーナーの文章だけで、目的に合う店を選べるかを2人で試しました。</p></li>
-      <li><span class="k">分かったこと</span><p>2人とも店を保存できました。ただし目的に合う選択肢がなく、近い言葉で代用して選んでいました。</p></li>
+      <li><span class="k">分かったこと</span><p>2人とも店を保存できました。ただし、目的に合う選択肢がなく、近い言葉で代用して選んでいました。</p></li>
       <li><span class="k">見直したこと</span><p>1つのまとまりでは1つのことだけを聞く形にし、3つのまとまりを7つに整理しました。見直した画面は、まだテストしていません。</p></li>
     </ol>
   </section>
@@ -405,7 +408,7 @@ footer a{font-size:10px;font-weight:400}
     <li><a href="#cause"><span class="n">03</span><span class="t">迷った理由</span><span class="d">「何人で行くか」と「どう過ごすか」が混ざっていた</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#redesign"><span class="n">04</span><span class="t">見直したこと</span><span class="d">1つのまとまりでは、1つのことだけを聞く</span><span class="go" aria-hidden="true">↓</span></a></li>
     <li><a href="#review"><span class="n">05</span><span class="t">振り返り</span><span class="d">確かめられたことと、まだ確かめていないこと</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#appendix"><span class="n">06</span><span class="t">アプリ全体の設計</span><span class="d">研究のあとに広げた設計と、動くデモ</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#appendix"><span class="n">06</span><span class="t">アプリ全体の設計</span><span class="d">調査のあとに広げた設計と、動くデモ</span><span class="go" aria-hidden="true">↓</span></a></li>
   </ol>
 </section>
 
@@ -432,7 +435,7 @@ footer a{font-size:10px;font-weight:400}
       <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="オーナーからの公式情報とメッセージが並ぶ店の詳細画面" loading="lazy"></div></a><figcaption><b><span class="s">2</span>店の詳細を見る</b>選択肢とオーナーのメッセージで判断する</figcaption></figure>
       <figure><a class="zoom" href="img/old-saved.png" data-zoom=""><div class="phone"><img src="img/old-saved.png" alt="「保存しました」と表示された画面" loading="lazy"></div></a><figcaption><b><span class="s">3</span>保存する</b>行きたいと思えば保存する</figcaption></figure>
     </div>
-    <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置き、文字の情報だけで判断してもらいました。画像を押すと拡大します。スマホでは横にずらすと次の画面が見られます。</p>
+    <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置きました。画像を押すと拡大し、スマホでは横にずらすと次の画面が見られます。</p>
 
     <div class="blocks">
       <div class="blk"><span class="k">調べ方</span><div class="v"><p>利用する場面が対照的な2人に試作品を操作してもらい、操作のあとで選んだ理由を聞きました。参加者Aは商談、参加者Bは友人との談笑を想定しています。</p><p>人数が少ないため、ここで得たことは傾向ではなく、次に確かめる仮説として扱っています。オーナー側への調査は実施が難しく、今回は利用者側に絞りました。</p></div></div>
@@ -472,7 +475,7 @@ footer a{font-size:10px;font-weight:400}
             <li>普段の不安（問い6）は、場面の設定を伝える前に聞き、設定に引きずられないようにした</li>
             <li>「保存しますか？」とは聞かず、気になったら保存してと伝えて、自然に保存するかを見た</li>
             <li>5段階の各点の意味を書いたカードを用意し、2人に同じ基準で答えてもらった</li>
-            <li>操作時間や誤操作の数は、2名の探索的な調査（何が問題かを探すための少人数の調査）には合わないと考えて使わなかった</li>
+            <li>操作時間や誤操作の数は、2人の探索的な調査（何が問題かを探すための少人数の調査）には合わないと考えて使わなかった</li>
             <li>調査の形式は、進行役が同席して観察するユーザビリティテスト。未完成の動きは裏で人が補う方法（オズの魔法使い法）を取った</li>
           </ul>
         </div>
@@ -485,7 +488,7 @@ footer a{font-size:10px;font-weight:400}
           <thead><tr><th>サービス</th><th>種類</th><th>特徴</th></tr></thead>
           <tbody>
             <tr><td>CafeSnap</td><td>直接の競合</td><td>個性的なカフェに特化。約250項目の条件で探せる</td></tr>
-            <tr><td>SoundPrint</td><td>直接の競合</td><td>利用者が騒音を計測して投稿し、会話のしやすさを見える化</td></tr>
+            <tr><td>SoundPrint</td><td>直接の競合</td><td>利用者が騒音を計測して投稿し、会話のしやすさが分かるようにしている</td></tr>
             <tr><td>Googleマップ</td><td>間接の競合</td><td>掲載数が多く、AIによる口コミの要約で雰囲気も伝わり始めている</td></tr>
             <tr><td>Retty</td><td>間接の競合</td><td>実名の口コミ。デート・接待など場面別に探せる</td></tr>
           </tbody>
@@ -508,11 +511,11 @@ footer a{font-size:10px;font-weight:400}
     <p class="lead">2人とも店を選んで保存できました。ただし、自分の目的に合う選択肢が見つからず、表示された言葉を別の意味に解釈して選ぶ場面がありました。操作を終えられても、迷わず選べていたわけではありません。</p>
 
     <div class="blocks">
-      <div class="blk"><span class="k">代用していた</span><div class="v"><p>参加者Aは「長時間の作業OK」と「読書向き」を選びました。理由を聞くと、前者は商談の途中で席を切り上げられたくないという意味、後者はある程度静かな店がいいという意味でした。</p><p>商談に合う選択肢がなかったため、近い言葉で代用していたのです。</p></div></div>
+      <div class="blk"><span class="k">代用していた</span><div class="v"><p>参加者Aは「長時間の作業OK」と「読書向き」を選びました。理由を聞くと、前者は商談の途中で席を切り上げられたくないという意味、後者はある程度静かな店がいいという意味でした。</p><p>商談に合う選択肢がなかったため、近い言葉で代用していました。</p></div></div>
       <div class="blk"><span class="k">改めた解釈</span><div class="v"><p>最初は、Aは場面を想定せず、普段の好みで選んだと考えていました。全文の文字起こしに戻って理由を1つずつ確かめ直すと、商談の場面を想定したうえで代用していたと分かり、解釈を改めました。</p></div></div>
       <div class="blk"><span class="k">信頼されたこと</span><div class="v"><p>オーナーの発信は、口コミより信頼できると受け取られました。</p><p class="voice">こういう店にしたいという意思を汲み取れる<small>参加者A</small></p><p>一方で、「オーナーからの公式情報」という表示がなければ、口コミをまとめたものだと思っていた、という声もありました。</p></div></div>
-      <div class="blk"><span class="k">足りなかったこと</span><div class="v"><p>判断はできても、人に勧めるには写真が足りませんでした。Bは、写真がないと友人に勧める気になれないと話しています。</p><p>一方Aは音の情報を最も重視し、静かな店だと分かればそれだけで選べると話しました。何で判断するかは、人によって違いました。</p></div></div>
-      <div class="blk"><span class="k">評価されたこと</span><div class="v"><p>条件を複数同時に選んで候補が出る探し方は、言葉で1つずつ検索するSNSや地図アプリにはない点として、新しいと受け取られました（参加者B）。</p></div></div>
+      <div class="blk"><span class="k">足りなかったこと</span><div class="v"><p>判断はできても、人に勧めるには写真が足りませんでした。Bは、写真がないと友人に勧める気になれないと話しました。</p><p>一方Aは音の情報を最も重視し、静かな店だと分かればそれだけで選べると話しました。何で判断するかは、人によって違いました。</p></div></div>
+      <div class="blk"><span class="k">評価されたこと</span><div class="v"><p>Bは、条件を複数同時に選んで候補を出す探し方を、言葉で1つずつ検索するSNSや地図アプリにはない新しい点だと受け取りました。</p></div></div>
     </div>
 
     <details class="more">
@@ -540,7 +543,7 @@ footer a{font-size:10px;font-weight:400}
       <p class="kind">原因の特定・優先度の判断</p>
     </div>
     <p class="metaline"><span>参加者Aの選び方を分解</span><span>参加者Bの発言で裏づけ</span><span>優先度 P0（最優先）〜P2（その後）</span></p>
-    <p class="lead">同じまとまりに、「何人で行くか」と「店でどう過ごすか」のように、答える内容の違う選択肢が混ざっていました。そのため、何を基準に選べばよいか分かりにくくなっていたと考えました。</p>
+    <p class="lead">この2つが同じまとまりにあったため、何を基準に選べばよいか分かりにくくなっていたと考えました。</p>
 
     <div class="split" role="list" aria-label="参加者Aが「誰と行くか・どう過ごすか」のまとまりで選んだもの">
       <p class="cap">参加者Aの選び方（「誰と行くか・どう過ごすか」のまとまり）</p>
@@ -553,13 +556,13 @@ footer a{font-size:10px;font-weight:400}
     <div class="blocks">
       <div class="blk"><span class="k">分けて見えたこと</span><div class="v"><p>Aの選び方を、選択肢が答えている内容ごとに分けました。すると、人数を表す2つは両方外し、過ごし方を表す2つだけを選んでいました。4つが同じことを聞いているなら、こうはきれいに分かれません。</p></div></div>
       <div class="blk"><span class="k">人数を外した理由</span><div class="v"><p>Aが想定したのは2〜3人での商談でした。「おひとり様」にも「グループ」にも当てはまらなかったのです。</p></div></div>
-      <div class="blk"><span class="k">もう1人の発言</span><div class="v"><p>Bも、下の2つのまとまりを選んだ時点で、上の「誰と行くか」は実質どうでもよかったと話しています。</p></div></div>
+      <div class="blk"><span class="k">もう1人の発言</span><div class="v"><p>Bも、下の2つのまとまりを選んだ時点で、上の「誰と行くか」は実質どうでもよかったと話しました。</p></div></div>
       <div class="blk"><span class="k">混ざった原因</span><div class="v"><p>「人数が多いほどにぎやか」という関係を前提に、人数と雰囲気を1つのまとまりにしていました。2〜3人の商談のような「複数人だが静か」という組み合わせは、この前提から外れます。</p></div></div>
       <div class="blk"><span class="k">優先度の判断</span><div class="v"><p>保存は完了していたので、操作の成否だけを見れば問題はありません。しかし、それは目的と違う選択肢で代用した結果でした。雰囲気で店を探すという、アプリの中心の機能が働いていないため、これを最優先にしました。</p></div></div>
     </div>
     <div class="pri" role="list" aria-label="課題の優先度">
       <div class="p0" role="listitem"><span class="tag">P0（最優先）</span><b>選択肢の作り直し</b><p>目的と違う選択肢で代用されていた。アプリの中心の機能に関わる。</p></div>
-      <div role="listitem"><span class="tag">P1（次に対応）</span><b>写真と、人への共有</b><p>判断はできている。ただ、人に勧めにくいことは利用の広がりに直結する。</p></div>
+      <div role="listitem"><span class="tag">P1（次に対応）</span><b>写真と、人への共有</b><p>判断はできている。ただ、人に勧めにくいと、利用が広がりにくい。</p></div>
       <div role="listitem"><span class="tag">P2（その後）</span><b>強みの伝え方</b><p>公式の表示、複数条件の検索、加工のない情報。不具合ではなく伝え方の課題。</p></div>
     </div>
   </div>
@@ -583,11 +586,11 @@ footer a{font-size:10px;font-weight:400}
       <figure><div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後の選択肢の画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後の選択肢の画面。①店の規模感から⑦滞在スタイルまでの7つのまとまり" loading="lazy"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div><figcaption><b>改善後</b><span class="ib">中をスクロールすると</span><span class="ib">①〜⑦の全体を見られる</span><br><span class="unv">未検証</span></figcaption></figure>
     </div>
     <div class="blocks">
-      <div class="blk"><span class="k">7つのまとまり</span><div class="v"><p>①店の規模感　②音の環境　③座席のつくり　④色調・光　⑤アクセス　⑥会話のしやすさ　⑦滞在スタイル。1つのまとまりが聞くことは1つだけです。</p></div></div>
+      <div class="blk"><span class="k">7つのまとまり</span><div class="v"><p>①店の規模感　②音の環境　③座席のつくり　④色調・光　⑤アクセス　⑥会話のしやすさ　⑦滞在スタイル。</p></div></div>
       <div class="blk"><span class="k">代用されていた選択肢</span><div class="v"><p>Aが「長時間の作業OK」「読書向き」に込めていた意味は、⑥会話のしやすさと⑦滞在スタイルに分け、そのまま選べるようにしました。</p></div></div>
       <div class="blk"><span class="k">言葉のぶれ</span><div class="v"><p>「小規模」のように人によって受け取り方が変わる言葉には、席数（〜10席など）を添えました。</p></div></div>
       <div class="blk"><span class="k">外した選択肢</span><div class="v"><p>「静かに過ごす人が多い」は客層の話で、店が約束できるものではありません。選択肢からは外し、「傾向情報」として別の場所に移しました。</p></div></div>
-      <div class="blk"><span class="k">選ぶ負担</span><div class="v"><p>まとまりが増えると、選ぶ手間も増えます。そのため、すべてに答える必要はなく、1つだけでも探せるようにしました。</p></div></div>
+      <div class="blk"><span class="k">選ぶ負担</span><div class="v"><p>まとまりが増えると、選ぶ手間も増えます。そのため、1つだけ選んでも探せるようにしました。</p></div></div>
     </div>
 
     <h3 class="sub-h"><span class="serif">SCREEN 2</span>店の詳細画面</h3>
@@ -602,7 +605,7 @@ footer a{font-size:10px;font-weight:400}
     </div>
 
     <details class="more">
-      <summary>見直した後の選択肢をすべて見る</summary>
+      <summary>見直したあとの選択肢をすべて見る</summary>
       <div class="more-body">
         <div class="scroll"><table class="stack">
           <thead><tr><th>まとまり（聞くこと）</th><th>選択肢</th></tr></thead>
@@ -631,16 +634,16 @@ footer a{font-size:10px;font-weight:400}
       <p class="kind">振り返り・次の調査</p>
     </div>
     <p class="metaline"><span>問い6つの結果</span><span>調査の限界</span><span>次に確かめること8つ</span></p>
-    <p class="lead">2名の探索的な調査（何が問題かを探すための少人数の調査）なので、言えることには限りがあります。確かめられた範囲と、まだ確かめていない範囲を分けて整理しました。</p>
+    <p class="lead">2人の探索的な調査（何が問題かを探すための少人数の調査）なので、言えることには限りがあります。</p>
 
     <div class="blocks">
       <div class="blk"><span class="k">学んだこと</span><div class="v"><p>操作を終えられていても、選んだ中身が目的とずれていることがあります。理由まで聞いて分解しなければ、問題がないと判断するところでした。</p></div></div>
       <div class="blk"><span class="k">確かめられたこと</span><div class="v"><p>写真がなくても、文字の情報で店を選ぶことはできました（2人とも保存まで完了）。ただし、選んだあとの確信度は上がりませんでした（5段階で、A：4→4、B：5→4）。</p></div></div>
-      <div class="blk"><span class="k">まだ分からないこと</span><div class="v"><p>見直した7つのまとまりが、意図どおりに選ばれるかは未検証です。参加者は知人2名のため、評価が甘くなっている可能性もあります。</p></div></div>
+      <div class="blk"><span class="k">まだ分からないこと</span><div class="v"><p>見直した7つのまとまりが、意図どおりに選ばれるかは未検証です。参加者は知人2人のため、評価が甘くなっている可能性もあります。</p></div></div>
       <div class="blk"><span class="k">次に確かめること</span><div class="v">
         <ol class="next">
           <li data-n="1"><p><b>見直した選択肢が、意図どおり選ばれるか</b>代用されていた意味が、⑥⑦で正しく選ばれるかを見る</p></li>
-          <li data-n="2"><p><b>まとまりが7つに増えた負担</b>3つから増えた影響と、折りたたみなどの見せ方の違いを比べる</p></li>
+          <li data-n="2"><p><b>まとまりが増えた負担</b>3つから7つに増えた影響と、折りたたみや優先表示などの見せ方の違いを比べる</p></li>
           <li data-n="3"><p><b>外した選択肢の影響</b>「静かに過ごす人が多い」がなくても、目的の店を選べるかを見る</p></li>
         </ol>
       </div></div>
@@ -685,7 +688,7 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">06</span>
-      <h2 id="h-appendix"><span class="ib">研究の結果をもとに、</span><span class="ib">利用者側とオーナー側の</span><span class="ib">全体を設計した</span></h2>
+      <h2 id="h-appendix"><span class="ib">調査の結果をもとに、</span><span class="ib">利用者側とオーナー側の</span><span class="ib">全体を設計した</span></h2>
       <p class="kind">付録・アプリ全体の設計と動くデモ</p>
     </div>
     <p class="metaline"><span>利用者側</span><span>オーナー側</span><span>動くデモ</span><span>すべて未検証</span></p>
@@ -702,8 +705,8 @@ footer a{font-size:10px;font-weight:400}
       <figure><a class="zoom" href="img/hf-vibe.png" data-zoom=""><div class="phone dk"><img src="img/hf-vibe.png" alt="7つのまとまりの選択肢を選ぶ画面" loading="lazy"></div></a><figcaption><b>細かく選ぶ</b>04で見直した7つのまとまり。件数がその場で変わる</figcaption></figure>
       <figure><a class="zoom" href="img/hf-results.png" data-zoom=""><div class="phone dk"><img src="img/hf-results.png" alt="写真付きの店が2列に並ぶ検索結果" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と一致した選択肢を色で示す</figcaption></figure>
       <figure><a class="zoom" href="img/hf-detail.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail.png" alt="オーナーの吹き出しと写真・基本情報が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーの言葉と、写真・基本情報</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-detail2.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きのお店の紹介が並ぶ店舗ページの続き" loading="lazy"></div></a><figcaption><b>店舗ページ（続き）</b>写真付きのお店の紹介（4つまで）</figcaption></figure>
-      <figure><a class="zoom" href="img/hf-share.png" data-zoom=""><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div></a><figcaption><b>共有</b>友人に送る用のカードにまとめる</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-detail2.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きの店の紹介が並ぶ店舗ページの続き" loading="lazy"></div></a><figcaption><b>店舗ページ（続き）</b>写真付きの店の紹介（4つまで）</figcaption></figure>
+      <figure><a class="zoom" href="img/hf-share.png" data-zoom=""><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div></a><figcaption><b>共有</b>友人に送るためのカードにまとめる</figcaption></figure>
     </div>
     <div class="galnav"><button type="button" data-gal="gal-u" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-u" data-dir="1" aria-label="次の画面へ">→</button></div>
 
@@ -715,11 +718,11 @@ footer a{font-size:10px;font-weight:400}
     </div>
     <div class="galnav"><button type="button" data-gal="gal-o" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-o" data-dir="1" aria-label="次の画面へ">→</button></div>
 
-    <h3 class="sub-h"><span class="serif">FROM RESEARCH</span>研究から設計に反映したこと</h3>
+    <h3 class="sub-h"><span class="serif">FROM RESEARCH</span>調査から設計に反映したこと</h3>
     <div class="blocks" style="margin-top:16px">
       <div class="blk"><span class="k">入口</span><div class="v"><p>過ごし方のタイル（Vibe）を入口にし、7つのまとまりは「細かく選ぶ」画面に置きました。元の構想の形を残しつつ、04で見直した画面をそのまま使うためです。</p></div></div>
       <div class="blk"><span class="k">0件を防ぐ</span><div class="v"><p>7つのまとまりで絞ると0件になりやすいため、件数を見てから結果に進む形にしました。0件のときは、外すと見つかる条件を示します。</p></div></div>
-      <div class="blk"><span class="k">共有</span><div class="v"><p>店を「選ぶ」ことと「人に勧める」ことは別の作業でした（P1）。そこで、友人に送る用のカードを用意しました。</p></div></div>
+      <div class="blk"><span class="k">共有</span><div class="v"><p>店を「選ぶ」ことと「人に勧める」ことは別の作業でした（P1）。そこで、友人に送るためのカードを用意しました。</p></div></div>
       <div class="blk"><span class="k">信頼を守る</span><div class="v"><p>「オーナー公式」が信頼される前提を守るため、店舗確認の手続き、最終更新日の表示、実際と違った点の匿名の報告を入れました。</p></div></div>
     </div>
 
@@ -732,7 +735,7 @@ footer a{font-size:10px;font-weight:400}
             <tr><td>過ごし方のタイル（Vibe）を入口にし、7つのまとまりは「細かく選ぶ」画面に置いた</td><td>元の構想の形を残しつつ、04で見直した画面をそのまま使うため</td></tr>
             <tr><td>件数を見てから結果へ進む。0件のときは、外すと見つかる条件を示す</td><td>7つのまとまりで絞ると0件になりやすいため</td></tr>
             <tr><td>検索条件と一致した選択肢を色で示す</td><td>参加者Bの改善案</td></tr>
-            <tr><td>友人に送る用の共有カード</td><td>「選ぶ」と「勧める」は別の作業だった（テーマ3・P1）</td></tr>
+            <tr><td>友人に送るための共有カード</td><td>「選ぶ」と「勧める」は別の作業だった（テーマ3・P1）</td></tr>
             <tr><td>店舗確認の手続きと、最終更新日の表示</td><td>「オーナー公式」が信頼される前提を守るため</td></tr>
             <tr><td>実際と違った点の匿名の報告</td><td>01で挙げた「実態より良く見せてしまう」リスクへの対策</td></tr>
             <tr><td>今日の様子（傾向情報）を別枠で表示</td><td>客層や混み具合は検索に使わないため</td></tr>
@@ -741,7 +744,7 @@ footer a{font-size:10px;font-weight:400}
             <tr><td>④に「明るい照明」、⑥に「にぎやかに話せる」を追加</td><td>明るさやにぎやかさを売りにする店にも対応するため。②「話し声が中心」と区別できるかは未確認</td></tr>
           </tbody>
         </table></div>
-        <p class="note">完成版の見た目では配色を変え、選んだ状態の色を調査時の青から銅色にしています。</p>
+        <p class="note">デモの見た目では配色を変え、選んだ状態の色を調査時の青から銅色にしています。</p>
       </div>
     </details>
     <details class="more">
@@ -779,7 +782,7 @@ footer a{font-size:10px;font-weight:400}
         <h3>スポーツ用品店での接客</h3>
         <dl>
           <div><dt>言われたこと</dt><dd>大会に出るので、カーボンプレート入りのシューズが欲しい</dd></div>
-          <div><dt>聞いて分かったこと</dt><dd>偏平足の悩みがあり、走るペースもまだカーボンプレートを使う段階ではなかった</dd></div>
+          <div><dt>聞いて分かったこと</dt><dd>扁平足の悩みがあり、走るペースもまだカーボンプレートを使う段階ではなかった</dd></div>
           <div><dt>出した答え</dt><dd>中にブリッジが入り、接地面が広めで、ゆりかご形状のシューズを勧めた</dd></div>
         </dl>
       </article>
@@ -863,10 +866,11 @@ footer a{font-size:10px;font-weight:400}
 </script>
 <script type="module">
 // 改行の処理。編集モード（?edit）では動かさない（保存される HTML に <wbr> や目印を混ぜないため）
-// - 段落・箇条書き・表のマス・カードの説明文のうち、表示して3行以上のもの：.jt を付けて右端をそろえる（言葉の途中の改行を許す）
+// - 段落・箇条書き・表のマス・カードの説明文のうち、表示して3行以上のもの：.jt を付け、文節で区切らない（言葉の途中の改行を許す）
 // - それ以外（短い文・見出し・画像の説明・ラベル）：BudouX で文節の区切りに <wbr> を入れる
 //   （Chrome の auto-phrase だけだと「方／法」のような途中の改行が残るため、どのブラウザでも BudouX を使う）
-// - 最後の行が3文字以下になったら、最後の数文字を改行しないまとまり（span.nw）にして、前の行から文字を送る
+// - 最後の行の対策は CSS の text-wrap:pretty。それで直らない Chrome 系などだけ、最後の行が4文字以上になるまで前の行から文字を送る
+//   （右端そろえは、Safari で字間が大きく開くためやめた。左そろえのままなので、文字送りで字間は開かない）
 // - 画面の幅が変わったときと、折りたたみを開いたときに数え直す
 if(!/[?&]edit(?:[=&]|$)/.test(location.search)){
   Promise.all([import('./vendor/budoux/parser.js'),import('./vendor/budoux/ja.js')]).then(([{Parser},{model}])=>{
@@ -899,8 +903,11 @@ if(!/[?&]edit(?:[=&]|$)/.test(location.search)){
       }
       if(n)out.push(n);return out;
     };
+    // 最後の行の文字送り（span.nw）を使うブラウザ：Chrome 系（auto-phrase が効く）と、text-wrap:pretty が効かないブラウザ。
+    // Safari は text-wrap:pretty で直るので使わない
+    const GLUE=!!(window.CSS&&(CSS.supports('word-break','auto-phrase')||!CSS.supports('text-wrap','pretty')));
     const unglue=el=>{el.querySelectorAll('span.nw').forEach(s=>s.replaceWith(...s.childNodes))};
-    // 最後の k 文字を、改行しないまとまりにする（その間の <wbr> は外す）
+    // 最後の k 文字を、改行しないまとまり（span.nw）にする。その間の <wbr> は外す
     const glue=(el,k)=>{
       const w=document.createTreeWalker(el,NodeFilter.SHOW_ALL);const ns=[];
       for(let n=w.nextNode();n;n=w.nextNode())if(n.nodeType===3||n.nodeName==='WBR')ns.push(n);
@@ -919,22 +926,28 @@ if(!/[?&]edit(?:[=&]|$)/.test(location.search)){
         unglue(el);el.querySelectorAll('wbr').forEach(x=>x.remove());el.normalize();
         el.classList.remove('jt');if(!el.classList.length)el.removeAttribute('class');
       }
-      // 右端をそろえた状態（.jt）で行数を数え、3行未満なら .jt を外して文節で区切る
+      // 長い段落の状態（.jt）で行数を数え、3行未満なら .jt を外して文節で区切る
       list.forEach(el=>el.classList.add('jt'));
       const counts=list.map(el=>lines(el).length);
+      // 24字以下の短い文（表の「問い」の欄など）は、幅が狭くて3行になっても文節で区切る
+      const short=el=>texts(el).filter(t=>own(el,t)).map(t=>t.data).join('').replace(/\s/g,'').length<=24;
       list.forEach((el,i)=>{
-        if(counts[i]>=3){segment(texts(el).filter(t=>!own(el,t)));return}
+        if(counts[i]>=3&&!short(el)){segment(texts(el).filter(t=>!own(el,t)));return}
         el.classList.remove('jt');if(!el.classList.length)el.removeAttribute('class');
         segment(texts(el));
       });
       root.classList.add('bx');
-      // 文節で区切った結果3行以上になったものは、区切りを外して右端をそろえる
-      for(const el of list)if(!el.classList.contains('jt')&&lines(el).length>=3){
+      // 文節で区切った結果3行以上になったものは、区切りを外して長い段落として扱う
+      for(const el of list)if(!el.classList.contains('jt')&&!short(el)&&lines(el).length>=3){
         el.querySelectorAll('wbr').forEach(x=>{if(own(el,x))x.remove()});el.normalize();el.classList.add('jt');
       }
-      for(const el of list){
-        let ls=lines(el);
-        for(let k=5;ls.length>=2&&ls[ls.length-1]<=3&&k<=13;k+=2){unglue(el);el.normalize();glue(el,k);ls=lines(el)}
+      // text-wrap:pretty で直らないブラウザだけ：最後の行が3文字以下なら、4文字以上になるまで前の行から1文字ずつ送る
+      if(GLUE)for(const el of list){
+        let ls=lines(el);if(ls.length<2||ls[ls.length-1]>3)continue;
+        for(let k=ls[ls.length-1]+1;k<=12;k++){
+          unglue(el);el.normalize();glue(el,k);ls=lines(el);
+          if(ls.length<2||ls[ls.length-1]>=4)break;
+        }
       }
     };
     // 見出し・画像の説明・ラベルなど（段落以外）は、最初に1回だけ文節で区切る
