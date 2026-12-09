@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過ごし方に合うカフェを探すアプリ「Vibelle」</title>
+<style>
+/* 文章は「ケーススタディ全体の流れ（修正版）」の本文のみ。見た目は既存のケーススタディ（../index.html）にそろえる */
+:root{color-scheme:light;--bg:#F6F5F0;--bg2:#ECEBE3;--card:#FFFFFF;--ink:#24312C;--green:#2F4A3F;--sage:#46694F;--sub:#5C635F;--line:#D6D4CA;
+  --serif:Georgia,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/2 var(--sans);letter-spacing:.03em;overflow-x:clip;word-break:auto-phrase;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
+h1,h2,h3{line-height:1.45;margin:0;font-weight:700;font-feature-settings:"palt";letter-spacing:.04em;text-wrap:balance}
+h1{font-size:clamp(25px,3.6vw,38px);line-height:1.4}
+h2{font-size:clamp(22px,2.8vw,30px)}
+h3{font-size:15px;color:var(--sage);margin-top:34px}
+p{margin:0}
+p+p{margin-top:14px}
+a{color:var(--green)}
+ul,ol{margin:0}
+main :is(p,li){max-width:41em}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+
+nav.gnav{position:sticky;top:0;z-index:20;background:rgba(246,245,240,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav.gnav ul{list-style:none;padding:7px 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.gnav ul::-webkit-scrollbar{display:none}
+nav.gnav li{flex:none}
+nav.gnav a{display:block;white-space:nowrap;padding:7px 14px;font-size:13px;line-height:1.6;color:var(--ink);text-decoration:none;border-radius:2px}
+nav.gnav a:hover{background:var(--bg2)}
+nav.gnav a[aria-current]{background:var(--green);color:#fff}
+
+.hero{padding-block:clamp(56px,8vw,96px)}
+.hero .intro{margin-top:28px;max-width:38em}
+
+.chap{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.chap:nth-of-type(even){background:var(--bg2)}
+.num{display:block;font-family:var(--serif);font-size:clamp(41px,5.6vw,60px);line-height:1;color:var(--green);letter-spacing:.02em}
+.chap h2{margin-top:14px;max-width:25em}
+.lead{margin-top:26px;padding-block:14px;border-block:1px solid var(--line);font-weight:600;max-width:41em}
+.body{margin-top:30px}
+.body>h3:first-child{margin-top:0}
+.body>h3+*{margin-top:10px}
+.body>:is(ul,ol,.scroll)+p,.body>p+:is(ul,ol,.scroll){margin-top:14px}
+ul.dots{padding-left:1.2em;display:grid;gap:6px}
+ol.cats{padding-left:1.6em;display:grid;gap:2px}
+.sub-h{font-size:15px;font-weight:700;color:var(--ink);margin-top:22px}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.85;background:var(--card);border-radius:4px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600;background:var(--bg2)}
+td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:700px){
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:6px 0;border-bottom:1px solid var(--line)}
+  table.stack td{border:0;padding:6px 14px}
+  table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);font-weight:600}
+}
+
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px}
+footer a{text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="gnav" aria-label="ページ内の項目">
+  <div class="wrap"><ul>
+    <li><a href="#top">タイトル</a></li>
+    <li><a href="#s1">1. きっかけ</a></li>
+    <li><a href="#s2">2. 競合の調査と解決の考え方</a></li>
+    <li><a href="#s3">3. 想定したリスク</a></li>
+    <li><a href="#s4">4. 最初の試作品</a></li>
+    <li><a href="#s5">5. 調べ方</a></li>
+    <li><a href="#s6">6. 調査結果</a></li>
+    <li><a href="#s7">7. 見直したこと</a></li>
+    <li><a href="#s8">8. 見直し後のアプリとデモ</a></li>
+    <li><a href="#s9">9. 価値と成功の測り方</a></li>
+  </ul></div>
+</nav>
+
+<main>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>過ごし方に合うカフェを探すアプリ「Vibelle」</h1>
+    <p class="intro">落ち着いて話せるカフェを行く前に見つけたい。そんな声をきっかけに、過ごし方に合うカフェ探しアプリ「Vibelle」を考えました。既存のカフェ検索サービスを調べ、仮説を立てて試作品で検証しました。目的に合う検索条件が見つからない場面があったため、人数と過ごし方を別々に選べるよう検索画面を見直しました。その設計をもとに、操作できるデモを制作しました。改善後の使いやすさは、今後検証する予定です。</p>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="chap" id="s1" aria-labelledby="h1-1">
+  <div class="wrap">
+    <span class="num">1</span>
+    <h2 id="h1-1">きっかけ</h2>
+    <p class="lead">写真中心の情報では、落ち着いて話せる店かを来店前に判断しにくいです。</p>
+    <div class="body">
+      <p>知人の「どこが話していいカフェなのか分からない」という一言から始まりました。InstagramやGoogleマップなどで見られる情報は、内装や料理の写真・動画が中心です。写真だけでは会話のしやすさや店内の音が分からず、落ち着いて話せる店かを来店前に判断しにくいと考えました。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="chap" id="s2" aria-labelledby="h1-2">
+  <div class="wrap">
+    <span class="num">2</span>
+    <h2 id="h1-2">競合の調査と解決の考え方</h2>
+    <p class="lead">調べた範囲での既存のサービスには店側が「どう過ごしてほしいか」を直接伝える仕組みが見当たりませんでした。そこで、店が伝え利用者が過ごし方で探せる仕組みを考えました。</p>
+    <div class="body">
+      <h3>調べたこと</h3>
+      <p>2026年8月に、CafeSnap・SoundPrint・Googleマップ・Rettyの4つを、次の2点で比べました。</p>
+      <ul class="dots">
+        <li>利用者が来店前に雰囲気をどこまで把握できるか</li>
+        <li>店が自店の雰囲気をどこまで発信できるか</li>
+      </ul>
+      <div class="scroll" style="margin-top:22px"><table class="stack">
+        <thead><tr><th>サービス</th><th>雰囲気の情報の発信元</th><th>利用者が来店前に分かること</th><th>店が発信できること</th></tr></thead>
+        <tbody>
+          <tr><td>CafeSnap</td><td>利用者の写真・口コミ。店の情報は利用者が登録し、運営が審査する</td><td>写真と、「落ち着いた雰囲気」「ソファがある」などの特徴</td><td>オーナーも写真を投稿できる</td></tr>
+          <tr><td>SoundPrint</td><td>利用者が測定した店内の騒音レベル</td><td>静か・普通・うるさいの目安</td><td>見当たらない（利用者から店へ意見を送る仕組みはある）</td></tr>
+          <tr><td>Googleマップ</td><td>利用者の口コミ・写真、AIによる口コミの要約、店が管理する店舗情報</td><td>写真、口コミ、口コミの要約</td><td>店舗情報や写真（Googleビジネスプロフィール）</td></tr>
+          <tr><td>Retty</td><td>利用者の実名口コミと、店が出す情報</td><td>口コミ、写真、座席情報、利用シーン（デート・接待など。誰が登録しているかは未確認）</td><td>写真・メニュー・営業時間・お店からのおすすめ（お店会員）</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>分かったこと</h3>
+      <p>店の雰囲気を伝える情報の発信元は、利用者の口コミ（Retty・Googleマップ）、利用者が測定した店内の騒音レベル（SoundPrint）、AIによる口コミの要約（Googleマップ）でした。調べた範囲では店側が「どう過ごしてほしいか」を直接伝える仕組みは見当たりませんでした。音・照明・会話のしやすさを、共通の項目でまとめて示すものもありませんでした。</p>
+
+      <h3>解決の考え方</h3>
+      <p>オーナーが席の配置や環境音などを検索条件を表すタグと店主の紹介文で登録し、利用者は過ごし方に合う条件で店を探せる仕組みを考えました。「探す」と「伝える」を1つのアプリでつなぐことで、来店前のイメージと実際の店の雰囲気のずれを減らせると考えています。イメージと実際の雰囲気のずれが実際に減るかは、今回は確かめていません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="chap" id="s3" aria-labelledby="h1-3">
+  <div class="wrap">
+    <span class="num">3</span>
+    <h2 id="h1-3">想定したリスク</h2>
+    <p class="lead">店が自分で情報を出す仕組みには、店の情報を実態より良く見せることと、来店当日に雰囲気が変わるリスクがあります。そのため検索には事前に伝えやすい特徴だけを使い、実態より良く見せないための対策案も設計に入れました（未検証）。</p>
+    <div class="body">
+      <p>店が自分で情報を登録する仕組みには、2つのリスクがあると考えました。</p>
+      <ul class="dots">
+        <li>実態より良く見せること：長期的な信頼を重視するオーナーには起こりにくいものの、短期的な集客を優先するオーナーには起こり得ます。</li>
+        <li>当日の客層：店がどれだけ正確に伝えても、当日の客層や混み具合で雰囲気は変わります。</li>
+      </ul>
+      <p>そこで雰囲気の要素を、「事前に伝えやすい特徴（席の配置・店への行きやすさなど）」と「当日の状況で変わる情報（混雑・客層など）」に分けました。検索のタグには、前者だけを使っています。</p>
+      <p>ただし、この分け方だけでは実態より良く見せることは防げません。見直し後の設計には、次の2つを対策案として入れました。いずれも効果は未検証です。</p>
+      <ul class="dots">
+        <li>情報の最終更新日の表示：情報の古さを示します。</li>
+        <li>利用者による「実際と違った点」の匿名報告：実態との違いを集めます。報告を受けた後の対応は、今後検討します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="chap" id="s4" aria-labelledby="h1-4">
+  <div class="wrap">
+    <span class="num">4</span>
+    <h2 id="h1-4">最初の試作品</h2>
+    <p class="lead">タグで探し、オーナーの紹介文を読んで選ぶ4画面の試作品を作りました。</p>
+    <div class="body">
+      <p>Figmaで、次の4画面を作りました。</p>
+      <ul class="dots">
+        <li>検索画面：タグを選んで店を探します。タグは「誰と行くか・どう過ごすか」「会話や環境音」「空間や座席の種類・配置」の3つの分類に分けました。</li>
+        <li>店舗詳細画面（2種類）：オーナーの紹介文を読めます。参加者それぞれの場面に合わせて、2種類用意しました。</li>
+        <li>保存確認画面：気になった店を保存します。</li>
+      </ul>
+      <p>写真を表示する予定の場所は、×印で示しました（理由は「5. 調べ方」に記載）。既存のサービスとの違いとして、紹介文に「オーナーからの公式情報」と表示し、店自身の言葉だと分かるようにしました。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="chap" id="s5" aria-labelledby="h1-5">
+  <div class="wrap">
+    <span class="num">5</span>
+    <h2 id="h1-5">調べ方</h2>
+    <p class="lead">仕事とプライベートの2つの場面で、検索条件を表すタグと店主の紹介文だけで目的に合う店を選べるかを確かめました。</p>
+    <div class="body">
+      <h3>参加者</h3>
+      <p>カフェ選びを仕事とプライベートの2つの面から捉えるため、商談でカフェを使う参加者Aと、友人との談笑で使う参加者Bに協力してもらいました（2人とも知人）。参加者は2人のため、結果は傾向をつかむためのものです。</p>
+
+      <h3>伝えた場面</h3>
+      <ul class="dots">
+        <li>参加者A：「商談の機会があり、気軽に話せるカフェを探している」</li>
+        <li>参加者B：「友人数人と気兼ねなくおしゃべりできるカフェを探している」</li>
+      </ul>
+      <p>この場面を想定して試作品で店を探し、気になった店があれば保存してもらいました。</p>
+
+      <h3>記録したこと</h3>
+      <ul class="dots">
+        <li>選んだタグと、その理由</li>
+        <li>選びにくかった点</li>
+        <li>選ぶ前と後の店選びへの自信（5段階）</li>
+        <li>情報をどの程度信頼できるか（5段階）</li>
+        <li>店を保存したかどうか</li>
+      </ul>
+
+      <h3>確かめた範囲</h3>
+      <p>確かめたのは「検索条件を表すタグと店主の紹介文で、目的に合う店を選べるか」です。写真の印象に左右されず、文字の情報だけで選べるかを見るため、写真は外しました。タグには「事前に伝えやすい特徴」だけを使っています。実際には来店していないため、店の雰囲気が本当に合っていたかまでは確かめていません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="chap" id="s6" aria-labelledby="h1-6">
+  <div class="wrap">
+    <span class="num">6</span>
+    <h2 id="h1-6">調査結果</h2>
+    <p class="lead">2人とも店を選べましたが、目的に合うタグがなく、近いタグで代用していました。そこから、必要な選択肢がなかったことと、タグの分け方の2つに問題があると考えました。</p>
+    <div class="body">
+      <h3>事実</h3>
+      <ul class="dots">
+        <li>2人とも、気になる店を保存できました。ただし、目的にぴったり合うタグがなく、近い意味のタグで代用していました。</li>
+        <li>参加者Aは、「読書向き」を「ある程度静かな店」という意味で、「長時間の作業OK」を「商談の途中で席を切り上げなくてよい」という意味で選んでいました。</li>
+        <li>参加者Aは、人数のタグ（おひとり様推奨・グループ大歓迎）を2つとも選びませんでした。2〜3人での商談に合わないためです。</li>
+        <li>店選びへの自信（5段階）は、選ぶ前→後で、Aが4→4、Bが5→4でした。</li>
+      </ul>
+
+      <h3>解釈</h3>
+      <p>最初は、参加者Aが普段の好みでタグを選んだと考えていました。しかし文字起こしを見直すと、商談の場面を想定したうえで、近いタグで代用していたと分かりました。ここから、問題は次の2つだと考えました。</p>
+      <ul class="dots">
+        <li>必要な選択肢がなかった：目的に合うタグがなく、近い意味のタグで代用していました。</li>
+        <li>人数と過ごし方が1つの分類に混ざっていた：「何人で行くか」と「どう過ごすか」が同じ分類に並んでいました。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="chap" id="s7" aria-labelledby="h1-7">
+  <div class="wrap">
+    <span class="num">7</span>
+    <h2 id="h1-7">見直したこと</h2>
+    <p class="lead">過ごし方を独立した分類にし、人数は座席の種類から選べるようにして、タグの分類を3つから7つにしました。代用されていた意味も、直接選べるようにしました。</p>
+    <div class="body">
+      <h3>項目の追加</h3>
+      <p>調査で代用されていた意味を、「会話のしやすさ」（隣の会話が聞こえにくい・打ち合わせにも使える）と「店での過ごし方・滞在時間」（長時間の滞在OK）で直接選べるようにしました。</p>
+
+      <h3>分類の整理</h3>
+      <p>以前は同じ分類にあった「人数」と「過ごし方」を分け、タグを次の7つの分類に整理しました。</p>
+      <ol class="cats">
+        <li>店の広さ</li>
+        <li>環境音</li>
+        <li>座席の種類・配置</li>
+        <li>内装の色合い・明るさ</li>
+        <li>店への行きやすさ</li>
+        <li>会話のしやすさ</li>
+        <li>店での過ごし方・滞在時間</li>
+      </ol>
+      <p>過ごし方は「店での過ごし方・滞在時間」で選べます。人数は直接選ぶのではなく、「座席の種類・配置」（一人席・2〜3人用テーブルなど）で選ぶ形にしました。人数は利用者側の事情で、店が事前に伝えられるのは席の種類だからです。「3. 想定したリスク」で決めた「検索には事前に伝えやすい特徴だけを使う」と同じ考え方です。</p>
+
+      <h3>次に確かめたいこと</h3>
+      <p>この見直しは、まだ検証していません。次に確かめたいことは、次のとおりです。</p>
+      <ul class="dots">
+        <li>意図したとおりにタグが選ばれるか</li>
+        <li>分類が7つに増えたことで、かえって選びにくくなっていないか</li>
+        <li>参加者に意味の近いタグをグループに分けてもらう調査（カードソーティング）で、利用者にとって分かりやすい分け方を調べます</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="chap" id="s8" aria-labelledby="h1-8">
+  <div class="wrap">
+    <span class="num">8</span>
+    <h2 id="h1-8">見直し後のアプリとデモ</h2>
+    <p class="lead">見直した検索の流れを、実際に触れるデモにしました。</p>
+    <div class="body">
+      <p>見直し後のアプリでは、まず過ごし方を選ぶボタン（Vibe）から探し始めます。必要に応じて、7つの分類から条件を細かく選べます。条件を選ぶと該当する店の件数がその場で変わり、検索結果では条件と一致した項目が色で示されます。</p>
+      <p>この流れは、動くデモで実際に操作できます（<a href="../demo/intro/">デモの紹介ページ</a>）。デモに出てくる店舗は架空のもので、この設計の使いやすさはまだ検証していません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="chap" id="s9" aria-labelledby="h1-9">
+  <div class="wrap">
+    <span class="num">9</span>
+    <h2 id="h1-9">価値と成功の測り方（仮説）</h2>
+    <p class="lead">利用者とオーナーの両方に価値があると考えています。成功は、来店後に「目的に合っていた」と感じた人の割合で測ります（いずれも仮説）。</p>
+    <div class="body">
+      <h3>利用者とオーナーにとっての価値</h3>
+      <ul class="dots">
+        <li>利用者：目的に合わない店に入ってしまう失敗を減らせます。</li>
+        <li>オーナー：来てほしい客に来てもらえます。根拠は、調査で参加者が話した「こういう店にしたいというイメージを発信していれば、そういう人たちが集まりやすくなる」という発言です。ただし、オーナー側にはまだ話を聞いていません。</li>
+      </ul>
+
+      <h3>成功の測り方</h3>
+      <ul class="dots">
+        <li>主な指標：来店した人のうち、「目的に合っていた」と感じた人の割合。今回の調査で見た「選んだ後の店選びへの自信」を、実際の来店まで伸ばした数字です。</li>
+        <li>あわせて確認する指標：「実際と違った」という報告の割合。店の情報が信頼できるかを確かめるために追います。</li>
+      </ul>
+
+      <h3>次にやること</h3>
+      <p>オーナーに、雰囲気を発信したい理由と、情報を登録する手間をどう感じるかを聞きます。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><a href="#top">ページ上部へ ↑</a></div>
+</footer>
+
+<script>
+// 狭い画面で表を縦積みにするとき、各セルに列名を付ける
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+// いま読んでいる項目をナビで示す
+(()=>{const links=[...document.querySelectorAll('nav.gnav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a){a.setAttribute('aria-current','true');const ul=a.closest('ul');ul.scrollTo({left:Math.max(0,a.parentElement.offsetLeft-ul.clientWidth/2+a.offsetWidth/2)})}}},{rootMargin:'-40% 0px -55% 0px'});
+for(const id of map.keys()){const el=document.getElementById(id);if(el)io.observe(el)}})();
+</script>
+</body></html>
