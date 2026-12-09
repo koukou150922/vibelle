@@ -120,6 +120,8 @@ blockquote.str p:last-child{font-size:15px;line-height:1.85;max-width:30em}
 .blocks>.blk:last-child{border-bottom:1px solid var(--line)}
 .blk>.k{font-family:var(--serif);font-weight:600;color:var(--sage);font-size:14px;line-height:1.75;padding-top:3px}
 .blk>.v{display:grid;gap:12px;max-width:38em}
+/* 表を入れる行は、表が読めるように幅の上限を外す */
+.blk>.v.wide{max-width:none}
 .voice{border-left:3px solid var(--sage);padding:2px 0 2px 14px;font-weight:500}
 .voice small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
 .sub-h{margin:56px 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -361,12 +363,11 @@ footer a{font-size:10px;font-weight:400}
       <span class="badge">Google UXデザイン プロフェッショナル認定 修了プロジェクト</span>
     </div>
     <h1><span class="ib">過ごし方に合うカフェを</span><span class="ib">探すアプリ「Vibelle」</span></h1>
-    <p class="q"><span class="ib">カフェの選択肢は、</span><span class="ib">迷わず選べるか</span></p>
-    <p class="intro">落ち着いて話せるカフェを行く前に見つけたい。そんな声をきっかけに、過ごし方に合うカフェ探しアプリ「Vibelle」を考えました。既存のカフェ検索サービスを調べ、仮説を立てて試作品で検証しました。目的に合う検索条件が見つからない場面があったため、人数と過ごし方を別々に選べるよう検索画面を見直しました。その設計をもとに、操作できるデモを制作しました。</p>
+    <p class="intro">落ち着いて話せるカフェを行く前に見つけたい。そんな声をきっかけに、過ごし方に合うカフェ探しアプリ「Vibelle」を考えました。既存のカフェ検索サービスを調べ、仮説を立てて試作品で検証しました。目的に合う検索条件が見つからない場面があったため、足りなかった選択肢を足し、人数と過ごし方を別々に選べるよう検索画面を見直しました。その設計をもとに、操作できるデモを制作しました。改善後の使いやすさは、今後検証する予定です。</p>
     <blockquote class="str">
       <p class="k">私の強み</p>
       <p class="big">聞いて、分解する</p>
-      <p>言われたことをそのまま受け取らず、理由を聞いて要素に分け、原因を確かめます。この調査でも、操作を終えられたかだけでなく選んだ理由まで聞いたことで、タグのつくりの問題が見つかりました。</p>
+      <p>言われたことをそのまま受け取らず、理由を聞いて要素に分け、原因を確かめます。この調査でも、操作を終えられたかだけでなく選んだ理由まで聞いたことで、タグの分類の問題が見つかりました。</p>
     </blockquote>
     <div class="ctas">
       <a class="btn" href="demo/intro/">動くデモを見る →</a>
@@ -374,25 +375,17 @@ footer a{font-size:10px;font-weight:400}
     </div>
   </div>
 
-  <div class="stage" aria-label="タグを選ぶ画面の改善前と改善後">
+  <div class="stage" aria-label="検索画面の改善前と改善後">
     <figure>
-      <a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の画面。3つのまとまりにタグが4つずつ並ぶ"></div></a>
-      <figcaption><span class="ck">改善前</span><b>3つのまとまり</b>「何人で行くか」と「どう過ごすか」が、1つのまとまりに混ざっていた</figcaption>
+      <a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の検索画面"></div></a>
+      <figcaption><span class="ck">改善前</span></figcaption>
     </figure>
     <span class="arrow" aria-hidden="true">→</span>
     <figure>
-      <div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後の画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後の画面。①店の規模感から⑦滞在スタイルまでの7つのまとまり"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div>
-      <figcaption><span class="ck">改善後</span><b>7つのまとまり</b>1つのまとまりで聞くことを、1つに絞った<br><span class="unv">改善案（未検証）</span></figcaption>
+      <div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後の検索画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後の検索画面"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div>
+      <figcaption><span class="ck">改善後</span><span class="unv">未検証</span></figcaption>
     </figure>
   </div>
-
-  <section class="sum" aria-label="要約">
-    <ol>
-      <li><span class="k">調べたこと</span><p>店の写真を外し、タグとオーナーの紹介文だけで、目的に合う店を選べるかを2人で試しました。</p></li>
-      <li><span class="k">分かったこと</span><p>2人とも店は保存できましたが、目的に合うタグがなく、近い意味の項目で代用していました。</p></li>
-      <li><span class="k">見直したこと</span><p>「何人で行くか」と「どう過ごすか」を別々に選べるよう、検索条件を3つのまとまりから7つに整理しました。見直した画面は、まだ検証していません。</p></li>
-    </ol>
-  </section>
 
   <div class="role">
     <p class="metaline"><span>個人プロジェクト</span><span>2026年8月・約1か月</span><span>調査協力者2名</span><span>Figma</span></p>
@@ -403,11 +396,11 @@ footer a{font-size:10px;font-weight:400}
 <section class="wrap toc" aria-labelledby="toc-h">
   <div class="toc-h"><span class="serif">CONTENTS</span><b id="toc-h">このページの流れ</b></div>
   <ol>
-    <li><a href="#trouble"><span class="n">01</span><span class="t">困っていたこと</span><span class="d">行く前に、落ち着いて話せる店か分からない</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#approach"><span class="n">02</span><span class="t">解決の考え方</span><span class="d">オーナーが雰囲気を伝える仕組みを考えた</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#test"><span class="n">03</span><span class="t">試したこと</span><span class="d">写真のない試作品で、2人に店を選んでもらった</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#redesign"><span class="n">04</span><span class="t">見直したこと</span><span class="d">人数と過ごし方を、別々に選べるようにした</span><span class="go" aria-hidden="true">↓</span></a></li>
-    <li><a href="#value"><span class="n">05</span><span class="t">価値と成功の測り方</span><span class="d">何をもって成功とするか（仮説）</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#trouble"><span class="n">01</span><span class="t">困っていたこと</span><span class="d">きっかけ</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#approach"><span class="n">02</span><span class="t">解決の考え方</span><span class="d">競合の調査と解決の考え方／想定したリスク</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#test"><span class="n">03</span><span class="t">試したこと</span><span class="d">最初の試作品／調べ方／調査結果</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#redesign"><span class="n">04</span><span class="t">見直したこと</span><span class="d">見直したこと／見直し後のアプリとデモ</span><span class="go" aria-hidden="true">↓</span></a></li>
+    <li><a href="#value"><span class="n">05</span><span class="t">価値と成功の測り方</span><span class="d">価値と成功の測り方（仮説）</span><span class="go" aria-hidden="true">↓</span></a></li>
   </ol>
 </section>
 
@@ -416,13 +409,13 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">01</span>
-      <h2 id="h-trouble"><span class="ib">行く前に、</span><span class="ib">落ち着いて話せる店か</span><span class="ib">分からない</span></h2>
-      <p class="kind">困っていたこと・きっかけ</p>
+      <h2 id="h-trouble">困っていたこと</h2>
     </div>
-    <p class="lead">このプロジェクトは知人の「どこが話していいカフェなのか分からない」という一言から始まりました。</p>
 
-    <div class="blocks">
-      <div class="blk"><span class="k">今のサービスでは</span><div class="v"><p>InstagramやGoogleマップなどの情報は、内装や料理の写真や動画が中心です。そのため実際の雰囲気が伝わりにくく、思い描いた過ごし方ができるかが分かりにくいのが現状です。写真や動画の情報が信頼できるとは限らない今、その情報から実際の雰囲気を判断するのは難しいと考えます。</p></div></div>
+    <h3 class="sub-h">きっかけ</h3>
+    <p class="lead"><b>写真中心の情報では、落ち着いて話せる店かを来店前に判断しにくい。</b></p>
+    <div class="pbody">
+      <p>知人の「どこが話していいカフェなのか分からない」という一言から始まりました。InstagramやGoogleマップなどで見られる情報は、内装や料理の写真・動画が中心です。写真だけでは会話のしやすさや店内の音が分からず、落ち着いて話せる店かを来店前に判断しにくいと考えました。</p>
     </div>
   </div>
 </section>
@@ -432,31 +425,42 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">02</span>
-      <h2 id="h-approach"><span class="ib">オーナーが雰囲気を伝えれば、</span><span class="ib">行き違いを減らせると考えた</span></h2>
-      <p class="kind">解決の考え方・ほかのサービスの調査・仮説・自覚しているリスク</p>
+      <h2 id="h-approach">解決の考え方</h2>
     </div>
 
+    <h3 class="sub-h">競合の調査と解決の考え方</h3>
+    <p class="lead"><b>調べた範囲では、店内の音や会話のしやすさを店が検索条件として登録できる仕組みは見当たらなかった。そこで、店が伝え、利用者が過ごし方で探せる仕組みを考えた。</b></p>
     <div class="blocks">
-      <div class="blk"><span class="k">ほかのサービスの調査</span><div class="v"><p>既存のアプリ・サイトを調べて、「雰囲気の出どころが利用者・第三者・AIに限られており、店舗側の意図が直接反映される仕組みが存在していないこと」「オーナー向けの『意図を伝える』機能はほぼ手つかずであること」「照明・音楽・会話のしやすさ・店舗側が想定している客層といった雰囲気を理解するための要素を、まとめて整理して示すサービスがないこと」に気が付きました。</p></div></div>
-      <div class="blk"><span class="k">仮説</span><div class="v"><p>そこで、オーナー自身が自店の雰囲気や想定される利用シーン・客層を発信できる仕組みを設けることで、利用者の「探す」とオーナーの「伝える」を1つのアプリでつなぎ、店舗と利用者の行き違いを減らせる可能性があると考えました。</p></div></div>
-      <div class="blk"><span class="k">自覚しているリスク</span><div class="v"><p>オーナー発信には「実態より良く見せてしまう」リスクが伴うと考えます。長期的な信頼を重視するオーナーには起こりにくい一方で、短期的な集客を優先するオーナーには起こり得ることも考慮する必要があります。また、来店時に店内にいる客層によって雰囲気は大きく左右されます。</p><p>そこで、カフェの雰囲気を決定づける要素を細分化し、「店が事前に決めて発信できる要素」と「店も利用者も事前に決められない要素」の2つに分けました。</p></div></div>
-    </div>
-
-    <details class="more">
-      <summary>比べた4つのサービスを見る</summary>
-      <div class="more-body">
+      <div class="blk"><span class="k">調べたこと</span><div class="v"><p>2026年8月に、CafeSnap・SoundPrint・Googleマップ・Rettyの4つを、次の2点で比べました。</p><ul class="dots"><li>利用者が、来店前に雰囲気をどこまで把握できるか</li><li>店が、自店の雰囲気をどこまで発信できるか</li></ul><p>2026年12月には、店側が使える機能を追加で確かめました。</p></div></div>
+      <div class="blk"><span class="k">分かったこと</span><div class="v wide"><p>4つのサービスを比べた結果は、次のとおりです。</p>
         <div class="scroll"><table class="stack">
-          <thead><tr><th>サービス</th><th>種類</th><th>特徴</th></tr></thead>
+          <thead><tr><th>サービス</th><th>雰囲気の情報の発信元</th><th>利用者が来店前に分かること</th><th>店が発信できること</th></tr></thead>
           <tbody>
-            <tr><td>CafeSnap</td><td>直接の競合</td><td>個性的なカフェに特化。約250項目の条件で探せる</td></tr>
-            <tr><td>SoundPrint</td><td>直接の競合</td><td>利用者が騒音を計測して投稿し、会話のしやすさが分かるようにしている</td></tr>
-            <tr><td>Googleマップ</td><td>間接の競合</td><td>掲載数が多く、AIによる口コミの要約で雰囲気も伝わり始めている</td></tr>
-            <tr><td>Retty</td><td>間接の競合</td><td>実名の口コミ。デート・接待など場面別に探せる</td></tr>
+            <tr><td>CafeSnap</td><td>利用者の写真・口コミ。店の情報は利用者が登録し、運営が審査する</td><td>写真と、「落ち着いた雰囲気」「ソファがある」などの特徴</td><td>オーナーも写真を投稿できる</td></tr>
+            <tr><td>SoundPrint</td><td>利用者が測定した店内の騒音レベル</td><td>静か・普通・うるさいの目安</td><td>見当たらない（利用者から店へ意見を送る仕組みはある）</td></tr>
+            <tr><td>Googleマップ</td><td>利用者の口コミ・写真、AIによる口コミの要約、店が管理する店舗情報</td><td>写真、口コミ、口コミの要約</td><td>店舗情報や写真（Googleビジネスプロフィール）</td></tr>
+            <tr><td>Retty</td><td>利用者の実名口コミと、店が出す情報</td><td>口コミ、写真、座席情報、利用シーン（デート・接待など。誰が登録しているかは未確認）</td><td>写真・メニュー・営業時間・お店からのおすすめ（お店会員）</td></tr>
           </tbody>
         </table></div>
-        <p class="note">「探す」機能は各社が充実させている一方、オーナーが「意図を伝える」機能はほぼ手つかずでした。ここをつなげば、店と客の行き違いを減らせると考えました。</p>
-      </div>
-    </details>
+        <p>どのサービスでも、店は写真や紹介文なら出せます。ただ、調べた範囲では、店内の音や会話のしやすさを店自身が検索の条件として登録できる仕組みは見当たりませんでした。音・照明・会話のしやすさを、店どうしで見比べられる形で示すサービスもありませんでした。</p></div></div>
+      <div class="blk"><span class="k">解決の考え方</span><div class="v"><p>オーナーが席の配置や環境音などを、検索条件を表すタグと自店の紹介文で登録し、利用者は過ごし方に合う条件で店を探せる仕組みを考えました。「探す」と「伝える」を1つのアプリでつなぐことで、来店前のイメージと実際の店の雰囲気のずれを減らせると考えています。このずれが実際に減るかは、今回は確かめていません。</p></div></div>
+    </div>
+
+    <h3 class="sub-h">想定したリスク</h3>
+    <p class="lead"><b>店が自分で情報を出す仕組みには、店の情報を実態より良く見せることと、来店当日に雰囲気が変わるリスクがある。そのため検索には事前に伝えやすい特徴だけを使い、実態より良く見せないための対策案も設計に入れた（未検証）。</b></p>
+    <div class="pbody">
+      <p>店が自分で情報を登録する仕組みには、2つのリスクがあると考えました。</p>
+      <ul class="dots">
+        <li>実態より良く見せること：長期的な信頼を重視するオーナーには起こりにくいものの、短期的な集客を優先するオーナーには起こり得ます。</li>
+        <li>当日の客層：店がどれだけ正確に伝えても、当日の客層や混み具合で雰囲気は変わります。</li>
+      </ul>
+      <p>そこで雰囲気の要素を、「事前に伝えやすい特徴（席の配置・店への行きやすさなど）」と「当日の状況で変わる情報（混雑・客層など）」に分けました。検索のタグには、前者だけを使っています。</p>
+      <p>ただし、この分け方だけでは、実態より良く見せることは防げません。そこで見直し後の設計に、次の2つを対策案として入れました。いずれも効果は未検証です。</p>
+      <ul class="dots">
+        <li>情報の最終更新日の表示：情報がいつのものかを示し、古い情報のまま信じられるのを防ぐ。</li>
+        <li>利用者による「実際と違った点」の匿名報告：実態との違いを集め、オーナーが情報を見直すきっかけにする。報告を受けた後の対応は、今後検討します。</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -465,136 +469,60 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">03</span>
-      <h2 id="h-test"><span class="ib">2人とも保存できたが、</span><span class="ib">タグを近い言葉で</span><span class="ib">代用していた</span></h2>
-      <p class="kind">試したこと・調べ方とその理由・調査結果</p>
+      <h2 id="h-test">試したこと</h2>
     </div>
-    <p class="metaline"><span>2026年8月</span><span>調査協力者2名（知人）</span><span>対面で試作品を操作</span><span>1人35〜40分</span></p>
 
+    <h3 class="sub-h">最初の試作品</h3>
+    <p class="lead"><b>タグで探し、オーナーの紹介文を読んで選ぶ4画面の試作品を作った。</b></p>
+    <div class="pbody">
+      <p>Figmaで、次の4画面を作りました。</p>
+      <ul class="dots">
+        <li>検索画面：タグを選んで店を探します。タグは、画面上で「誰と行くか・どう過ごすか」「会話や音の環境」「空間や座席のつくり」と名付けた3つの分類に分けました。</li>
+        <li>店舗詳細画面（2種類）：オーナーの紹介文を読めます。参加者それぞれの場面に合わせて、2種類用意しました。</li>
+        <li>保存確認画面：気になった店を保存します。</li>
+      </ul>
+      <p>写真を表示する予定の場所は、×印で示しました（理由は「調べ方」に記載）。既存のサービスとの違いとして、紹介文に「オーナーからの公式情報」と表示し、店自身の言葉だと分かるようにしました。</p>
+    </div>
+    <div class="figs" role="group" aria-label="最初の試作品の画面">
+      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="検索画面" loading="lazy"></div></a><figcaption><b>検索画面</b></figcaption></figure>
+      <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="店舗詳細画面" loading="lazy"></div></a><figcaption><b>店舗詳細画面</b></figcaption></figure>
+      <figure><a class="zoom" href="img/old-saved.png" data-zoom=""><div class="phone"><img src="img/old-saved.png" alt="保存確認画面" loading="lazy"></div></a><figcaption><b>保存確認画面</b></figcaption></figure>
+    </div>
+
+    <h3 class="sub-h">調べ方</h3>
+    <p class="lead"><b>仕事とプライベートの2つの場面で、検索条件を表すタグとオーナーの紹介文だけで、目的に合う店を選べるかを確かめた。</b></p>
     <div class="blocks">
-      <div class="blk"><span class="k">調べ方</span><div class="v"><p>タグとオーナーの紹介文だけで店を選べるかを確かめるため、写真のない試作品を使い、参加者2人に店を探して保存してもらいました。文字情報だけで店の雰囲気が伝わるかという目的に絞るため、店舗写真をあえて掲載しない設計にしました。写真があると判断が引っ張られ、文字情報が役に立ったのかどうかが分からなくなることを考慮しました。</p></div></div>
-      <div class="blk"><span class="k">タグにした項目</span><div class="v"><p>タグに採用した項目は「店が事前に決めて発信できる要素」（店の規模感・音の環境・座席のつくり・色調・光・アクセス・会話のしやすさ・滞在スタイルなど、オーナー側が整理して発信できる要素）に限定しました。</p><p>来店時にたまたま店内にいる客層のような「店も利用者も事前に決められない要素」は、オーナー・利用者のどちらも事前に示したり変えたりできず、タグとして示しても実態とのずれを大きくするおそれがあると判断したためです。本調査では、オーナーが自ら発信できる範囲の要素に絞って検証することに焦点を当てました。</p></div></div>
+      <div class="blk"><span class="k">参加者</span><div class="v"><p>カフェ選びを仕事とプライベートの2つの面から捉えるため、商談でカフェを使う参加者Aと、友人との談笑で使う参加者Bに協力してもらいました（2人とも知人）。参加者は2人のため、結果は傾向をつかむためのものです。</p></div></div>
+      <div class="blk"><span class="k">伝えた場面</span><div class="v"><ul class="dots"><li>参加者A：「大事な方と会う機会があり、静かに話せるカフェを探している」</li><li>参加者B：「友人数人と気兼ねなくおしゃべりできるカフェを探している」</li></ul><p>この場面を想定して試作品で店を探し、気になった店があれば保存してもらいました。</p></div></div>
+      <div class="blk"><span class="k">記録したこと</span><div class="v"><ul class="dots"><li>選んだタグと、その理由</li><li>選びにくかった点</li><li>選ぶ前と後の店選びへの自信（5段階）</li><li>情報をどの程度信頼できるか（5段階）</li><li>店を保存したかどうか</li></ul></div></div>
+      <div class="blk"><span class="k">確かめた範囲</span><div class="v"><p>確かめたのは「検索条件を表すタグとオーナーの紹介文で、目的に合う店を選べるか」です。写真の印象に左右されず、文字の情報だけで選べるかを見るため、写真は外しました。タグには「事前に伝えやすい特徴」だけを使っています。実際には来店していないため、店の雰囲気が本当に合っていたかまでは確かめていません。</p></div></div>
     </div>
+    <details class="more">
+      <summary>進め方で工夫したこと</summary>
+      <div class="more-body">
+        <ul class="dots">
+          <li>参加者は知人なので、最初に「否定的な意見ほど役に立つ」とはっきり伝えた</li>
+          <li>「保存しますか？」とは聞かず、気になったら保存してと伝えて、自然に保存するかを見た</li>
+          <li>5段階の各点の意味を書いたカードを用意し、2人に同じ基準で答えてもらった</li>
+          <li>操作時間や誤操作の数は、2人の探索的な調査（何が問題かを探すための少人数の調査）には合わないと考えて使わなかった</li>
+          <li>調査の形式は、進行役が同席して観察するユーザビリティテスト。未完成の動きは裏で人が補う方法（オズの魔法使い法）を取った</li>
+        </ul>
+      </div>
+    </details>
 
-    <div class="figs" role="group" aria-label="調査で使った試作品の流れ">
-      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="雰囲気のタグが3つのまとまりに並ぶ画面" loading="lazy"></div></a><figcaption><b><span class="s">1</span>タグを選ぶ</b>3つのまとまりから、目的に合うものを選ぶ</figcaption></figure>
-      <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="オーナーからの公式情報とメッセージが並ぶ店の詳細画面" loading="lazy"></div></a><figcaption><b><span class="s">2</span>店の詳細を見る</b>タグとオーナーのメッセージで判断する</figcaption></figure>
-      <figure><a class="zoom" href="img/old-saved.png" data-zoom=""><div class="phone"><img src="img/old-saved.png" alt="「保存しました」と表示された画面" loading="lazy"></div></a><figcaption><b><span class="s">3</span>保存する</b>行きたいと思えば保存する</figcaption></figure>
-    </div>
-    <p class="note figcap">調査で使った試作品です。店の写真の位置には×印を置きました。画像を押すと拡大し、スマホでは横にずらすと次の画面が見られます。</p>
-
+    <h3 class="sub-h">調査結果</h3>
+    <p class="lead"><b>2人とも店を選べたが、近いタグで代用していた。問題は、必要な選択肢がなかったことと、人数と過ごし方が1つの分類に混ざっていたことの2つだと考えた。</b></p>
     <div class="blocks">
-      <div class="blk"><span class="k">調査結果</span><div class="v"><p>2人とも店は保存できましたが、目的に合うタグがなく、近い意味の項目で代用していました。たとえば、商談向けの静かな店を探していた参加者は「読書向き」を選んでいました。文字起こしに戻って当初の解釈を見直した結果、原因は参加者の選び方ではなく、1つのまとまりに「何人で行くか」と「どう過ごすか」が混ざっていたタグのつくりにあると分かりました。</p><p>タグの構成については、カードソーティング（利用者自身にタグを分類してもらう方法）を活用して組み立てていく必要があると実感しました。</p></div></div>
+      <div class="blk"><span class="k">事実</span><div class="v"><ul class="dots"><li>2人とも、気になる店を保存できました。ただし、目的にぴったり合うタグがなく、近い意味のタグで代用していました。</li><li>参加者Aは、「読書向き」を「ある程度静かな店」という意味で、「長時間の作業OK」を「商談の途中で席を切り上げなくてよい」という意味で選んでいました。</li><li>参加者Aは、人数のタグ（おひとり様推奨・グループ大歓迎）を2つとも選びませんでした。2〜3人での商談に合わないためです。</li><li>店選びへの自信（5段階）は、選ぶ前→後で、Aが4→4、Bが5→4でした。</li></ul></div></div>
+      <div class="blk"><span class="k">解釈</span><div class="v"><p>最初は、参加者Aが普段の好みでタグを選んだと考えていました。しかし文字起こしを見直すと、商談の場面を想定したうえで、近いタグで代用していたと分かりました。ここから、問題は次の2つだと考えました。</p><ul class="dots"><li>問題1：必要な選択肢がなかった。「静かに話せる」「長く座っていられる」を表すタグがなく、「読書向き」「長時間の作業OK」で代用していた。</li><li>問題2：人数と過ごし方が、同じ分類に混ざっていた。「誰と行くか・どう過ごすか」の中で、人数のタグは2つとも使われず、過ごし方のタグは2つとも使われていた。性質の違うタグが、1つの分類に並んでいたと考えた。</li></ul></div></div>
     </div>
-
-    <details class="more">
-      <summary>6つの問いと、調査の進め方を見る</summary>
-      <div class="more-body">
-        <div>
-          <h3>確かめた6つの問い</h3>
-          <div class="scroll"><table>
-            <tbody>
-              <tr><th>問い1</th><td>写真がなくても、タグと文章だけで目的に合う店か判断できるか</td></tr>
-              <tr><th>問い2</th><td>情報を見る前と後で、店選びの確信度は変わるか</td></tr>
-              <tr><th>問い3</th><td>「オーナーからの公式情報」という表示は、信頼の感じ方に影響するか</td></tr>
-              <tr><th>問い4</th><td>3つのまとまりで、利用する場面を表せるか</td></tr>
-              <tr><th>問い5</th><td>判断の決め手になったのは、どの情報か</td></tr>
-              <tr><th>問い6</th><td>普段のカフェ選びで、行ってみたら違ったという不安をどの程度感じているか</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div>
-          <h3>参加者</h3>
-          <div class="scroll"><table class="stack">
-            <thead><tr><th>参加者</th><th>想定した場面</th><th>実施日</th><th>時間</th></tr></thead>
-            <tbody>
-              <tr><td>A</td><td>商談・仕事の話をする</td><td>8月11日</td><td>40分</td></tr>
-              <tr><td>B</td><td>友人と談笑する</td><td>8月14日</td><td>35分</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div>
-          <h3>進め方で工夫したこと</h3>
-          <ul class="dots">
-            <li>参加者は知人なので、最初に「否定的な意見ほど役に立つ」とはっきり伝えた</li>
-            <li>普段の不安（問い6）は、場面の設定を伝える前に聞き、設定に引きずられないようにした</li>
-            <li>「保存しますか？」とは聞かず、気になったら保存してと伝えて、自然に保存するかを見た</li>
-            <li>5段階の各点の意味を書いたカードを用意し、2人に同じ基準で答えてもらった</li>
-            <li>操作時間や誤操作の数は、2人の探索的な調査（何が問題かを探すための少人数の調査）には合わないと考えて使わなかった</li>
-            <li>調査の形式は、進行役が同席して観察するユーザビリティテスト。未完成の動きは裏で人が補う方法（オズの魔法使い法）を取った</li>
-          </ul>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>調査結果の詳しい分析を見る</summary>
-      <div class="more-body">
-        <p class="metaline"><span>発言と行動を親和図（似た発言を集めて分類する方法）で整理</span><span>テーマ6つ</span><span>最優先の課題1つ</span></p>
-        <div class="blocks">
-          <div class="blk"><span class="k">代用していた</span><div class="v"><p>参加者Aは「長時間の作業OK」と「読書向き」を選びました。理由を聞くと、前者は商談の途中で席を切り上げられたくないという意味、後者はある程度静かな店がいいという意味でした。</p><p>商談に合うタグがなかったため、近い言葉で代用していました。</p></div></div>
-          <div class="blk"><span class="k">改めた解釈</span><div class="v"><p>最初は、Aは場面を想定せず、普段の好みで選んだと考えていました。全文の文字起こしに戻って理由を1つずつ確かめ直すと、商談の場面を想定したうえで代用していたと分かり、解釈を改めました。</p></div></div>
-          <div class="blk"><span class="k">信頼されたこと</span><div class="v"><p>オーナーの発信は、口コミより信頼できると受け取られました。</p><p class="voice">こういう店にしたいという意思を汲み取れる<small>参加者A</small></p><p>一方で、「オーナーからの公式情報」という表示がなければ、口コミをまとめたものだと思っていた、という声もありました。</p></div></div>
-          <div class="blk"><span class="k">足りなかったこと</span><div class="v"><p>判断はできても、人に勧めるには写真が足りませんでした。Bは、写真がないと友人に勧める気になれないと話しました。</p><p>一方Aは音の情報を最も重視し、静かな店だと分かればそれだけで選べると話しました。何で判断するかは、人によって違いました。</p></div></div>
-          <div class="blk"><span class="k">評価されたこと</span><div class="v"><p>Bは、条件を複数同時に選んで候補を出す探し方を、言葉で1つずつ検索するSNSや地図アプリにはない新しい点だと受け取りました。</p></div></div>
-        </div>
-        <div>
-          <h3>見つかった6つのテーマ</h3>
-          <div class="themes">
-            <div class="theme"><span class="n">テーマ1（最優先）</span><b>「何人で行くか」と「どう過ごすか」が1つのまとまりに混ざり、比べて選べていない</b><p>詳しくは下の「原因と優先度を見る」へ。</p></div>
-            <div class="theme"><span class="n">テーマ2</span><b>オーナーの発信は「嘘がない」「意図が読める」と信頼された</b><p>ただし「公式」の表示がないと、口コミの集まりと誤解されていた。</p></div>
-            <div class="theme"><span class="n">テーマ3</span><b>判断はできたが、人に勧めるには写真が足りない</b><p>写真は見た目の雰囲気、文字は音や話しやすさ。判断に使う材料が違う。</p></div>
-            <div class="theme"><span class="n">テーマ4</span><b>複数の条件を同時に選べる探し方が新しいと感じられた</b><p>SNSや地図アプリは、言葉で1つずつ検索する形が中心。</p></div>
-            <div class="theme"><span class="n">テーマ5</span><b>SNSや口コミには、信じにくさと見つけにくさの不満がある</b><p>Bは、SNSの写真は見栄えをよくする加工が入っていて信じにくいこと、TikTokでは有名店ばかり出てくることを挙げた。</p></div>
-            <div class="theme"><span class="n">テーマ6</span><b>タグは設備ではなく「店の方針」として読まれていた</b><p>「長時間の作業OK」は商談中に席を切られない店、「私語厳禁」は話せない店、というルールとして受け取られた。</p></div>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>原因と優先度を見る</summary>
-      <div class="more-body">
-        <p class="metaline"><span>参加者Aの選び方を分解</span><span>参加者Bの発言で裏づけ</span><span>優先度 P0（最優先）〜P2（その後）</span></p>
-        <div class="split" role="list" aria-label="参加者Aが「誰と行くか・どう過ごすか」のまとまりで選んだもの">
-          <p class="cap">参加者Aの選び方（「誰と行くか・どう過ごすか」のまとまり）</p>
-          <div class="trow" role="listitem"><span>おひとり様推奨</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
-          <div class="trow" role="listitem"><span>グループ大歓迎</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
-          <div class="trow" role="listitem"><span>長時間の作業OK</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
-          <div class="trow" role="listitem"><span>読書向き</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
-        </div>
-        <div class="blocks">
-          <div class="blk"><span class="k">分けて見えたこと</span><div class="v"><p>Aの選び方を、タグが答えている内容ごとに分けました。すると、人数を表す2つは両方外し、過ごし方を表す2つだけを選んでいました。4つが同じことを聞いているなら、こうはきれいに分かれません。</p></div></div>
-          <div class="blk"><span class="k">人数を外した理由</span><div class="v"><p>Aが想定したのは2〜3人での商談でした。「おひとり様」にも「グループ」にも当てはまらなかったのです。</p></div></div>
-          <div class="blk"><span class="k">もう1人の発言</span><div class="v"><p>Bも、下の2つのまとまりを選んだ時点で、上の「誰と行くか」は実質どうでもよかったと話しました。</p></div></div>
-          <div class="blk"><span class="k">混ざった原因</span><div class="v"><p>「人数が多いほどにぎやか」という関係を前提に、人数と雰囲気を1つのまとまりにしていました。2〜3人の商談のような「複数人だが静か」という組み合わせは、この前提から外れます。</p></div></div>
-          <div class="blk"><span class="k">優先度の判断</span><div class="v"><p>保存は完了していたので、操作の成否だけを見れば問題はありません。しかし、それは目的と違うタグで代用した結果でした。雰囲気で店を探すという、アプリの中心の機能が働いていないため、これを最優先にしました。</p></div></div>
-        </div>
-        <div class="pri" role="list" aria-label="課題の優先度">
-          <div class="p0" role="listitem"><span class="tag">P0（最優先）</span><b>タグの作り直し</b><p>目的と違うタグで代用されていた。アプリの中心の機能に関わる。</p></div>
-          <div role="listitem"><span class="tag">P1（次に対応）</span><b>写真と、人への共有</b><p>判断はできている。ただ、人に勧めにくいと、利用が広がりにくい。</p></div>
-          <div role="listitem"><span class="tag">P2（その後）</span><b>強みの伝え方</b><p>公式の表示、複数条件の検索、加工のない情報。不具合ではなく伝え方の課題。</p></div>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>問いごとの結果と、学んだことを見る</summary>
-      <div class="more-body">
-        <div class="blocks">
-          <div class="blk"><span class="k">調査の限界</span><div class="v"><p>2人の探索的な調査（何が問題かを探すための少人数の調査）なので、言えることには限りがあります。</p></div></div>
-          <div class="blk"><span class="k">学んだこと</span><div class="v"><p>操作を終えられていても、選んだ中身が目的とずれていることがあります。理由まで聞いて分解しなければ、問題がないと判断するところでした。</p></div></div>
-          <div class="blk"><span class="k">確かめられたこと</span><div class="v"><p>写真がなくても、文字の情報で店を選ぶことはできました（2人とも保存まで完了）。ただし、選んだあとの確信度は上がりませんでした（5段階で、A：4→4、B：5→4）。</p></div></div>
-        </div>
-        <div class="scroll"><table class="stack">
-          <thead><tr><th>問い</th><th>分かったこと</th><th>残った課題</th></tr></thead>
-          <tbody>
-            <tr><td>1 文字だけで判断できるか</td><td>2人とも保存まで完了し、判断はできた</td><td>人に勧める場面では写真が足りない</td></tr>
-            <tr><td>2 確信度は変わるか</td><td>上がらなかった（5段階で、A：4→4、B：5→4）。Bはタグが目的と合っていなかったためと説明し、後の分析でまとまりの混在が原因と分かった</td><td>談笑の場面で何が足りなかったかまでは掘り下げられなかった</td></tr>
-            <tr><td>3 公式の表示は信頼に効くか</td><td>情報源の信頼度は2人とも5段階の4。表示がなければ口コミの集まりと誤解した、という声があった</td><td>表示の有無を比べる設計ではなく、影響の大きさは測れていない</td></tr>
-            <tr><td>4 3つのまとまりで足りるか</td><td>足りなかった。数の問題ではなく、答える内容が混ざるというつくりの問題だった</td><td>7つのまとまりが意図どおり選ばれるかは未検証</td></tr>
-            <tr><td>5 決め手は何か</td><td>Aは音の情報（静かさ）、Bはオーナーのメッセージ</td><td>—</td></tr>
-            <tr><td>6 普段の不安の大きさ</td><td>不安があることは確認できた</td><td>程度を聞く設問がなく、大きさは測れなかった</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </details>
+    <div class="split" role="list" aria-label="参加者Aが「誰と行くか・どう過ごすか」の分類で選んだもの">
+      <p class="cap">参加者Aの選び方（「誰と行くか・どう過ごすか」の分類）</p>
+      <div class="trow" role="listitem"><span>おひとり様推奨</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
+      <div class="trow" role="listitem"><span>グループ大歓迎</span><span class="ax p">人数</span><span class="sel no">選ばなかった</span></div>
+      <div class="trow" role="listitem"><span>長時間の作業OK</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
+      <div class="trow" role="listitem"><span>読書向き</span><span class="ax s">過ごし方</span><span class="sel">選んだ</span></div>
+    </div>
   </div>
 </section>
 
@@ -603,164 +531,40 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">04</span>
-      <h2 id="h-redesign"><span class="ib">「何人で行くか」と</span><span class="ib">「どう過ごすか」を</span><span class="ib">分けた</span></h2>
-      <p class="kind">見直したこと・見直し後のアプリとデモ</p>
+      <h2 id="h-redesign">見直したこと</h2>
     </div>
-    <p class="metaline"><span>まとまり 3 → 7</span><span>タグを選ぶ画面</span><span>店の詳細画面</span><span>動くデモ</span></p>
-    <p class="lead">「何人で行くか」と「どう過ごすか」を別々に選べるように、検索条件を3つのまとまりから7つに整理しました。参加者が代用していた意味も、「会話のしやすさ」「滞在スタイル」としてそのまま選べるようにしています。見直した画面はまだ検証していないため、次は意図どおりに選ばれるかと、まとまりが増えて選びにくくなっていないかを確かめたいと考えています。</p>
+
+    <h3 class="sub-h">見直したこと</h3>
+    <p class="lead"><b>問題1には項目の追加で、問題2には分類の整理で対応した。</b></p>
     <p class="leadnote"><span class="unv">改善案（未検証）</span></p>
-
-    <h3 class="sub-h"><span class="serif">SCREEN 1</span>タグを選ぶ画面</h3>
+    <div class="blocks">
+      <div class="blk"><span class="k">改善1　項目の追加（問題1への対応）</span><div class="v"><p>調査で代用されていた意味を、直接選べるタグとして足しました。「隣の会話が聞こえにくい」「打ち合わせにも使える」「長時間の滞在OK」などです（それぞれ「会話のしやすさ」「店での過ごし方・滞在時間」の分類に入っています）。</p></div></div>
+      <div class="blk"><span class="k">改善2　分類の整理（問題2への対応）</span><div class="v"><p>以前は同じ分類にあった「人数」と「過ごし方」を分け、タグを次の7つの分類に整理しました。</p><ol class="steps"><li>店の広さ</li><li>環境音</li><li>座席の種類・配置</li><li>内装の色合い・明るさ</li><li>店への行きやすさ</li><li>会話のしやすさ</li><li>店での過ごし方・滞在時間</li></ol><p>過ごし方は「店での過ごし方・滞在時間」で選べます。人数は直接選ぶのではなく、「座席の種類・配置」（一人席・2〜3人用テーブルなど）で選ぶ形にしました。人数は利用者側の事情で、店が事前に伝えられるのは席の種類だからです。「想定したリスク」で決めた「検索には事前に伝えやすい特徴だけを使う」と同じ考え方です。</p></div></div>
+    </div>
     <div class="pair">
-      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前のタグの画面" loading="lazy"></div></a><figcaption><b>改善前</b>3つのまとまり・12のタグ</figcaption></figure>
-      <figure><div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後のタグの画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後のタグの画面。①店の規模感から⑦滞在スタイルまでの7つのまとまり" loading="lazy"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div><figcaption><b>改善後</b><span class="ib">中をスクロールすると</span><span class="ib">①〜⑦の全体を見られる</span><br><span class="unv">未検証</span></figcaption></figure>
+      <figure><a class="zoom" href="img/old-search.png" data-zoom=""><div class="phone"><img src="img/old-search.png" alt="改善前の検索画面" loading="lazy"></div></a><figcaption><b>改善前</b></figcaption></figure>
+      <figure><div class="phone"><div class="pscroll" tabindex="0" aria-label="改善後の検索画面。中をスクロールすると⑦まで見られます"><img src="img/new-search-full.png" alt="改善後の検索画面" loading="lazy"></div><span class="phint" aria-hidden="true">↓ 中をスクロール</span></div><figcaption><b>改善後</b><span class="unv">未検証</span></figcaption></figure>
+    </div>
+    <div class="pbody">
+      <p>この見直しは、まだ検証していません。次に確かめたいことは、次のとおりです。</p>
+      <ul class="dots">
+        <li>意図したとおりにタグが選ばれるか</li>
+        <li>分類が7つに増えたことで、かえって選びにくくなっていないか</li>
+        <li>参加者に意味の近いタグをグループに分けてもらう調査（カードソーティング）で、利用者にとって分かりやすい分け方を調べる</li>
+      </ul>
     </div>
 
-    <h3 class="sub-h"><span class="serif">SCREEN 2</span>店の詳細画面</h3>
-    <div class="pair">
-      <figure><a class="zoom" href="img/old-detail.png" data-zoom=""><div class="phone"><img src="img/old-detail.png" alt="改善前の店の詳細画面" loading="lazy"></div></a><figcaption><b>改善前</b>公式の表示が小さく、写真の枠もない</figcaption></figure>
-      <figure><a class="zoom" href="img/new-detail.png" data-zoom=""><div class="phone"><img src="img/new-detail.png" alt="改善後の店の詳細画面。オーナー公式の情報の表示、タグ、傾向情報の枠" loading="lazy"></div></a><figcaption><b>改善後</b>公式の表示・写真・傾向情報を分けた<br><span class="unv">未検証</span></figcaption></figure>
+    <h3 class="sub-h">見直し後のアプリとデモ</h3>
+    <p class="lead"><b>見直した検索の流れを、実際に触れるデモにした。</b></p>
+    <div class="pbody">
+      <p>見直し後のアプリでは、まず過ごし方を選ぶボタン（Vibe）から探し始めます。必要に応じて、7つの分類から条件を細かく選べます。条件を選ぶと該当する店の件数がその場で変わり、検索結果では条件と一致した項目が色で示されます。</p>
+      <p>この流れは、動くデモで実際に操作できます（<a href="demo/intro/">デモの紹介ページ</a>）。デモに出てくる店舗は架空のもので、この設計の使いやすさはまだ検証していません。</p>
     </div>
-
-    <details class="more">
-      <summary>見直した画面の詳しい説明を見る</summary>
-      <div class="more-body">
-        <div>
-          <h3>タグを選ぶ画面</h3>
-          <div class="blocks">
-            <div class="blk"><span class="k">7つのまとまり</span><div class="v"><p>①店の規模感　②音の環境　③座席のつくり　④色調・光　⑤アクセス　⑥会話のしやすさ　⑦滞在スタイル。</p></div></div>
-            <div class="blk"><span class="k">代用されていたタグ</span><div class="v"><p>Aが「長時間の作業OK」「読書向き」に込めていた意味は、⑥会話のしやすさと⑦滞在スタイルに分け、そのまま選べるようにしました。</p></div></div>
-            <div class="blk"><span class="k">言葉のぶれ</span><div class="v"><p>「小規模」のように人によって受け取り方が変わる言葉には、席数（〜10席など）を添えました。</p></div></div>
-            <div class="blk"><span class="k">外したタグ</span><div class="v"><p>「静かに過ごす人が多い」は客層の話で、店が約束できるものではありません。タグからは外し、「傾向情報」として別の場所に移しました。</p></div></div>
-            <div class="blk"><span class="k">選ぶ負担</span><div class="v"><p>まとまりが増えると、選ぶ手間も増えます。そのため、1つだけ選んでも探せるようにしました。</p></div></div>
-          </div>
-        </div>
-        <div>
-          <h3>店の詳細画面</h3>
-          <div class="blocks">
-            <div class="blk"><span class="k">オーナー公式</span><div class="v"><p>「オーナー公式の情報」を店名の上に大きく表示し、口コミではないと分かるようにしました（P2）。</p></div></div>
-            <div class="blk"><span class="k">写真の枠</span><div class="v"><p>店内写真の枠を設けました（P1）。写真は見た目の雰囲気、文字は音や話しやすさ、と役割を分けています。</p></div></div>
-            <div class="blk"><span class="k">傾向情報</span><div class="v"><p>客層や混み具合のように、店が約束できない情報は別の枠に分け、「検索には使わない情報」と明記しました。</p></div></div>
-          </div>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>見直したあとのタグをすべて見る</summary>
-      <div class="more-body">
-        <div class="scroll"><table class="stack">
-          <thead><tr><th>まとまり（聞くこと）</th><th>タグ</th></tr></thead>
-          <tbody>
-            <tr><td>① 店の規模感（広さ・つくり）</td><td>小規模（〜10席）／中規模（11〜30席）／大規模（31席〜）／2階以上あり</td></tr>
-            <tr><td>② 音の環境（聞こえる音の種類）</td><td>全体的に静か／BGMが中心／話し声が中心</td></tr>
-            <tr><td>③ 座席のつくり（席の種類）</td><td>カウンター席あり／2〜3人用テーブルあり／ソファ席あり／一人席あり</td></tr>
-            <tr><td>④ 色調・光（色や光の印象）</td><td>落ち着いた照明／自然光が入る／植物がある</td></tr>
-            <tr><td>⑤ アクセス（現在地からの距離）</td><td>徒歩5分以内／10分以内／15分以内／距離は問わない</td></tr>
-            <tr><td>⑥ 会話のしやすさ（話しやすさ）</td><td>隣の会話が聞こえにくい／話し声が気にならない／打ち合わせにも使える</td></tr>
-            <tr><td>⑦ 滞在スタイル（過ごし方）</td><td>長時間の滞在OK／電源・Wi-Fiあり／読書や作業向き／短時間の利用が中心</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">⑤アクセスは、参加者Aが求めていた「現在地からの距離」を加えたものです。</p>
-      </div>
-    </details>
-
-    <h3 class="sub-h"><span class="serif">APP &amp; DEMO</span>見直し後のアプリとデモ</h3>
-    <div class="blocks" style="margin-top:16px">
-      <div class="blk"><span class="k">見直し後のアプリ</span><div class="v"><p>見直し後のアプリでは、過ごし方のタイル（Vibe）から探し始め、必要に応じて7つのまとまりで条件を細かく選べます。条件を選ぶと件数がその場で変わり、結果では選んだ条件と一致した項目が色で示されます。この流れは動くデモで実際に操作できます。店舗はすべて架空で、設計は未検証です。</p></div></div>
+    <div class="figs" role="group" aria-label="見直し後のアプリの画面">
+      <figure><a class="zoom" href="img/hf-home.png" data-zoom=""><div class="phone dk"><img src="img/hf-home.png" alt="ホーム" loading="lazy"></div></a><figcaption><b>ホーム</b></figcaption></figure>
+      <figure><a class="zoom" href="img/hf-results.png" data-zoom=""><div class="phone dk"><img src="img/hf-results.png" alt="検索結果" loading="lazy"></div></a><figcaption><b>検索結果</b></figcaption></figure>
+      <figure><a class="zoom" href="img/hf-detail.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail.png" alt="店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b></figcaption></figure>
     </div>
-    <div style="margin-top:28px;display:grid;gap:10px">
-      <a class="btn wide" href="demo/intro/">動くデモを見る →</a>
-      <p class="note">利用者側とオーナー側の全画面を操作でき、画面の横にその画面の仕様が表示されます。入力した内容はご自身のブラウザにだけ保存されます。店舗はすべて架空のサンプルです。</p>
-    </div>
-
-    <details class="more">
-      <summary>利用者側・オーナー側の主な画面を見る</summary>
-      <div class="more-body">
-        <div>
-          <h3>利用者側の主な画面</h3>
-          <div class="gal" id="gal-u" tabindex="0" aria-label="利用者側の画面。左右にスクロールできます" style="margin-top:0">
-            <figure><a class="zoom" href="img/hf-home.png" data-zoom=""><div class="phone dk"><img src="img/hf-home.png" alt="SearchとVibeのタイルが並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>店名で探す「Search」と、過ごし方で探す「Vibe」</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-vibe.png" data-zoom=""><div class="phone dk"><img src="img/hf-vibe.png" alt="7つのまとまりのタグを選ぶ画面" loading="lazy"></div></a><figcaption><b>細かく選ぶ</b>見直した7つのまとまり。件数がその場で変わる</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-results.png" data-zoom=""><div class="phone dk"><img src="img/hf-results.png" alt="写真付きの店が2列に並ぶ検索結果" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と一致したタグを色で示す</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-detail.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail.png" alt="オーナーの吹き出しと写真・基本情報が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーの言葉と、写真・基本情報</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-detail2.png" data-zoom=""><div class="phone dk"><img src="img/hf-detail2.png" alt="写真付きの店の紹介が並ぶ店舗ページの続き" loading="lazy"></div></a><figcaption><b>店舗ページ（続き）</b>写真付きの店の紹介（4つまで）</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-share.png" data-zoom=""><div class="phone dk"><img src="img/hf-share.png" alt="共有用のカードが下から出た画面" loading="lazy"></div></a><figcaption><b>共有</b>友人に送るためのカードにまとめる</figcaption></figure>
-          </div>
-          <div class="galnav"><button type="button" data-gal="gal-u" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-u" data-dir="1" aria-label="次の画面へ">→</button></div>
-        </div>
-        <div>
-          <h3>オーナー側の主な画面</h3>
-          <div class="gal" id="gal-o" tabindex="0" aria-label="オーナー側の画面。左右にスクロールできます" style="margin-top:0">
-            <figure><a class="zoom" href="img/hf-odash.png" data-zoom=""><div class="phone dk"><img src="img/hf-odash.png" alt="オーナーのダッシュボード" loading="lazy"></div></a><figcaption><b>ダッシュボード</b>保存数、実際と違った点の報告、保存した人の傾向</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-otags.png" data-zoom=""><div class="phone dk"><img src="img/hf-otags.png" alt="オーナーが雰囲気のタグを選ぶ画面" loading="lazy"></div></a><figcaption><b>雰囲気のタグ</b>①は席数、⑤は駅からの徒歩分数から自動で決まる</figcaption></figure>
-            <figure><a class="zoom" href="img/hf-obasic.png" data-zoom=""><div class="phone dk"><img src="img/hf-obasic.png" alt="駅の候補が出ている基本情報の編集画面" loading="lazy"></div></a><figcaption><b>基本情報</b>駅・バス停は候補から選ぶ。定休日は複数選べる</figcaption></figure>
-          </div>
-          <div class="galnav"><button type="button" data-gal="gal-o" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-o" data-dir="1" aria-label="次の画面へ">→</button></div>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>調査から設計に反映したことを見る</summary>
-      <div class="more-body">
-        <div class="blocks">
-          <div class="blk"><span class="k">入口</span><div class="v"><p>過ごし方のタイル（Vibe）を入口にし、7つのまとまりは「細かく選ぶ」画面に置きました。元の構想の形を残しつつ、見直した画面をそのまま使うためです。</p></div></div>
-          <div class="blk"><span class="k">0件を防ぐ</span><div class="v"><p>7つのまとまりで絞ると0件になりやすいため、件数を見てから結果に進む形にしました。0件のときは、外すと見つかる条件を示します。</p></div></div>
-          <div class="blk"><span class="k">共有</span><div class="v"><p>店を「選ぶ」ことと「人に勧める」ことは別の作業でした（P1）。そこで、友人に送るためのカードを用意しました。</p></div></div>
-          <div class="blk"><span class="k">信頼を守る</span><div class="v"><p>「オーナー公式」が信頼される前提を守るため、店舗確認の手続き、最終更新日の表示、実際と違った点の匿名の報告を入れました。</p></div></div>
-        </div>
-        <div class="scroll"><table class="stack">
-          <thead><tr><th>設計</th><th>理由</th></tr></thead>
-          <tbody>
-            <tr><td>過ごし方のタイル（Vibe）を入口にし、7つのまとまりは「細かく選ぶ」画面に置いた</td><td>元の構想の形を残しつつ、見直した画面をそのまま使うため</td></tr>
-            <tr><td>件数を見てから結果へ進む。0件のときは、外すと見つかる条件を示す</td><td>7つのまとまりで絞ると0件になりやすいため</td></tr>
-            <tr><td>検索条件と一致したタグを色で示す</td><td>参加者Bの改善案</td></tr>
-            <tr><td>友人に送るための共有カード</td><td>「選ぶ」と「勧める」は別の作業だった（テーマ3・P1）</td></tr>
-            <tr><td>店舗確認の手続きと、最終更新日の表示</td><td>「オーナー公式」が信頼される前提を守るため</td></tr>
-            <tr><td>実際と違った点の匿名の報告</td><td>02で挙げた「実態より良く見せてしまう」リスクへの対策</td></tr>
-            <tr><td>今日の様子（傾向情報）を別枠で表示</td><td>客層や混み具合は検索に使わないため</td></tr>
-            <tr><td>席数から規模、徒歩分数からアクセスのタグを自動で決める</td><td>受け取り方のぶれを抑えるため</td></tr>
-            <tr><td>利用者のプロフィールは「よく使う場面」だけ必須。性別・年代・職業は任意で、オーナー向けの集計にだけ使う</td><td>店選びを左右したのは、属性より利用する場面だったため</td></tr>
-            <tr><td>④に「明るい照明」、⑥に「にぎやかに話せる」を追加</td><td>明るさやにぎやかさを売りにする店にも対応するため。②「話し声が中心」と区別できるかは未確認</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">デモの見た目では配色を変え、選んだ状態の色を調査時の青から銅色にしています。ここに載せた設計は、すべてまだテストしていません（未検証）。</p>
-      </div>
-    </details>
-    <details class="more">
-      <summary>最初の構想（Figmaのワイヤーフレーム＝線だけで描いた画面の下書き）を見る</summary>
-      <div class="more-body">
-        <p class="note">調査の前に描いた、利用者とオーナーの両方を含む構想です。</p>
-        <div>
-          <div class="gal" id="gal-w" tabindex="0" aria-label="最初の構想のワイヤーフレーム。左右にスクロールできます" style="margin-top:0">
-            <figure><a class="zoom" href="img/v-login.png" data-zoom=""><div class="phone"><img src="img/v-login.png" alt="利用者かオーナーかを選ぶ最初の画面" loading="lazy"></div></a><figcaption><b>はじめの画面</b>利用者とオーナーを選ぶ</figcaption></figure>
-            <figure><a class="zoom" href="img/v-home.png" data-zoom=""><div class="phone"><img src="img/v-home.png" alt="検索窓と雰囲気のタグが並ぶホーム画面" loading="lazy"></div></a><figcaption><b>ホーム</b>検索と、雰囲気から探す入口</figcaption></figure>
-            <figure><a class="zoom" href="img/v-list.png" data-zoom=""><div class="phone"><img src="img/v-list.png" alt="選んだ条件と店のカードが並ぶ検索結果画面" loading="lazy"></div></a><figcaption><b>検索結果</b>選んだ条件と店の一覧</figcaption></figure>
-            <figure><a class="zoom" href="img/v-store.png" data-zoom=""><div class="phone"><img src="img/v-store.png" alt="オーナーのメッセージと写真が並ぶ店舗ページ" loading="lazy"></div></a><figcaption><b>店舗ページ</b>オーナーのメッセージと店の紹介</figcaption></figure>
-            <figure><a class="zoom" href="img/v-business.png" data-zoom=""><div class="phone"><img src="img/v-business.png" alt="オーナーが店の状況を発信する画面" loading="lazy"></div></a><figcaption><b>オーナー：店の発信</b>営業状況や店の様子を伝える</figcaption></figure>
-            <figure><a class="zoom" href="img/v-owner.png" data-zoom=""><div class="phone"><img src="img/v-owner.png" alt="店名や紹介文、タグを登録するオーナーの編集画面" loading="lazy"></div></a><figcaption><b>オーナー：プロフィール編集</b>店名・紹介文・タグ（3つまで）</figcaption></figure>
-          </div>
-          <div class="galnav"><button type="button" data-gal="gal-w" data-dir="-1" aria-label="前の画面へ">←</button><button type="button" data-gal="gal-w" data-dir="1" aria-label="次の画面へ">→</button></div>
-        </div>
-      </div>
-    </details>
-    <details class="more">
-      <summary>まだ分からないことと、次に確かめることを見る</summary>
-      <div class="more-body">
-        <div class="blocks">
-          <div class="blk"><span class="k">まだ分からないこと</span><div class="v"><p>見直した7つのまとまりが、意図どおりに選ばれるかは未検証です。参加者は知人2人のため、評価が甘くなっている可能性もあります。</p></div></div>
-        </div>
-        <ol class="next">
-          <li data-n="1"><p><b>見直したタグが、意図どおり選ばれるか</b>代用されていた「長時間の作業OK」「読書向き」の意味が、⑥⑦に分かれて正しく選ばれるかを確かめる</p></li>
-          <li data-n="2"><p><b>まとまりが増えた負担</b>3つから7つに増えた影響と、折りたたみや優先表示などの見せ方の違いを比べる</p></li>
-          <li data-n="3"><p><b>外したタグの影響</b>「静かに過ごす人が多い」など、外した表現がなくても目的の店を選べるかを確かめる</p></li>
-          <li data-n="4"><p><b>オーナー発信と実態のずれ</b>利用者がオーナーの発信をどこまで信じ、どんな場面で疑うのかを確かめる</p></li>
-          <li data-n="5"><p><b>「店の方針」として読まれる傾向</b>タグを設備として見せた場合と、方針として見せた場合で、受け取り方と信頼度を比べる</p></li>
-          <li data-n="6"><p><b>入口の形</b>過ごし方のタイルから入る形と、7つのまとまりを直接選ぶ形で、目的の店にたどり着けるかを比べる</p></li>
-          <li data-n="7"><p><b>談笑の場面のニーズ</b>Bの「タグが目的と合っていなかった」の中身を掘り下げる</p></li>
-          <li data-n="8"><p><b>調査の広げ方</b>知人以外にも参加者を広げ、利用者自身にタグを分類してもらう（カードソーティング）</p></li>
-        </ol>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -769,14 +573,15 @@ footer a{font-size:10px;font-weight:400}
   <div class="wrap">
     <div class="chead">
       <span class="num">05</span>
-      <h2 id="h-value"><span class="ib">「目的に合っていた」と</span><span class="ib">感じた人の割合で測る</span></h2>
-      <p class="kind">価値と成功の測り方（仮説）・オーナー側はまだ調査していない</p>
+      <h2 id="h-value">価値と成功の測り方</h2>
     </div>
 
+    <h3 class="sub-h">価値と成功の測り方（仮説）</h3>
+    <p class="lead"><b>利用者とオーナーの両方に価値があると考えている。成功は、来店後に「目的に合っていた」と感じた人の割合で測る（いずれも仮説）。</b></p>
     <div class="blocks">
-      <div class="blk"><span class="k">価値</span><div class="v"><p>利用者にとっては、目的に合わない店に入る失敗を減らせることが価値です。オーナーにとっては、来てほしい客に来てもらえることが価値になると考えています。参加者の「こういう店にしたいというイメージを発信していれば、そういう人たちが集まりやすくなる」という発言がその根拠ですが、オーナー側はまだ調査していません。</p></div></div>
-      <div class="blk"><span class="k">成功の測り方</span><div class="v"><p>成功は、来店して「目的に合っていた」と感じた人の割合で測ります。調査で使った事後確信度（店を選んだあとに、目的に合っていると思える度合い）を、実際の来店まで伸ばした数字です。あわせて、「実際と違った」という報告の割合を、オーナーの情報への信頼が崩れていないかを見張る数字として追います。</p></div></div>
-      <div class="blk"><span class="k">次にすること</span><div class="v"><p>次はオーナーに話を聞き、発信したいと思う理由と、入力の負担を確かめます。</p></div></div>
+      <div class="blk"><span class="k">利用者とオーナーにとっての価値</span><div class="v"><ul class="dots"><li>利用者：目的に合わない店に入ってしまう失敗を減らせる。</li><li>オーナー：来てほしい客に来てもらえる。根拠は、調査で参加者が話した「こういう店にしたいというイメージを発信していれば、そういう人たちが集まりやすくなる」という発言です。ただし、オーナー側にはまだ話を聞いていません。</li></ul></div></div>
+      <div class="blk"><span class="k">成功の測り方</span><div class="v"><ul class="dots"><li>主な指標：来店した人のうち、「目的に合っていた」と感じた人の割合。今回の調査で見た「選んだ後の店選びへの自信」を、実際の来店まで伸ばした数字です。</li><li>あわせて確認する指標：「実際と違った」という報告の割合。店の情報が信頼できるかを確かめるために追います。</li></ul></div></div>
+      <div class="blk"><span class="k">次にやること</span><div class="v"><p>オーナーに、雰囲気を発信したい理由と、情報を登録する手間をどう感じるかを聞きます。</p></div></div>
     </div>
   </div>
 </section>
@@ -805,7 +610,7 @@ footer a{font-size:10px;font-weight:400}
         <dl>
           <div><dt>見えた行動</dt><dd>参加者Aは「長時間の作業OK」「読書向き」を選び、人数を表すタグは2つとも外した</dd></div>
           <div><dt>聞いて分かったこと</dt><dd>商談に合うタグがなく、近い言葉で代用していた</dd></div>
-          <div><dt>出した答え</dt><dd>選び方を答える内容ごとに分け、まとまりのつくりの問題を見つけて、7つに作り直した</dd></div>
+          <div><dt>出した答え</dt><dd>選び方を答える内容ごとに分け、タグの分類の問題を見つけて、7つに作り直した</dd></div>
         </dl>
       </article>
     </div>

@@ -75,7 +75,8 @@ button{cursor:pointer}
 .chip.hit{background:rgba(201,115,63,.18);border-color:#C9733F;color:#F2A877;font-weight:600}
 .chip.x{background:#C9733F;border-color:#C9733F;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .cat{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid #1E222A}
-.cat h3{margin:0;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.cat h3{margin:0;font-size:14.5px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}
+.cat h3 .cn span{white-space:nowrap}
 .cat h3 small{font-weight:400;color:#8A909C;font-size:12px}
 .searchbox{display:flex;align-items:center;gap:10px;background:#171A21;border:1px solid #20242D;border-radius:16px;padding:0 14px;min-height:50px}
 .searchbox input{border:0;outline:0;background:transparent;flex:1;font-size:16px;min-height:46px;color:#F3F1EE}
@@ -297,14 +298,16 @@ fieldset.holi legend small{font-weight:400;color:#8A909C}
 {
 const KEY='vibelle-demo-v6';
 const CATS=[
- {id:'size',n:'① 店の規模感',ax:'座席数で選ぶ',tags:['小規模（〜10席）','中規模（11〜30席）','大規模（31席〜）','2階以上あり']},
- {id:'sound',n:'② 音の環境',ax:'聞こえる音の種類',tags:['全体的に静か','BGMが中心','話し声が中心']},
- {id:'seat',n:'③ 座席のつくり',ax:'席の種類',tags:['カウンター席あり','2〜3人用テーブルあり','ソファ席あり','一人席あり']},
- {id:'light',n:'④ 色調・光',ax:'色や光の印象',tags:['落ち着いた照明','明るい照明','自然光が入る','植物がある']},
- {id:'access',n:'⑤ アクセス',ax:'現在地からの距離（1つ選ぶ）',tags:['徒歩5分以内','徒歩10分以内','徒歩15分以内','距離は問わない'],single:true},
+ {id:'size',n:'① 店の広さ',ax:'座席数で選ぶ',tags:['小規模（〜10席）','中規模（11〜30席）','大規模（31席〜）','2階以上あり']},
+ {id:'sound',n:'② 環境音',ax:'聞こえる音の種類',tags:['全体的に静か','BGMが中心','話し声が中心']},
+ {id:'seat',n:'③ 座席の種類・配置',ax:'席の種類',tags:['カウンター席あり','2〜3人用テーブルあり','ソファ席あり','一人席あり']},
+ {id:'light',n:'④ 内装の色合い・明るさ',ax:'色や光の印象',tags:['落ち着いた照明','明るい照明','自然光が入る','植物がある']},
+ {id:'access',n:'⑤ 店への行きやすさ',ax:'現在地からの距離（1つ選ぶ）',tags:['徒歩5分以内','徒歩10分以内','徒歩15分以内','距離は問わない'],single:true},
  {id:'talk',n:'⑥ 会話のしやすさ',ax:'話しやすさ',tags:['隣の会話が聞こえにくい','話し声が気にならない','にぎやかに話せる','打ち合わせにも使える']},
- {id:'stay',n:'⑦ 滞在スタイル',ax:'過ごし方',tags:['長時間の滞在OK','電源・Wi-Fiあり','読書や作業向き','短時間の利用が中心']}
+ {id:'stay',n:'⑦ 店での過ごし方・滞在時間',ax:'過ごし方',tags:['長時間の滞在OK','電源・Wi-Fiあり','読書や作業向き','短時間の利用が中心']}
 ];
+// 分類名は「・」の後ろでだけ改行できるようにする（例：「店での過ごし方・」「滞在時間」）
+const catName=n=>'<span class="cn">'+n.split('・').map((p,i,a)=>'<span>'+p+(i<a.length-1?'・':'')+'</span>').join('')+'</span>';
 const OWNER_CATS=['sound','seat','light','talk','stay'];
 const SCENES=[
  {id:'biz',n:'商談・打ち合わせ',d:'隣を気にせず、2〜3人で話せる',pre:{talk:['隣の会話が聞こえにくい'],seat:['2〜3人用テーブルあり']}},
@@ -321,7 +324,7 @@ function mergePre(ids){const q={};for(const id of ids){const sc=SCENES.find(v=>v
 const AGES=['10代','20代','30代','40代','50代以上'];
 const JOBS=['学生','会社員','自営業・フリーランス','その他'];
 const GENDERS=['女性','男性','ノンバイナリー','その他','回答しない'];
-const REPORT_ITEMS=['音の環境','座席のつくり','会話のしやすさ','今日の様子（混み具合）','営業時間・定休日','写真','その他'];
+const REPORT_ITEMS=['環境音','座席の種類・配置','会話のしやすさ','今日の様子（混み具合）','営業時間・定休日','写真','その他'];
 const TIMES=[];for(let h=6;h<=24;h++){TIMES.push(String(h).padStart(2,'0')+':00');if(h<24)TIMES.push(String(h).padStart(2,'0')+':30')}
 const HOLI=['無休','不定休','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日','日曜日'];
 const STATIONS=`京都駅|きょうと|t|JR・近鉄・地下鉄烏丸線
@@ -516,7 +519,7 @@ function matches(s,q){
   if(c.id==='access'){const l=lim(v[0]);if(l&&s.walk>l)return false;continue}
   const t=tagsOf(s)[c.id]||[];if(!v.some(x=>t.includes(x)))return false}
  return true}
-const visible=()=>S.shops.filter(s=>s.verified);
+const visible=()=>S.shops;
 function find(q,text){const tx=(text||'').trim();return visible().filter(s=>matches(s,q)&&(!tx||s.name.includes(tx)||s.station.includes(tx))).sort((a,b)=>a.walk-b.walk)}
 const nSel=q=>Object.values(q).flat().filter(t=>t!=='距離は問わない').length;
 const selList=q=>CATS.flatMap(c=>(q[c.id]||[]).filter(t=>t!=='距離は問わない').map(t=>({c:c.id,t})));
@@ -629,8 +632,8 @@ V.search=()=>{
  return `<div class="ah"><span></span><h1>Vibeを細かく選ぶ</h1><span></span></div>
  <div class="body">
  ${recentBlock('fill').replace('<div class="sec">','<div class="sec" style="margin-top:0">')}
- <p class="sub" style="margin-top:14px">全部選ぶ必要はありません。同じカテゴリ内は「どれか」、カテゴリ同士は「すべて」を満たす店が出ます。</p>
- ${CATS.map(c=>`<div class="cat"><h3>${c.n}<small>${c.ax}</small></h3><div class="chips">${c.tags.map(t=>chip(c.id,t,(sel[c.id]||[]).includes(t))).join('')}</div></div>`).join('')}
+ <p class="sub" style="margin-top:14px">全部選ぶ必要はありません。同じ分類内は「どれか」、分類同士は「すべて」を満たす店が出ます。</p>
+ ${CATS.map(c=>`<div class="cat"><h3>${catName(c.n)}<small>${c.ax}</small></h3><div class="chips">${c.tags.map(t=>chip(c.id,t,(sel[c.id]||[]).includes(t))).join('')}</div></div>`).join('')}
  </div>
  <div class="sfoot ${k?'':'one'}">${k?`<button class="btn ghost small" type="button" data-act="clear">すべて外す</button>`:''}<button class="btn pri" type="button" data-act="run" ${n?'':'disabled'}>${n?`${n}件の店を見る`:'条件に合う店がありません'}${k?`（${k}つの条件）`:''}</button></div>
  ${tabs('search')}`};
@@ -658,7 +661,7 @@ function detailBody(s,q,preview,acts){
    <div><dt>営業時間</dt><dd>${esc(s.open)}〜${esc(s.close)}</dd></div>
    <div><dt>定休日</dt><dd>${esc(holText(s))}${s.holNote?`<br><small>${esc(s.holNote)}</small>`:''}</dd></div>
    <div><dt>席数</dt><dd>${s.seats}席（${esc(sizeTags(s)[0].replace(/（.*/,''))}）</dd></div></dl></div>
-  <span class="sub" style="margin-top:-4px">店舗確認済み・最終更新 ${fmtDate(s.updated)}</span>
+  <span class="sub" style="margin-top:-4px">最終更新 ${fmtDate(s.updated)}</span>
   ${acts||''}
   ${s.intro?`<p class="intro">${esc(s.intro)}</p>`:''}
   <div class="box"><b style="font-size:13.5px">この店が歓迎している過ごし方</b>
@@ -691,7 +694,7 @@ V.mypage=()=>{const u=S.user;const sc=SCENES.filter(s=>u.scenes.includes(s.id)).
 // owner
 V.ohome=()=>{const mine=S.owner.shops.map(shop).filter(Boolean);
  return `<div class="ah"><span></span><h1>あなたのお店</h1><button class="ib" type="button" data-act="logout" aria-label="ログアウト">${I.x}</button></div><div class="body">
- <div class="olist">${mine.map(s=>`<button class="oitem" type="button" data-act="odash" data-arg="${s.id}"><span><b>${esc(s.name)}</b><span>${esc(staText(s))} ${walkText(s)}・最終更新 ${fmtDate(s.updated)}</span></span><span class="status ${s.verified?'ok':'wait'}">${s.verified?'確認済み':'確認中'}</span></button>`).join('')}</div>
+ <div class="olist">${mine.map(s=>`<button class="oitem" type="button" data-act="odash" data-arg="${s.id}"><span><b>${esc(s.name)}</b><span>${esc(staText(s))} ${walkText(s)}・最終更新 ${fmtDate(s.updated)}</span></span></button>`).join('')}</div>
  <div class="sec"><button class="btn ghost" type="button" data-act="go" data-arg="oregister">＋ 新しい店舗を登録する</button></div>
  </div>`};
 let draft=null;
@@ -709,22 +712,20 @@ function basicForm(s0){
  <span class="sub">営業日が決まっていない場合は「不定休」を選び、補足に告知方法を書いてください。</span>
  <input class="in-t" id="bHolNote" maxlength="40" placeholder="補足（任意）例：営業日はInstagramで毎月お知らせ" value="${esc(s&&s.holNote?s.holNote:'')}"></fieldset>
  <label class="f">住所<input class="in-t" id="bAddr" value="${esc(s?s.addr:'')}" maxlength="60"></label>
- <label class="f">席数 <small>①店の規模感のタグを自動で決めます</small><input class="in-t" id="bSeats" type="number" inputmode="numeric" min="1" max="500" value="${s&&s.seats?s.seats:''}"></label>
- <span class="sub" id="sizeHint">${s&&s.seats?`現在：${esc(sizeTags({seats:s.seats,floor:false})[0])}`:'席数を入れると規模が決まります'}</span>
+ <label class="f">席数 <small>①店の広さのタグを自動で決めます</small><input class="in-t" id="bSeats" type="number" inputmode="numeric" min="1" max="500" value="${s&&s.seats?s.seats:''}"></label>
+ <span class="sub" id="sizeHint">${s&&s.seats?`現在：${esc(sizeTags({seats:s.seats,floor:false})[0])}`:'席数を入れると店の広さが決まります'}</span>
  <label class="check"><input type="checkbox" id="bFloor" ${s&&s.floor?'checked':''}>2階以上のフロアがある</label>
  ${formErr?`<p class="err" role="alert">${esc(formErr)}</p>`:''}`;
 }
 V.oregister=()=>`${hdr('店舗を登録する')}<div class="body"><div class="sec" style="margin-top:0">
- <p class="sub">登録後、運営がお店の確認を行います（営業許可証などの書類を想定）。確認が終わるまで、利用者には表示されません。</p>
- ${basicForm(null)}<button class="btn pri" type="button" data-act="oreg-submit">確認を申請する</button></div></div>`;
+ ${basicForm(null)}<button class="btn pri" type="button" data-act="oreg-submit">登録する</button></div></div>`;
 V.odash=p=>{const s=shop(p.id);const sv=s.baseSaves+(S.saved.includes(s.id)?1:0);
  const st=clone(s.stats);if(S.saved.includes(s.id)){const u=S.user;SCENES.filter(x=>u.scenes.includes(x.id)).forEach(x=>st.scene[x.n]=(st.scene[x.n]||0)+1);if(u.age)st.age[u.age]=(st.age[u.age]||0)+1;if(u.job)st.job[u.job]=(st.job[u.job]||0)+1}
  const bars=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));return e.length?`<div class="bars">${e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><em>${v}</em></div>`).join('')}</div>`:'<span class="sub">まだデータがありません</span>'};
  const items=[['obasic','基本情報','店名・営業時間・席数など'],['ophotos','写真とお店の紹介',`写真 ${s.photos.length}/4枚・紹介 ${(s.about||[]).length}/4`],['otags','雰囲気タグ',`${OWNER_CATS.reduce((a,c)=>a+(s.tags[c]||[]).length,0)}個を設定中`],['omsg','オーナーからのメッセージ',s.message?`${s.message.length}字`:'未入力'],['otoday','今日の様子を発信',s.today&&s.today.at?fmtTime(s.today.at):'未発信'],['opreview','利用者からの見え方','プレビュー']];
  return `${hdr(s.name)}<div class="body">
- <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="status ${s.verified?'ok':'wait'}">${s.verified?'確認済み・公開中':'確認中・非公開'}</span><span class="sub">最終更新 ${fmtDate(s.updated)}</span></div>
- ${s.verified?'':`<div class="banner warn" style="margin-top:10px">確認が終わるまで、利用者の検索には表示されません。<br><button class="link" type="button" data-act="verify" data-arg="${s.id}">確認を完了にする（デモ用の操作）</button></div>`}
- <div class="sec"><div class="kpis"><div><b>${sv}</b><span>保存した人</span></div><div><b>${s.reports.length}</b><span>利用者からの報告</span></div><div><b>${OWNER_CATS.filter(c=>(s.tags[c]||[]).length).length}/5</b><span>設定済みカテゴリ</span></div></div></div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="sub">最終更新 ${fmtDate(s.updated)}</span></div>
+ <div class="sec"><div class="kpis"><div><b>${sv}</b><span>保存した人</span></div><div><b>${s.reports.length}</b><span>利用者からの報告</span></div><div><b>${OWNER_CATS.filter(c=>(s.tags[c]||[]).length).length}/5</b><span>設定済み分類</span></div></div></div>
  <div class="sec"><h2>お店の情報を編集</h2><div class="olist">${items.map(([r,n,d])=>`<button class="oitem" type="button" data-act="go" data-arg="${r}" data-arg2="${s.id}"><span><b>${n}</b><span>${esc(d)}</span></span><span aria-hidden="true">›</span></button>`).join('')}</div></div>
  ${s.reports.length?`<div class="sec"><h2>利用者からの報告</h2>${s.reports.slice().reverse().map(r=>`<div class="box"><span class="sub">${fmtDate(r.at)}${r.sample?'（サンプル）':''}</span><span>違った点：${esc(r.items.join('、'))}</span>${r.comment?`<span>「${esc(r.comment)}」</span>`:''}</div>`).join('')}<p class="sub">報告は匿名です。内容を見て、タグや今日の様子を見直しましょう。</p></div>`:''}
  <div class="sec"><h2>保存した人の傾向</h2><p class="sub">任意回答の集計です。個人は特定されません。${s.id==='kangetsu'?'数値はサンプルです。':''}</p>
@@ -747,9 +748,9 @@ V.ophotos=p=>{const s=shop(p.id);const ab=s.about||[];return `${hdr('写真と�
  ${ab.length<4?`<button class="btn ghost" type="button" data-act="ab-add" data-arg="${s.id}">＋ 紹介を追加する（${ab.length}/4）</button>`:''}</div>
  <div class="sec"><button class="btn pri" type="button" data-act="intro-save" data-arg="${s.id}">保存する</button></div></div>`};
 V.otags=p=>{const s=shop(p.id);return `${hdr('雰囲気タグ')}<div class="body">
- <div class="banner">タグは「お店の方針」として読まれます。設備の有無だけでなく、歓迎したい使い方を選んでください。①規模は席数から、⑤アクセスは距離から自動で決まります。</div>
- <div class="cat"><h3>① 店の規模感<small>席数 ${s.seats}席から自動</small></h3><div class="chips">${sizeTags(s).map(t=>`<span class="chip static">${esc(t)}</span>`).join('')}</div></div>
- ${CATS.filter(c=>OWNER_CATS.includes(c.id)||c.id==='access').map(c=>c.id==='access'?`<div class="cat"><h3>⑤ アクセス<small>${esc(walkText(s))}から自動</small></h3><div class="chips"><span class="chip static">${s.walk<=5?'徒歩5分以内':s.walk<=10?'徒歩10分以内':s.walk<=15?'徒歩15分以内':'徒歩16分以上'}</span></div><span class="sub">利用者の現在地からの距離で判定します。基本情報の徒歩分を変えると変わります。</span></div>`:`<div class="cat"><h3>${c.n}<small>${c.id==='sound'?'中心になる音を1つ':'当てはまるものをすべて'}</small></h3><div class="chips">${c.tags.map(t=>`<button class="chip" type="button" aria-pressed="${(s.tags[c.id]||[]).includes(t)}" data-act="otag" data-arg="${s.id}" data-arg2="${c.id}" data-arg3="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`).join('')}
+ <div class="banner">タグは「お店の方針」として読まれます。設備の有無だけでなく、歓迎したい使い方を選んでください。①店の広さは席数から、⑤店への行きやすさは距離から自動で決まります。</div>
+ <div class="cat"><h3>① 店の広さ<small>席数 ${s.seats}席から自動</small></h3><div class="chips">${sizeTags(s).map(t=>`<span class="chip static">${esc(t)}</span>`).join('')}</div></div>
+ ${CATS.filter(c=>OWNER_CATS.includes(c.id)||c.id==='access').map(c=>c.id==='access'?`<div class="cat"><h3>⑤ 店への行きやすさ<small>${esc(walkText(s))}から自動</small></h3><div class="chips"><span class="chip static">${s.walk<=5?'徒歩5分以内':s.walk<=10?'徒歩10分以内':s.walk<=15?'徒歩15分以内':'徒歩16分以上'}</span></div><span class="sub">利用者の現在地からの距離で判定します。基本情報の徒歩分を変えると変わります。</span></div>`:`<div class="cat"><h3>${catName(c.n)}<small>${c.id==='sound'?'中心になる音を1つ':'当てはまるものをすべて'}</small></h3><div class="chips">${c.tags.map(t=>`<button class="chip" type="button" aria-pressed="${(s.tags[c.id]||[]).includes(t)}" data-act="otag" data-arg="${s.id}" data-arg2="${c.id}" data-arg3="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`).join('')}
  <p class="sub" style="margin-top:12px">選ぶとすぐ保存され、最終更新日が今日に変わります。</p></div>`};
 V.omsg=p=>{const s=shop(p.id);return `${hdr('オーナーからのメッセージ')}<div class="body"><div class="sec" style="margin-top:0">
  <p class="sub">お店の状態を並べるより、「どんな使い方を歓迎するか」を書くと伝わりやすくなります。</p>
@@ -762,7 +763,7 @@ V.otoday=p=>{const s=shop(p.id);const t=s.today||{};return `${hdr('今日の様�
  <label class="f">ひとこと <small>60字まで</small><input class="in-t" id="tdNote" maxlength="60" value="${esc(t.note)}" placeholder="例：15時ごろまでは静かです"></label>
  ${t.at?`<span class="sub">前回の発信：${fmtTime(t.at)}</span>`:''}
  <button class="btn pri" type="button" data-act="today-save" data-arg="${s.id}">発信する</button></div></div>`};
-V.opreview=p=>{const s=shop(p.id);return `${hdr('利用者からの見え方')}<div class="body flush"><div class="banner" style="margin:0 16px 10px">プレビュー中です。保存や共有のボタンは表示していません。${s.verified?'':'確認中のため、まだ公開されていません。'}</div>${detailBody(s,{},true)}</div>`};
+V.opreview=p=>{const s=shop(p.id);return `${hdr('利用者からの見え方')}<div class="body flush"><div class="banner" style="margin:0 16px 10px">プレビュー中です。保存や共有のボタンは表示していません。</div>${detailBody(s,{},true)}</div>`};
 
 // ---------- sheets ----------
 function sheetHtml(){
@@ -792,20 +793,20 @@ const SPEC={
  login:['ログイン・新規登録',['メールアドレスとパスワードでログインする。新規登録も同じ画面から','利用者の新規登録後は「はじめに」（シーン設定）へ、オーナーは店舗登録へ進む','デモでは入力不要。入力内容は保存しない']],
  onboard:['はじめに（シーン設定）',['よく使うシーンを1つ以上選ぶ（必須）。ホームの入口になる','性別・年代・職業は任意。とばして始められる','任意項目は、保存した店に「保存した人の傾向」として集計した形でのみ表示する。個人は特定されない','調査で店選びを左右したのは属性より利用シーンだったため、必須はシーンだけにした']],
  profile:['シーンとプロフィールの編集',['はじめにと同じ項目をあとから変更できる','任意項目の使い道を、入力欄の上に毎回明記する']],
- home:['ホーム（Search と Vibe）',['元の構想どおり、上に店名で探す「Search」、下に過ごし方で探す「Vibe」を置く','Vibeのタイルは過ごし方（シーン）。押すと下に件数と条件が出て、「見る」で結果に進む。0件のときは進めない','タイルは複数選べる。同じカテゴリの条件は「どれか」、違うカテゴリは「すべて」でまとめる','はじめに選んだシーンは「よく使う」として先頭に並ぶ。6つごとにページを分け、点で位置を示す','「Vibe →」で7つの条件を細かく選ぶ画面（リサーチで検証したタグ画面）に進む。入口の形そのものは未検証','最近の条件はタグと件数をカードで見せ、押せることが分かる見た目にする','よく保存されているお店は横にスクロールできる。指でもマウスのドラッグでも動き、左右の矢印でも送れる']],
- search:['Vibeを細かく選ぶ（7カテゴリ）',['各カテゴリは1つの軸だけを扱う（調査のP0への対応）','同じカテゴリ内は「どれか」、カテゴリ同士は「すべて」を満たす店を出す','⑤アクセスは1つだけ選ぶ。現在地からの徒歩分で判定する（デモでは最寄り駅からの徒歩分で代用）','全カテゴリを選ぶ必要はない。1つだけでも検索できる','客層に関わる表現（例：静かに過ごす人が多い）はタグにせず、店舗詳細の傾向情報で扱う。削除の影響は次の検証で確かめる','下のボタンに件数をその場で出し、0件になる前に気づけるようにする','最近の条件は押すとそのまま選択にセットされ、そこから足し引きできる','条件を選んでいるときだけ「すべて外す」を出す']],
- results:['検索結果',['選んだ条件をチップで表示し、×で外すとすぐ再検索する','各店のカードに、選んだ条件と一致したタグを色付きで示す（参加者Bの改善案）','並び順は近い順。20件ずつ表示し、「さらに表示」で続きを出す','店舗確認が済んでいない店は表示しない','0件のときは「どの条件を外すと何件になるか」を示す']],
- detail:['店舗ページ（店舗詳細）',['元の構想のワイヤーフレームと同じ並び：上に店名、オーナーの吹き出し、写真と基本情報、ひとこと紹介、写真付きの紹介','オーナーのメッセージは吹き出しで見せ、「オーナーより・公式の情報」のラベルを付ける。口コミではないと分かるように','写真の横に、アクセス・営業時間・定休日・席数をまとめる','右上の＋で保存。保存と共有のボタンは基本情報の下にも置く','タグはカテゴリごとに並べ、検索条件と一致したものを色付きにする','お店の紹介は写真と文章を4つまで。オーナーが見てほしいところを1つずつ伝える','今日の様子（傾向情報）は別枠で「検索には使わない情報」と注記する','地図はリリース版でGoogleマップ（Maps Embed API）を埋め込む。「実際と違った」報告ができる']],
+ home:['ホーム（Search と Vibe）',['元の構想どおり、上に店名で探す「Search」、下に過ごし方で探す「Vibe」を置く','Vibeのタイルは過ごし方（シーン）。押すと下に件数と条件が出て、「見る」で結果に進む。0件のときは進めない','タイルは複数選べる。同じ分類の条件は「どれか」、違う分類は「すべて」でまとめる','はじめに選んだシーンは「よく使う」として先頭に並ぶ。6つごとにページを分け、点で位置を示す','「Vibe →」で7つの条件を細かく選ぶ画面（リサーチで検証したタグ画面）に進む。入口の形そのものは未検証','最近の条件はタグと件数をカードで見せ、押せることが分かる見た目にする','よく保存されているお店は横にスクロールできる。指でもマウスのドラッグでも動き、左右の矢印でも送れる']],
+ search:['Vibeを細かく選ぶ（7分類）',['各分類は1つの軸だけを扱う','同じ分類内は「どれか」、分類同士は「すべて」を満たす店を出す','⑤店への行きやすさは1つだけ選ぶ。現在地からの徒歩分で判定する（デモでは最寄り駅からの徒歩分で代用）','全分類を選ぶ必要はない。1つだけでも検索できる','客層に関わる表現（例：静かに過ごす人が多い）はタグにせず、店舗詳細の傾向情報で扱う。削除の影響は次の検証で確かめる','下のボタンに件数をその場で出し、0件になる前に気づけるようにする','最近の条件は押すとそのまま選択にセットされ、そこから足し引きできる','条件を選んでいるときだけ「すべて外す」を出す']],
+ results:['検索結果',['選んだ条件をチップで表示し、×で外すとすぐ再検索する','各店のカードに、選んだ条件と一致したタグを色付きで示す（参加者Bの改善案）','並び順は近い順。20件ずつ表示し、「さらに表示」で続きを出す','0件のときは「どの条件を外すと何件になるか」を示す']],
+ detail:['店舗ページ（店舗詳細）',['元の構想のワイヤーフレームと同じ並び：上に店名、オーナーの吹き出し、写真と基本情報、ひとこと紹介、写真付きの紹介','オーナーのメッセージは吹き出しで見せ、「オーナーより・公式の情報」のラベルを付ける。口コミではないと分かるように','写真の横に、アクセス・営業時間・定休日・席数をまとめる','右上の＋で保存。保存と共有のボタンは基本情報の下にも置く','タグは分類ごとに並べ、検索条件と一致したものを色付きにする','お店の紹介は写真と文章を4つまで。オーナーが見てほしいところを1つずつ伝える','今日の様子（傾向情報）は別枠で「検索には使わない情報」と注記する','地図はリリース版でGoogleマップ（Maps Embed API）を埋め込む。「実際と違った」報告ができる']],
  share:['共有',['友人に送る場面を想定し、店名・場所・主なタグ・メッセージの一部を1枚のカードにまとめる','調査で「判断」と「共有」は別のタスクだと分かったため（P1への対応）','リリース版ではOSの共有画面（LINEなど）を開く']],
  report:['実際と違った点の報告',['違った点を選んで送る。コメントは任意','報告は匿名でオーナーに届き、件数と内容がダッシュボードに出る','オーナー発信の「実態より良く見せる」リスクへの対策']],
  saved:['保存したお店',['保存した店を一覧で見返せる','0件のときは、検索への入口を出す']],
  mypage:['マイページ',['シーンとプロフィールを確認・編集できる','任意項目の使い道をここでも明記する','ログアウトで最初の画面に戻る']],
- ohome:['オーナー：店舗一覧',['管理している店舗と、それぞれの確認状況を一覧で見せる','新しい店舗を登録できる']],
- oregister:['オーナー：店舗登録',['店名・最寄り駅・徒歩分・営業時間・定休日・住所・席数を入力する','申請後は「確認中」になり、確認が終わるまで利用者には表示しない','確認は営業許可証などの書類で行う想定（デモではボタンで完了にできる）','「オーナーからの公式情報」が信頼される前提を守るための手続き']],
- odash:['オーナー：ダッシュボード',['確認状況、最終更新日、保存数、利用者からの報告を一目で見られる','保存した人の傾向（シーン・年代・職業）を集計して表示する。個人は特定されない','各項目の編集と、利用者からの見え方のプレビューに進める']],
- obasic:['オーナー：基本情報',['最寄り駅・バス停は、入力すると候補が出て、その中から選ぶ。表記ゆれを防ぎ、距離の計算に使えるようにするため（リリース版は全国の駅・バス停データを使う）','ひらがなでも漢字でも検索できる','駅・バス停からの徒歩は1〜19分と「20分以上」から選ぶ','定休日は複数選べる。営業日が決まっていない店は「不定休」と補足（告知方法など）で伝える','席数から①店の規模感のタグを自動で決める。規模を主観で選ばずにすむように','徒歩分は⑤アクセスの判定に使う']],
+ ohome:['オーナー：店舗一覧',['管理している店舗を一覧で見せる','新しい店舗を登録できる']],
+ oregister:['オーナー：店舗登録',['店名・最寄り駅・徒歩分・営業時間・定休日・住所・席数を入力する']],
+ odash:['オーナー：ダッシュボード',['最終更新日、保存数、利用者からの報告を一目で見られる','保存した人の傾向（シーン・年代・職業）を集計して表示する。個人は特定されない','各項目の編集と、利用者からの見え方のプレビューに進める']],
+ obasic:['オーナー：基本情報',['最寄り駅・バス停は、入力すると候補が出て、その中から選ぶ。表記ゆれを防ぎ、距離の計算に使えるようにするため（リリース版は全国の駅・バス停データを使う）','ひらがなでも漢字でも検索できる','駅・バス停からの徒歩は1〜19分と「20分以上」から選ぶ','定休日は複数選べる。営業日が決まっていない店は「不定休」と補足（告知方法など）で伝える','席数から①店の広さのタグを自動で決める。店の広さを主観で選ばずにすむように','徒歩分は⑤店への行きやすさの判定に使う']],
  ophotos:['オーナー：写真とお店の紹介',['一覧に出る写真は4枚まで、端末のアルバムから選ぶ。1枚目が一覧と店舗ページ上部に出る','ひとこと紹介は120字まで','お店の紹介は「写真・見出し・説明」を1組として4つまで。任意にして、入力の負担を抑える','保存するとダッシュボードに戻る']],
- otags:['オーナー：雰囲気タグ',['②③④⑥⑦の5カテゴリを設定する。①は席数、⑤は徒歩分から自動で決まり、画面にも表示する','②音の環境は中心になる音を1つだけ。ほかは当てはまるものをすべて','タグは「店の方針」として読まれる（調査のテーマ6）ため、歓迎する使い方を選ぶよう案内する','④に「明るい照明」、⑥に「にぎやかに話せる」を追加。後者は客層ではなく、大きめの声でも話しやすいという店の方針として扱う','変更すると最終更新日が更新される']],
+ otags:['オーナー：雰囲気タグ',['②③④⑥⑦の5分類を設定する。①は席数、⑤は徒歩分から自動で決まり、画面にも表示する','②環境音は中心になる音を1つだけ。ほかは当てはまるものをすべて','タグは「店の方針」として読まれるため、歓迎する使い方を選ぶよう案内する','④に「明るい照明」、⑥に「にぎやかに話せる」を追加。後者は客層ではなく、大きめの声でも話しやすいという店の方針として扱う','変更すると最終更新日が更新される']],
  omsg:['オーナー：メッセージ',['「どんな使い方を歓迎するか」を150字までで書く','書き方の例を出し、事実の羅列ではなく方針を書いてもらう']],
  otoday:['オーナー：今日の様子',['混み具合とひとことを発信する。利用者側では「傾向情報」として閲覧のみ','発信した時刻を表示し、古い情報と区別できるようにする','リリース版では24時間で非表示にする想定']],
  opreview:['オーナー：利用者からの見え方',['利用者から見た店舗詳細をそのまま表示する','発信した内容がどう見えるかを確かめてから終えられる']]
@@ -919,10 +920,9 @@ document.addEventListener('click',async e=>{
   case 'logout':nav=[{r:'start',p:{}}];sheet=null;render();break;
   case 'reset':{const btn=document.getElementById('resetBtn');if(!resetArm){resetArm=true;btn.textContent='もう一度押すとリセット';setTimeout(()=>{resetArm=false;btn.textContent='リセット'},3000)}else{resetArm=false;btn.textContent='リセット';S=seed();migrate();save();sel={};homeVibes=[];vpage=0;sheet=null;nav=[{r:'start',p:{}}];render();toast('初期状態に戻しました')}break}
   case 'odash':go('odash',{id:x});break;
-  case 'verify':{const s=shop(x);s.verified=true;touch(s);save();toast('確認が完了し、公開されました');break}
   case 'oreg-submit':{const o=readBasic();if(!o){render();break}
    const s={id:'s'+Date.now(),...o,hue:Math.floor(Math.random()*360),verified:false,updated:new Date().toISOString(),tags:{sound:[],seat:[],light:[],talk:[],stay:[]},message:'',intro:'',photos:[],today:{crowd:'',note:'',at:''},baseSaves:0,stats:{scene:{},age:{},job:{}},reports:[]};
-   S.shops.push(s);S.owner.shops.push(s.id);save();nav=[{r:'ohome',p:{}},{r:'odash',p:{id:s.id}}];render();toast('確認を申請しました');break}
+   S.shops.push(s);S.owner.shops.push(s.id);save();nav=[{r:'ohome',p:{}},{r:'odash',p:{id:s.id}}];render();toast('登録しました');break}
   case 'obasic-save':{const o=readBasic();if(!o){render();break}const s=shop(x);Object.assign(s,o);touch(s);save();back();toast('基本情報を保存しました');break}
   case 'otag':{const s=shop(x);const arr=s.tags[y]||(s.tags[y]=[]);const i=arr.indexOf(z);
    if(y==='sound')s.tags[y]=i<0?[z]:[];else i<0?arr.push(z):arr.splice(i,1);touch(s);save();render();break}
@@ -946,7 +946,7 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='bSta'){t.dataset.ok='';const sp=document.getElementById('staPicked');if(sp)sp.textContent='候補から選ぶと確定します';staRender();return}if(t.dataset.count){const o=document.getElementById(t.dataset.count);if(o)o.textContent=`${t.value.length}/${t.maxLength}`}
  if(t.name==='bHoli'){const all=[...document.querySelectorAll('input[name=bHoli]')];if(t.value==='無休'&&t.checked)all.forEach(x=>{if(x!==t)x.checked=false});else if(t.checked)all.forEach(x=>{if(x.value==='無休')x.checked=false})}
- if(t.id==='bSeats'||t.id==='bFloor'){const n=parseInt(document.getElementById('bSeats').value,10);const h=document.getElementById('sizeHint');if(h)h.textContent=n>0?`規模：${sizeTags({seats:n,floor:false})[0]}`:'席数を入れると規模が決まります'}
+ if(t.id==='bSeats'||t.id==='bFloor'){const n=parseInt(document.getElementById('bSeats').value,10);const h=document.getElementById('sizeHint');if(h)h.textContent=n>0?`店の広さ：${sizeTags({seats:n,floor:false})[0]}`:'席数を入れると店の広さが決まります'}
 });
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{const m=900,sc=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.72))};img.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('change',async e=>{
