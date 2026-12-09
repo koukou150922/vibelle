@@ -19,6 +19,8 @@ p+p{margin-top:14px}
 a{color:var(--green)}
 ul,ol{margin:0}
 main :is(p,li){max-width:41em}
+/* 文章は行の幅いっぱいまで詰めて折り返す（文節での改行は見出しだけ。文の途中で行が短く切れるのを防ぐ） */
+main :is(p,li,td){word-break:normal}
 .wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 
