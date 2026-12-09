@@ -56,6 +56,9 @@ button{cursor:pointer}
 .tab.on{color:#7A4F35;font-weight:600}
 .tab.on svg{stroke-width:2.2}
 .h{font-size:24px;font-weight:600;line-height:1.35;margin:6px 0 4px}
+/* 1行で見せる見出し：画面の幅に合わせて文字を小さくし、改行させない（15字＋余白） */
+.app{container-type:inline-size}
+.h.oneline{font-size:min(22px,calc((100cqw - 40px) / 15.6));white-space:nowrap;letter-spacing:0}
 .sub{color:#5C635F;font-size:13.5px}
 .sec{margin-top:22px;display:grid;gap:10px}
 .sec>h2{margin:0;font-size:16px;font-weight:600}
@@ -600,7 +603,7 @@ function profileForm(onb){
  ${formErr?`<p class="err">${esc(formErr)}</p>`:''}
  <div class="sec"><button class="btn pri" type="button" data-act="profile-save" data-arg="${onb?'onb':'edit'}" ${u.scenes.length?'':'disabled'}>${onb?'はじめる':'保存する'}</button>${onb?'<button class="link" type="button" data-act="profile-skip" style="justify-self:center">任意の項目をとばして、はじめる</button>':''}</div>`;
 }
-V.onboard=()=>`<div class="ah"><span></span><h1>はじめに</h1><span></span></div><div class="body"><p class="h">どんな時にカフェを使いますか？</p><p class="sub">選んだシーンは、ホームのVibeの先頭に並びます。あとから変えられます。</p>${profileForm(true)}</div>`;
+V.onboard=()=>`<div class="ah"><span></span><h1>はじめに</h1><span></span></div><div class="body"><p class="h oneline">どんな時にカフェを使いますか？</p><p class="sub">選んだシーンは、ホームのVibeの先頭に並びます。あとから変えられます。</p>${profileForm(true)}</div>`;
 V.profile=()=>`${hdr('シーンとプロフィール')}<div class="body">${profileForm(false)}</div>`;
 const recentBlock=mode=>S.recent.length?`<div class="sec"><h2>最近の条件</h2><p class="sub" style="margin:-6px 0 0">${mode==='run'?'タップすると、この条件ですぐに探せます':'タップすると、下の条件にそのままセットされます'}</p><div class="recent">${S.recent.map((q,i)=>`<button class="rc" type="button" data-act="${mode==='run'?'recent':'recent-fill'}" data-arg="${i}"><span class="chips">${selList(q).map(x=>`<span class="chip static">${esc(x.t)}</span>`).join('')}</span><span class="rcgo">${mode==='run'?`${find(q).length}件を見る →`:'この条件を使う →'}</span></button>`).join('')}</div></div>`:'';
 let homeVibes=[];let vpage=0;
@@ -618,7 +621,7 @@ V.home=()=>{
  <form class="searchbox" data-form="q" role="search">${I.search}<input id="qText" type="search" placeholder="店名・駅名で探す" aria-label="店名・駅名で探す"></form></div>
  <div class="sec" style="margin-top:30px">
   <button class="vibehead" type="button" data-act="vibego" aria-label="Vibeを7つの条件で細かく選ぶ"><span class="big">Vibe</span>${ARROW}<small>細かく選ぶ</small></button>
-  <p class="sub" style="margin-top:-6px">今日の過ごし方を押すと、合うお店の数が出ます。いくつか組み合わせることもできます。</p>
+  <p class="sub" style="margin-top:-6px">今日の過ごし方を押すと、合うお店の数が出ます。<br>タグを複数組み合わせることもできます。</p>
   <div class="vpages" id="vpages">${pages.map((pg,pi)=>`<div class="vpage" aria-label="${pi+1}ページ目">${pg.map(s=>`<button class="vtile" type="button" aria-pressed="${homeVibes.includes(s.id)}" data-act="hscene" data-arg="${s.id}">${esc(s.n)}${mine.includes(s.id)?'<i>よく使う</i>':''}</button>`).join('')}</div>`).join('')}</div>
   ${pages.length>1?`<div class="dots">${pages.map((_,i)=>`<button class="dot ${i===vpage?'on':''}" type="button" data-act="vpage" data-arg="${i}" aria-label="Vibeの${i+1}ページ目へ"></button>`).join('')}</div>`:''}
  </div>
