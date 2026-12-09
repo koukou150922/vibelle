@@ -61,6 +61,20 @@ td:first-child{font-weight:700;white-space:nowrap}
   table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub);font-weight:600}
 }
 
+/* 画面画像 */
+.figs{display:flex;flex-wrap:wrap;gap:20px 24px;margin-top:26px;list-style:none;padding:0}
+.figs figure{margin:0;width:200px}
+.figs a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.figs a:hover{border-color:var(--sage)}
+.figs img{display:block;width:100%;height:auto}
+.figs figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--sub);line-height:1.6}
+.figs.one figure{width:240px}
+@media(max-width:700px){.figs{gap:16px 10px}.figs figure{width:calc((100% - 20px)/3)}.figs figcaption{font-size:12px}.figs.one figure{width:min(260px,100%)}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,520px);max-height:92vh;overflow:auto}
+dialog.lb::backdrop{background:rgba(20,24,22,.82)}
+dialog.lb img{display:block;width:100%;height:auto}
+dialog.lb button{position:sticky;top:8px;float:right;margin:8px;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;background:#fff;color:var(--ink);cursor:pointer}
+
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px}
 footer a{text-decoration:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -172,6 +186,7 @@ footer a{text-decoration:none}
         <li>保存確認画面：気になった店を保存します。</li>
       </ul>
       <p>写真を表示する予定の場所は、×印で示しました（理由は「5. 調べ方」に記載）。既存のサービスとの違いとして、紹介文に「オーナーからの公式情報」と表示し、店自身の言葉だと分かるようにしました。</p>
+      <div class="figs"><figure><a href="../img/old-search.png" data-zoom><img src="../img/old-search.png" alt="検索画面" loading="lazy" width="520"></a><figcaption>検索画面</figcaption></figure><figure><a href="../img/old-detail.png" data-zoom><img src="../img/old-detail.png" alt="店舗詳細画面" loading="lazy" width="520"></a><figcaption>店舗詳細画面</figcaption></figure><figure><a href="../img/old-saved.png" data-zoom><img src="../img/old-saved.png" alt="保存確認画面" loading="lazy" width="520"></a><figcaption>保存確認画面</figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -255,6 +270,7 @@ footer a{text-decoration:none}
         <li>店での過ごし方・滞在時間</li>
       </ol>
       <p>過ごし方は「店での過ごし方・滞在時間」で選べます。人数は直接選ぶのではなく、「座席の種類・配置」（一人席・2〜3人用テーブルなど）で選ぶ形にしました。人数は利用者側の事情で、店が事前に伝えられるのは席の種類だからです。「3. 想定したリスク」で決めた「検索には事前に伝えやすい特徴だけを使う」と同じ考え方です。</p>
+      <div class="figs one"><figure><a href="../img/new-search-full.png" data-zoom><img src="../img/new-search-full.png" alt="見直し後の検索画面" loading="lazy" width="520"></a><figcaption>見直し後の検索画面</figcaption></figure></div>
 
       <h3>次に確かめたいこと</h3>
       <p>この見直しは、まだ検証していません。次に確かめたいことは、次のとおりです。</p>
@@ -318,5 +334,9 @@ for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.row
 (()=>{const links=[...document.querySelectorAll('nav.gnav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;links.forEach(a=>a.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a){a.setAttribute('aria-current','true');const ul=a.closest('ul');ul.scrollTo({left:Math.max(0,a.parentElement.offsetLeft-ul.clientWidth/2+a.offsetWidth/2)})}}},{rootMargin:'-40% 0px -55% 0px'});
 for(const id of map.keys()){const el=document.getElementById(id);if(el)io.observe(el)}})();
+// 画像を押すと大きく表示する
+(()=>{const d=document.createElement('dialog');d.className='lb';d.innerHTML='<button type="button" aria-label="閉じる">×</button><img alt="">';document.body.append(d);
+const im=d.querySelector('img');d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
+for(const a of document.querySelectorAll('a[data-zoom]'))a.addEventListener('click',e=>{if(!d.showModal)return;e.preventDefault();im.src=a.getAttribute('href');im.alt=a.querySelector('img').alt;d.showModal();d.scrollTop=0})})();
 </script>
 </body></html>
