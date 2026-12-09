@@ -41,11 +41,11 @@ footer a{font-size:10px;text-decoration:none}
 .tour{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
 .dev{display:none}
 .still{margin:20px 0 0;width:min(240px,70%)}
-.phone{width:100%;aspect-ratio:520/1156;border-radius:28px;border:7px solid #000;background:#0E1014;overflow:hidden;position:relative;box-shadow:0 18px 36px -26px rgba(0,0,0,.5)}
+.phone{width:100%;aspect-ratio:521/1159;border-radius:28px;border:7px solid #4A3426;background:#F6F5F0;overflow:hidden;position:relative;box-shadow:0 18px 36px -26px rgba(0,0,0,.5)}
 .phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .still .phone img{position:static}
 /* 3枚目：件数のボタンを枠で示す */
-.ring{position:absolute;left:31%;top:82%;width:66%;height:7.6%;border:3px solid #F2B23A;border-radius:14px;opacity:0;pointer-events:none}
+.ring{position:absolute;left:31%;top:82%;width:66%;height:7.6%;border:3px solid #7A4F35;border-radius:14px;opacity:0;pointer-events:none}
 .ch{display:grid;align-content:center;gap:10px;padding-block:48px}
 .ch .no{display:flex;align-items:baseline;gap:12px}
 .ch .no .serif{font-size:22px;color:var(--green);letter-spacing:.02em}
@@ -132,7 +132,7 @@ html.js .dev .ring.on{opacity:1}
     <p class="no"><span class="serif">01</span><span class="lab">利用者側</span></p>
     <h2>過ごし方から探す</h2>
     <p>「商談」「友人と談笑」などの過ごし方から、探し始めます。</p>
-    <p class="why"><b>なぜ</b>写真だけでは会話のしやすさや店内の音が分からず、落ち着いて話せる店かを来店前に判断しにくいと考えました。（01）</p>
+    <p class="why"><b>なぜ</b>写真だけでは会話のしやすさや店内の音が分からず、落ち着いて話せる店かを来店前に判断しにくいと考えました。（1）</p>
     <figure class="still"><div class="phone"><img src="../../img/hf-home.png" alt="過ごし方のタイルが並ぶホーム画面" loading="lazy"></div></figure>
   </section>
 
@@ -140,7 +140,7 @@ html.js .dev .ring.on{opacity:1}
     <p class="no"><span class="serif">02</span><span class="lab">利用者側</span></p>
     <h2>7つの分類で細かく選ぶ</h2>
     <p>1つの分類で聞くのは1つだけ。決まっている条件だけを選べます。</p>
-    <p class="why"><b>なぜ</b>問題2：人数と過ごし方が、同じ分類に混ざっていた。（03）</p>
+    <p class="why"><b>なぜ</b>人数と過ごし方の混在：「何人で行くか」と「どう過ごすか」が同じ分類に並んでいました。（6）</p>
     <figure class="still"><div class="phone"><img src="../../img/hf-vibe.png" alt="7つの分類からタグを選ぶ画面" loading="lazy"></div></figure>
   </section>
 
@@ -153,11 +153,11 @@ html.js .dev .ring.on{opacity:1}
 
   <section class="ch split" data-k="detail">
     <p class="no"><span class="serif">04</span><span class="lab">利用者側</span></p>
-    <h2>オーナー公式と傾向情報を分ける</h2>
+    <h2>オーナー公式と当日の状況で変わる情報を分ける</h2>
     <p>オーナーの言葉には公式の表示を付け、客層や混み具合は別の枠に出します。</p>
-    <p class="why"><b>なぜ</b>紹介文に「オーナーからの公式情報」と表示し、店自身の言葉だと分かるようにしました。（03）店が自分で情報を出す仕組みには、店の情報を実態より良く見せることと、来店当日に雰囲気が変わるリスクがある。（02）</p>
-    <figure class="still"><div class="phone"><img src="../../img/hf-detail.png" alt="店名の下に「オーナーより・公式の情報」の吹き出しがある店舗ページ" loading="lazy"></div></figure>
-    <p class="sub-step" data-k="trend">店舗ページの下のほうに、「今日の様子（傾向情報・検索には使わない情報）」の枠があります。</p>
+    <p class="why"><b>なぜ</b>紹介文に「オーナーからの公式情報」と表示し、店自身の言葉だと分かるようにしました。（4）店が自分で情報を出す仕組みには、店の情報を実態より良く見せることと、来店当日に雰囲気が変わるリスクがあります。そのため検索には事前に伝えやすい特徴だけを使い、実態より良く見せないための対策案も設計に入れました（未検証）。（3）</p>
+    <figure class="still"><div class="phone"><img src="../../img/hf-detail.png" alt="店名の下に「オーナーからの公式情報」の吹き出しがある店舗ページ" loading="lazy"></div></figure>
+    <p class="sub-step" data-k="trend">店舗ページの下のほうに、「今日の様子（当日の状況で変わる情報・検索には使わない情報）」の枠があります。</p>
     <figure class="still"><div class="phone"><img src="../../img/hf-trend.png" alt="店舗ページの下のほうにある「今日の様子」の枠" loading="lazy"></div></figure>
   </section>
 

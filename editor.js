@@ -24,9 +24,10 @@
     '.pri .tag', '.pri b', '.metaline > span', '.sum-h > b', '.toc-h > b'
   ].join(',');
   const UNITS = [
-    { sel: '.v > p, .pbody > p, .more-body > p', name: '段落', level: 'small' },
+    { sel: '.v > p, .pbody > p, .more-body > p, main .body > p', name: '段落', level: 'small' },
     { sel: 'ul.dots > li', name: '箇条書き', level: 'small' },
     { sel: 'ol.next > li', name: '番号項目', level: 'small' },
+    { sel: 'ol.cats > li', name: '番号項目', level: 'small' },
     { sel: '.skills > li', name: 'スキル', level: 'small' },
     { sel: '.metaline > span', name: 'メタ情報', level: 'small' },
     { sel: '.blk', name: '行', level: 'large' },
