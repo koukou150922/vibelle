@@ -99,7 +99,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 .figs img{display:block;width:100%;height:auto}
 .figs figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--sub);line-height:1.6}
 .figs.one figure{width:240px}
-@media(min-width:701px){.figs:not(.one):not(.four) figure{width:calc((100% - 48px)/3)}.figs.four figure{width:calc((100% - 72px)/4)}}
+@media(min-width:701px){.figs:not(.one):not(.four) figure{width:calc((100% - 48px)/3)}.figs.four figure{width:calc((100% - 24px)/2)}}
 @media(max-width:700px){.figs{gap:16px 10px}.figs figure{width:calc((100% - 20px)/3)}.figs figcaption{font-size:12px}.figs.one figure{width:min(260px,100%)}}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,520px);max-height:92vh;overflow:auto}
 dialog.lb::backdrop{background:rgba(20,24,22,.82)}
@@ -111,6 +111,8 @@ dialog.lb button{position:sticky;top:8px;float:right;margin:8px;border:0;border-
 .demo-frame{display:block;width:390px;height:760px;border:10px solid #4A3426;border-radius:40px;background:var(--bg);box-shadow:0 24px 48px -30px rgba(36,49,44,.5)}
 .demo-open{display:none;justify-content:center;align-items:center;min-height:52px;padding:12px 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;max-width:22em}
 .demo-open:hover{background:#243A31}
+/* PC幅では、中身の幅（390px）はそのままに、見た目だけ8割に縮める。外側の箱を縮めた大きさ（390×760の0.8倍）にそろえる */
+@media(min-width:701px){.demo{width:312px;height:608px}.demo-frame{transform:scale(.8);transform-origin:0 0}}
 @media(max-width:700px){.demo-frame{display:none}.demo-open{display:flex}.figs.four figure{width:calc((100% - 10px)/2)}}
 
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px}
