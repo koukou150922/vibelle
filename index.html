@@ -47,6 +47,21 @@ nav.gnav a[aria-current]{background:var(--green);color:#fff}
 
 .hero{padding-block:clamp(56px,8vw,96px)}
 .hero .intro{margin-top:28px;max-width:38em}
+.hero .intro+.intro{margin-top:14px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.06em;margin-bottom:14px}
+
+/* プロフィール：PC幅では左に名前、右に本文の2列。スマホ幅では縦に並べる */
+.profile .plabel{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.06em}
+.profile .pname{margin-top:8px}
+.pbody>p+p{margin-top:14px}
+.pbody>h3{margin-top:30px}
+.pbody>h3+p{margin-top:10px}
+ul.skills{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+ul.skills li{font-size:13px;line-height:1.6;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.pgrid .pbody{margin-top:30px}
+@media(min-width:701px){.pgrid{display:grid;grid-template-columns:170px 1fr;gap:36px}.pgrid .pbody{margin-top:0}}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .sig{font-family:var(--serif);letter-spacing:.06em;color:var(--sub)}
 
 .chap{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .chap:nth-of-type(even){background:var(--bg2)}
@@ -117,6 +132,7 @@ footer a{text-decoration:none}
     <li><a href="#s7">7. 見直したこと</a></li>
     <li><a href="#s8">8. 見直し後のアプリとデモ</a></li>
     <li><a href="#s9">9. 価値と成功の測り方</a></li>
+    <li><a href="#profile">プロフィール</a></li>
   </ul></div>
 </nav>
 
@@ -124,7 +140,9 @@ footer a{text-decoration:none}
 
 <header class="hero" id="top">
   <div class="wrap">
+    <p class="eyebrow">UXデザイン 制作ポートフォリオ｜大西 皓</p>
     <h1>過ごし方に合うカフェを探すアプリ「Vibelle」</h1>
+    <p class="intro">Google UXデザイン プロフェッショナル認定の一環として、題材を自分で決め、UXの進め方を独学しながら取り組んだプロジェクトです。考えた案と、実際に進めた過程を紹介します。</p>
     <p class="intro">落ち着いて話せるカフェを行く前に見つけたい。そんな声をきっかけに、過ごし方に合うカフェ探しアプリ「Vibelle」を考えました。既存のカフェ検索サービスを調べ、仮説を立てて試作品で検証しました。目的に合う検索条件が見つからない場面があったため、人数と過ごし方を別々に選べるよう検索画面を見直しました。その設計をもとに、操作できるデモを制作しました。改善後の使いやすさは、今後検証する予定です。</p>
   </div>
 </header>
@@ -349,10 +367,29 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<!-- プロフィール -->
+<section class="chap profile" id="profile" aria-labelledby="h-profile">
+  <div class="wrap">
+    <div class="pgrid">
+      <div>
+        <p class="plabel">プロフィール</p>
+        <h2 class="pname" id="h-profile">大西 皓</h2>
+      </div>
+      <div class="pbody">
+        <p>経理職として、大手家電量販店向けの営業費や販促費の管理を担当しています（2026年4月〜12月・家電の販売会社）。親会社のスローガンにある「願い」という言葉は誰の願いを指しているのか、どのように抽出しているのかが気になりました。調べるうちにUXリサーチの書籍に出会い、UXデザインを独学で学び始めました。</p>
+        <p>自分の経験や人との会話、実際の操作から、相手が何に困っているのかを考え、その内容を整理することが強みです。このプロジェクトでは、参加者が近いタグで代用していた理由を文字起こしに戻って確かめ直し、分類の問題を整理して3つから7つに作り直しました。業務上でも、諸先輩に聞きながら手作業の業務を仕分け、マクロにまとめて効率化に貢献しました。</p>
+        <h3>使う人の声から始める改善</h3>
+        <p>使う人の声を直接聞ける環境で、調べて、作って、確かめて、直すという改善のサイクルを回し、その成果を社会に返していく働き方をしたいと考えています。</p>
+        <ul class="skills"><li>調査設計・分析</li><li>ユーザビリティテスト</li><li>Figma</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap"><a href="#top">ページ上部へ ↑</a></div>
+  <div class="wrap"><span class="sig">大西 皓 / PORTFOLIO</span><a href="#top">ページ上部へ ↑</a></div>
 </footer>
 
 <script>
