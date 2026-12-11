@@ -21,7 +21,8 @@ ul,ol{margin:0}
 main :is(p,li){max-width:41em}
 /* 文章は行の幅いっぱいまで詰めて折り返す（文節での改行は見出しだけ。文の途中で行が短く切れるのを防ぐ） */
 main :is(p,li,td){word-break:normal}
-.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
+/* 本文・見出し・表・画像を、本文1行（41em）の幅の1本の列にそろえて中央に置く */
+.wrap{max-width:calc(41em + 2 * max(5vw,20px));margin:0 auto;padding-inline:max(5vw,20px)}
 :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 
 nav.gnav{position:sticky;top:0;z-index:20;background:rgba(246,245,240,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--line)}
@@ -53,6 +54,8 @@ table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.85;backgr
 th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--sub);font-weight:600;background:var(--bg2)}
 td:first-child{font-weight:700;white-space:nowrap}
+/* 列の幅の中で、2〜4列目を同じ幅に分ける */
+@media(min-width:701px){table.stack{table-layout:fixed}table.stack th:first-child{width:9em}}
 @media(max-width:700px){
   table.stack thead{display:none}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
@@ -69,6 +72,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 .figs img{display:block;width:100%;height:auto}
 .figs figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--sub);line-height:1.6}
 .figs.one figure{width:240px}
+@media(min-width:701px){.figs:not(.one):not(.four) figure{width:calc((100% - 48px)/3)}.figs.four figure{width:calc((100% - 72px)/4)}}
 @media(max-width:700px){.figs{gap:16px 10px}.figs figure{width:calc((100% - 20px)/3)}.figs figcaption{font-size:12px}.figs.one figure{width:min(260px,100%)}}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,520px);max-height:92vh;overflow:auto}
 dialog.lb::backdrop{background:rgba(20,24,22,.82)}
