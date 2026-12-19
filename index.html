@@ -71,6 +71,9 @@ ul.periods{list-style:none;padding:0;margin:0}
 .phone{width:min(46%,250px);border:7px solid var(--brown);border-radius:34px;overflow:hidden;background:var(--bg);box-shadow:0 24px 48px -32px rgba(36,49,44,.55)}
 .phone img{display:block;width:100%;height:auto}
 .phone+.phone{margin-top:56px}
+.phones{flex-wrap:wrap}
+.phones-cap{flex-basis:100%;text-align:center;margin-top:4px}
+.shots.tight{margin-top:12px}
 @media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:56px}}
 
 /* プロセスの要約 */
@@ -336,7 +339,7 @@ footer a{text-decoration:none}
           <dt>制作期間</dt><dd><ul class="periods"><li>企画：2026年6〜7月</li><li>調査・検証：2026年8月</li><li>改善：2026年9〜11月</li><li>ケーススタディサイト・操作デモ制作：2026年11〜12月</li></ul></dd>
           <dt>担当領域</dt><dd>個人制作（企画、競合分析、ユーザー調査、情報設計、UIデザイン、操作デモ制作）</dd>
           <dt>使用ツール</dt><dd>Figma</dd>
-          <dt>成果物</dt><dd>初期プロトタイプ（4画面）、改善後のUIデザイン、操作デモ</dd>
+          <dt>成果物</dt><dd>初期プロトタイプ（5画面）、改善後のUIデザイン、操作デモ</dd>
         </dl>
         <div class="btns">
           <a class="btn primary" href="demo/index.html?as=user">操作デモを開く →</a>
@@ -347,12 +350,13 @@ footer a{text-decoration:none}
       <div class="phones">
         <div class="phone"><img src="img/hf-home.png" alt="改善後のホーム画面。利用目的を選ぶVibeのボタンが並んでいる" width="521" height="1159"></div>
         <div class="phone"><img src="img/hf-detail.png" alt="改善後の店舗詳細画面。オーナーからの公式情報として紹介文が表示されている" width="521" height="1159"></div>
+        <p class="note phones-cap">改善後の画面｜改善案（未検証）</p>
       </div>
     </div>
 
     <ol class="process" aria-label="プロセスの要約">
       <li><a href="#research"><span class="k">02 Research</span><span class="fig">4<small>サービス</small></span><p>既存のカフェ検索サービスを比較・分析した上で、仮説を立案</p></a></li>
-      <li><a href="#design"><span class="k">03 Design</span><span class="fig">4<small>画面</small></span><p>検索タグと紹介文で店舗を選ぶプロトタイプを制作</p></a></li>
+      <li><a href="#design"><span class="k">03 Design</span><span class="fig">5<small>画面</small></span><p>検索タグと紹介文で店舗を選ぶプロトタイプを制作</p></a></li>
       <li><a href="#testing"><span class="k">04 Testing</span><span class="fig">2<small>名</small></span><p>プロトタイプを用いた検証を実施し、2つの課題を特定</p></a></li>
       <li><a href="#improvement"><span class="k">05 Improvement</span><span class="fig">3→7</span><p>利用目的と座席条件を個別に指定できるよう、検索画面の情報設計を変更（改善後のユーザビリティは今後検証）</p></a></li>
     </ol>
@@ -453,7 +457,7 @@ footer a{text-decoration:none}
     <div class="chead">
       <p class="clabel"><span class="n">03</span><span class="en">Design</span></p>
       <h2 id="h-design">仮説立案・プロトタイプ設計</h2>
-      <p class="lead">検索タグで探し、店舗運営者の紹介文を読んで選ぶ4画面のプロトタイプを制作しました。</p>
+      <p class="lead">検索タグで探し、店舗運営者の紹介文を読んで選ぶ5画面のプロトタイプを制作しました。</p>
     </div>
     <p class="statement"><small>検証する仮説</small>店舗運営者が登録した検索タグと紹介文があれば、写真がなくても、利用者は利用目的に合う店舗を選択できる。</p>
 
@@ -462,7 +466,7 @@ footer a{text-decoration:none}
       <div class="split r">
         <div>
           <div class="txt">
-            <p>Figmaを用いて、以下の4画面のプロトタイプを制作しました。店舗詳細画面は、各参加者の利用シナリオに応じて、2パターンの画面を設計しました（図はそのうち1パターン）。</p>
+            <p>Figmaを用いて、以下の5画面のプロトタイプを制作しました。店舗詳細画面は、各参加者の利用シナリオに応じて、3パターンの画面を設計しました（図はそのうちの1パターン）。</p>
           </div>
           <ol class="notes blk" aria-label="画面の注釈">
             <li>検索タグは「誰と行くか・どう過ごすか」「会話や音の環境」「空間や座席のつくり」の3つのカテゴリーに分類しました。</li>
@@ -589,7 +593,7 @@ footer a{text-decoration:none}
       <div class="split l blk">
         <div class="ba">
           <figure><span class="lbl before">Before｜3カテゴリー</span><a class="shot" href="img/old-search.png" data-zoom=""><img src="img/old-search.png" alt="改善前の検索画面。検索タグが3つのカテゴリーに分かれている" loading="lazy" width="520" height="1125"></a><figcaption>初期プロトタイプ</figcaption></figure>
-          <figure><span class="lbl after">After｜7カテゴリー</span><a class="shot" href="img/new-search-full.png" data-zoom=""><img src="img/new-search-full.png" alt="改善後の検索画面。検索タグが7つのカテゴリーに分かれている" loading="lazy" width="521" height="1904"></a><figcaption>改善後の検索画面</figcaption></figure>
+          <figure><span class="lbl after">After｜7カテゴリー・改善案（未検証）</span><a class="shot" href="img/new-search-full.png" data-zoom=""><img src="img/new-search-full.png" alt="改善後の検索画面。検索タグが7つのカテゴリーに分かれている" loading="lazy" width="521" height="1904"></a><figcaption>改善後の検索画面</figcaption></figure>
         </div>
         <div>
           <h4>再構成した7カテゴリー</h4>
@@ -624,7 +628,8 @@ footer a{text-decoration:none}
       <div class="txt">
         <p>再設計した検索フローを、インタラクティブなデモとして制作しました。改善後のアプリでは、まずVibeから検索を開始します。</p>
       </div>
-      <div class="shots s4 blk">
+      <p class="note blk">以下は改善案（未検証）の画面です。</p>
+      <div class="shots s4 tight">
         <figure><a class="shot" href="img/hf-vibe.png" data-zoom=""><img src="img/hf-vibe.png" alt="詳細な検索条件を選ぶ画面。7つのカテゴリーのタグと、該当件数を示すボタンがある" loading="lazy" width="521" height="1159"><i class="mk" aria-hidden="true" style="left:62%;top:22.3%">1</i><i class="mk" aria-hidden="true" style="left:90%;top:82.2%">2</i></a><figcaption>詳細な検索条件</figcaption></figure>
         <figure><a class="shot" href="img/hf-results.png" data-zoom=""><img src="img/hf-results.png" alt="検索結果画面。各店舗に条件の一致数と、一致したタグが色分けで表示されている" loading="lazy" width="521" height="1159"><i class="mk" aria-hidden="true" style="left:36%;top:54.3%">3</i></a><figcaption>検索結果</figcaption></figure>
         <figure><a class="shot" href="img/hf-detail.png" data-zoom=""><img src="img/hf-detail.png" alt="店舗詳細画面。オーナーからの公式情報のラベルと、最終更新日が表示されている" loading="lazy" width="521" height="1159"><i class="mk" aria-hidden="true" style="left:92%;top:14%">4</i><i class="mk" aria-hidden="true" style="left:68%;top:64.5%">5</i></a><figcaption>店舗詳細</figcaption></figure>
@@ -735,6 +740,7 @@ footer a{text-decoration:none}
         <ul class="plain">
           <li>Google UXデザイン プロフェッショナル認定（修了）</li>
           <li>統計検定2級</li>
+          <li>FP技能検定2級</li>
           <li>日商簿記検定2級</li>
         </ul>
         <h3 class="ph">スキル</h3>
@@ -743,6 +749,9 @@ footer a{text-decoration:none}
       <div class="pbody">
         <h3>UXデザインを志した背景</h3>
         <p>経理職として、販管費の計画差異分析や、大手家電量販店向けの営業費・販促費の管理を担当しました。親会社のスローガンにある「願い」という言葉をきっかけに、企業が顧客の潜在的なニーズをどのように把握・分析しているのかに関心を持ちました。情報収集を進める中で、UXリサーチに関する書籍を通じてUXデザインへの理解を深め、独学を開始しました。</p>
+        <h3>退職を決めた理由</h3>
+        <p>管理部での業務を通じて、数字や業務フローの裏側にある「人の体験」を設計する仕事への関心が強くなりました。先延ばしにせず、第二新卒として吸収力の高いうちにキャリアを転換するため、2026年12月末での退職を決めました。</p>
+        <p>次の職場が決まる前に退職するのは、転職の意思を固めたまま働き続けると、業務を引き継いでくださる先輩方に負担をかけ、会社の事業にも十分に貢献できないと考えたためです。退職後は、転職活動と並行して、HCD基礎検定の取得に向けた学習と、本プロジェクトのリサーチの続きに取り組みます。</p>
         <h3>自身の強み</h3>
         <p>ユーザーの発言や行動を多角的に分析し、課題を構造化した上で、改善策の立案につなげることを強みとしています。</p>
         <ul class="dots">
