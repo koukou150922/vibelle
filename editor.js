@@ -19,12 +19,16 @@
 
   /* ---------- 編集できる文字と、追加・削除できるまとまり ---------- */
   const LEAF = [
-    'h1', 'h2', 'h3', 'p', 'li', 'td', 'th', 'dt', 'dd', 'figcaption', 'summary',
+    'h1', 'h2', 'h3', 'h4', 'p', 'li', 'td', 'th', 'dt', 'dd', 'figcaption', 'summary',
     '.k', '.badge', '.toc .t', '.toc .d', '.trow > span', '.theme .n', '.theme b',
-    '.pri .tag', '.pri b', '.metaline > span', '.sum-h > b', '.toc-h > b'
+    '.pri .tag', '.pri b', '.metaline > span', '.sum-h > b', '.toc-h > b',
+    '.process .fig', '.ba .lbl'
   ].join(',');
   const UNITS = [
-    { sel: '.v > p, .pbody > p, .more-body > p, main .body > p', name: '段落', level: 'small' },
+    { sel: '.v > p, .pbody > p, .more-body > p, main .body > p, main .txt > p', name: '段落', level: 'small' },
+    { sel: 'ol.notes > li, ol.issues > li, ol.cat7 > li, ol.flow > li', name: '番号項目', level: 'small' },
+    { sel: 'ul.plain > li', name: '項目', level: 'small' },
+    { sel: 'dl.fixes > div', name: '行', level: 'large' },
     { sel: 'ul.dots > li', name: '箇条書き', level: 'small' },
     { sel: 'ol.next > li', name: '番号項目', level: 'small' },
     { sel: 'ol.cats > li', name: '番号項目', level: 'small' },
