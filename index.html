@@ -103,6 +103,7 @@ ol.process a:hover p{text-decoration:underline}
 .blk>h4+*{margin-top:12px}
 .txt>:is(ul,ol)+p,.txt>p+:is(ul,ol){margin-top:14px}
 ul.dots{padding-left:1.2em;display:grid;gap:6px}
+ul.dots>li>b:first-child{display:block}
 .flag{display:inline-block;margin-left:10px;padding:0 8px;border:1px solid var(--mark);border-radius:2px;color:var(--mark);font-size:12px;font-weight:700;line-height:1.7;letter-spacing:.04em;vertical-align:.2em}
 .note{font-size:14px;color:var(--sub);line-height:1.75}
 /* 2列：PCでは文章と図を横に並べる */
@@ -719,7 +720,20 @@ footer a{text-decoration:none}
 
     <div class="sub">
       <h3>プロジェクトを通じて得られた学び</h3>
-      <div class="txt"><p>調査対象者が2名に限られ、店舗運営者側の検証もできない中で、事実・考察・仮説を区別し、検証した範囲を明示することを意識しました。この取り組みは自身の考えの整理につながっただけでなく、読み手が根拠の強さをどう受け取るかという対外的な視点を得るきっかけにもなりました。</p></div>
+      <div class="blk">
+        <h4>調査の進め方について</h4>
+        <div class="txt"><p>調査対象者が2名に限られ、店舗運営者側の検証もできない中で、事実・考察・仮説を区別し、検証した範囲を明示することを意識しました。この取り組みは自身の考えの整理につながっただけでなく、読み手が根拠の強さをどう受け取るかという対外的な視点を得るきっかけにもなりました。</p></div>
+      </div>
+      <div class="blk">
+        <h4>カフェ選びの体験について</h4>
+        <div class="txt">
+          <ul class="dots">
+            <li><b>利用目的によって、必要とされる情報の種類が変わる。</b>商談を想定した参加者Aは、静かかどうかが分かれば判断できると話し、友人との利用を想定した参加者Bは、友人に勧めるには写真が必要だと述べました。この気づきから、改善後のUIでは音の種類を選べる「環境音」のカテゴリーを設け、写真の表示領域も設けています。利用目的に応じて示す情報の優先順位を変える設計にも、検討の余地があると考えています。</li>
+            <li><b>店舗が発信する情報の価値は、「何が歓迎されるか」を示すことにある。</b>参加者Aは、店舗が「こういう店にしたい」と発信すれば、それに合う人が集まると話していました。ここから、店舗運営者の情報の価値は、雰囲気の説明よりも、「長時間の滞在OK」「打ち合わせにも使える」のように、その店で何が許され、歓迎されるかを示す点にあると考えました。一方、雰囲気ができあがった既存店では、示した意図と実態がずれる可能性もあり、来店後の評価で確かめる必要があります。</li>
+          </ul>
+          <p>いずれも調査対象者2名から得た示唆ですが、利用目的によって選ぶ基準が変わる場所探し（飲食店やコワーキングスペースなど）にも応用できる視点だと捉えています。</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
